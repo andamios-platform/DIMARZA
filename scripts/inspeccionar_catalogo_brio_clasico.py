@@ -6,7 +6,7 @@ from pathlib import Path
 import fitz
 from PIL import Image
 
-url="https://www.interempresas.net/FeriaVirtual/Catalogos_y_documentos/84988/CATALOGO_BRIO_ES.pdf"
+url="https://api.aecweb.com.br/cls/catalogos/ulma/andaime_brio.pdf"
 request=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0","Accept":"application/pdf,*/*"})
 with urllib.request.urlopen(request,timeout=60) as stream:
     original=stream.read()
@@ -17,7 +17,7 @@ root=Path(__file__).resolve().parents[1]
 dest=root/"img"/"materiales"/"ulma-revision"
 dest.mkdir(parents=True,exist_ok=True)
 print("Páginas documento histórico:",len(doc))
-for numero in [23,24,25,26,27,28,29,30]:
+for numero in [4,5,6,7,8,9,10]:
     if numero>len(doc):continue
     page=doc[numero-1]
     pix=page.get_pixmap(matrix=fitz.Matrix(1.25,1.25),alpha=False)
