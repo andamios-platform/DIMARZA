@@ -328,9 +328,9 @@
       "pagina": 13,
       "rect": [
         0.155,
-        0.681,
-        0.468,
-        0.966
+        0.709,
+        0.533,
+        0.938
       ],
       "archivo": "img/materiales/ulma-catalogo/tubos_48.webp",
       "codigos": [
@@ -401,10 +401,10 @@
     "disco_movil_cimbra": {
       "pagina": 14,
       "rect": [
-        0.253,
-        0.345,
-        0.373,
-        0.47
+        0.251,
+        0.375,
+        0.374,
+        0.483
       ],
       "archivo": "img/materiales/ulma-catalogo/disco_movil_cimbra.webp",
       "codigos": [
@@ -415,9 +415,9 @@
     "abrazadera_ipn_cimbra": {
       "pagina": 14,
       "rect": [
-        0.25,
-        0.596,
-        0.371,
+        0.251,
+        0.621,
+        0.367,
         0.704
       ],
       "archivo": "img/materiales/ulma-catalogo/abrazadera_ipn_cimbra.webp",
