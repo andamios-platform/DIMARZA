@@ -1,0 +1,1026 @@
+{
+  "version": "2026-12-04",
+  "fuente": "https://www.ulmaconstruction.com/en/ulma/media/products-catalogues/brio-catalogue/catalogo-andamio-multidireccional-brio/@@download/file_file/CAT_BRIO_ES_05B288ESM.pdf",
+  "nota": "Solo se asignan recortes cuando el dibujo del catálogo se ha verificado. Una ilustración puede representar varias medidas de la misma familia. Los demás códigos no reciben una imagen falsa.",
+  "figuras": {
+    "husillos_placa": {
+      "pagina": 17,
+      "rect": [
+        0.15,
+        0.164,
+        0.285,
+        0.282
+      ],
+      "archivo": "img/materiales/ulma-catalogo/husillos_placa.webp",
+      "codigos": [
+        "2124902",
+        "2124907"
+      ]
+    },
+    "pies_con_enchufe": {
+      "pagina": 17,
+      "rect": [
+        0.469,
+        0.219,
+        0.534,
+        0.412
+      ],
+      "archivo": "img/materiales/ulma-catalogo/pies_con_enchufe.webp",
+      "codigos": [
+        "2127500",
+        "2127501",
+        "2127502",
+        "2127503"
+      ]
+    },
+    "diagonales": {
+      "pagina": 17,
+      "rect": [
+        0.669,
+        0.272,
+        0.918,
+        0.39
+      ],
+      "archivo": "img/materiales/ulma-catalogo/diagonales.webp",
+      "codigos": [
+        "2127540",
+        "2127541",
+        "2127617",
+        "2127542",
+        "2127618",
+        "2127543"
+      ]
+    },
+    "rueda_husillo_250": {
+      "pagina": 17,
+      "rect": [
+        0.125,
+        0.458,
+        0.219,
+        0.572
+      ],
+      "archivo": "img/materiales/ulma-catalogo/rueda_husillo_250.webp",
+      "codigos": [
+        "2129690"
+      ]
+    },
+    "brazos": {
+      "pagina": 17,
+      "rect": [
+        0.386,
+        0.583,
+        0.607,
+        0.684
+      ],
+      "archivo": "img/materiales/ulma-catalogo/brazos.webp",
+      "codigos": [
+        "2127985",
+        "2127522",
+        "2127523",
+        "2127524",
+        "2127525",
+        "2127526",
+        "2127527"
+      ]
+    },
+    "soportes_plataforma": {
+      "pagina": 17,
+      "rect": [
+        0.375,
+        0.786,
+        0.605,
+        0.913
+      ],
+      "archivo": "img/materiales/ulma-catalogo/soportes_plataforma.webp",
+      "codigos": [
+        "2127733",
+        "2127728",
+        "2127724",
+        "2127719"
+      ]
+    },
+    "tubo_disco": {
+      "pagina": 17,
+      "rect": [
+        0.168,
+        0.846,
+        0.256,
+        0.917
+      ],
+      "archivo": "img/materiales/ulma-catalogo/tubo_disco.webp",
+      "codigos": [
+        "2127510"
+      ]
+    },
+    "rodapies": {
+      "pagina": 18,
+      "rect": [
+        0.074,
+        0.245,
+        0.346,
+        0.363
+      ],
+      "archivo": "img/materiales/ulma-catalogo/rodapies.webp",
+      "codigos": [
+        "2124998",
+        "2124999",
+        "2124994",
+        "2124995",
+        "2124996",
+        "2124997"
+      ]
+    },
+    "plataformas": {
+      "pagina": 18,
+      "rect": [
+        0.075,
+        0.507,
+        0.343,
+        0.634
+      ],
+      "archivo": "img/materiales/ulma-catalogo/plataformas.webp",
+      "codigos": [
+        "2127718",
+        "2127717",
+        "2127716",
+        "2127715",
+        "2127714",
+        "2127713"
+      ]
+    },
+    "plataformas_trampilla": {
+      "pagina": 18,
+      "rect": [
+        0.071,
+        0.754,
+        0.35,
+        0.929
+      ],
+      "archivo": "img/materiales/ulma-catalogo/plataformas_trampilla.webp",
+      "codigos": [
+        "2127868",
+        "2127867",
+        "2127712"
+      ]
+    },
+    "salvavoladizos": {
+      "pagina": 18,
+      "rect": [
+        0.407,
+        0.34,
+        0.597,
+        0.536
+      ],
+      "archivo": "img/materiales/ulma-catalogo/salvavoladizos.webp",
+      "codigos": [
+        "2127739",
+        "2127745"
+      ]
+    },
+    "ampliaplataformas": {
+      "pagina": 18,
+      "rect": [
+        0.431,
+        0.632,
+        0.593,
+        0.761
+      ],
+      "archivo": "img/materiales/ulma-catalogo/ampliaplataformas.webp",
+      "codigos": [
+        "2127680",
+        "2127681"
+      ]
+    },
+    "pasa_camiones": {
+      "pagina": 18,
+      "rect": [
+        0.667,
+        0.184,
+        0.917,
+        0.312
+      ],
+      "archivo": "img/materiales/ulma-catalogo/pasa_camiones.webp",
+      "codigos": [
+        "2127693"
+      ]
+    }
+  },
+  "materiales": [
+    {
+      "codigo": "ANQ-01",
+      "descripcion": "ANAQUEL AZUL DE ANDAMIOS",
+      "peso_unitario_kg": 100,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "CAJ-01",
+      "descripcion": "CAJA METALICA ROJO",
+      "peso_unitario_kg": 100,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "CAJ-02",
+      "descripcion": "CAJA METALICA AZUL",
+      "peso_unitario_kg": 100,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "ZAN-01",
+      "descripcion": "ZANCADAS ESCALERAS",
+      "peso_unitario_kg": 25,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2125309",
+      "descripcion": "ABRAZADERA 48 C/ENCHUFE",
+      "peso_unitario_kg": 1.4,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2125148",
+      "descripcion": "ABRAZADERA FIJA 48/48",
+      "peso_unitario_kg": 1.2,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2125147",
+      "descripcion": "ABRAZADERA GIRATORIA 48/48",
+      "peso_unitario_kg": 1.3,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2128077",
+      "descripcion": "ABRAZADERA IPN",
+      "peso_unitario_kg": 1.6,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127679",
+      "descripcion": "AMPLIAPLATAFORMA 0,32",
+      "peso_unitario_kg": 2.3,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127680",
+      "descripcion": "AMPLIAPLATAFORMA 0,7",
+      "peso_unitario_kg": 6.6,
+      "figura": "ampliaplataformas",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127681",
+      "descripcion": "AMPLIAPLATAFORMA 1,02",
+      "peso_unitario_kg": 9.7,
+      "figura": "ampliaplataformas",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2125608",
+      "descripcion": "AMPLIAPLATAFORMA M 0,7",
+      "peso_unitario_kg": 5.3,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127985",
+      "descripcion": "BRAZO 0,35",
+      "peso_unitario_kg": 1.8,
+      "figura": "brazos",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127522",
+      "descripcion": "BRAZO 0,7",
+      "peso_unitario_kg": 2.9,
+      "figura": "brazos",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127523",
+      "descripcion": "BRAZO 1,02",
+      "peso_unitario_kg": 4,
+      "figura": "brazos",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127524",
+      "descripcion": "BRAZO 1,5",
+      "peso_unitario_kg": 5.5,
+      "figura": "brazos",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127525",
+      "descripcion": "BRAZO 2",
+      "peso_unitario_kg": 7.2,
+      "figura": "brazos",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127526",
+      "descripcion": "BRAZO 2,5",
+      "peso_unitario_kg": 8.8,
+      "figura": "brazos",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127527",
+      "descripcion": "BRAZO 3",
+      "peso_unitario_kg": 10.4,
+      "figura": "brazos",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127813",
+      "descripcion": "BRAZO EXTENSIBLE 2",
+      "peso_unitario_kg": 8,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127540",
+      "descripcion": "DIAGONAL 0,7X2",
+      "peso_unitario_kg": 8.2,
+      "figura": "diagonales",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127541",
+      "descripcion": "DIAGONAL 1,02X2",
+      "peso_unitario_kg": 8.5,
+      "figura": "diagonales",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127617",
+      "descripcion": "DIAGONAL 1,5X2",
+      "peso_unitario_kg": 9.2,
+      "figura": "diagonales",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127618",
+      "descripcion": "DIAGONAL 2,5X2",
+      "peso_unitario_kg": 11.3,
+      "figura": "diagonales",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127542",
+      "descripcion": "DIAGONAL 2X2",
+      "peso_unitario_kg": 10.2,
+      "figura": "diagonales",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127543",
+      "descripcion": "DIAGONAL 3X2",
+      "peso_unitario_kg": 12.5,
+      "figura": "diagonales",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127340",
+      "descripcion": "DISCO MOVIL",
+      "peso_unitario_kg": 1.3,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127825",
+      "descripcion": "ENCHUFE DOBLE VIGA PORTANTE",
+      "peso_unitario_kg": 1.1,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2135352",
+      "descripcion": "ESCALERA ALUM P/PLAT C/TRAMP",
+      "peso_unitario_kg": 4.13,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2124902",
+      "descripcion": "HUSILLO C/PLACA 0,5",
+      "peso_unitario_kg": 4.9,
+      "figura": "husillos_placa",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2124907",
+      "descripcion": "HUSILLO C/PLACA 1",
+      "peso_unitario_kg": 8.7,
+      "figura": "husillos_placa",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "N900583",
+      "descripcion": "HUSILLO CON RUEDA - PERU",
+      "peso_unitario_kg": 11.8,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127766",
+      "descripcion": "HUSILLO ORIENTABLE",
+      "peso_unitario_kg": 7.8,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127818",
+      "descripcion": "LAMINA CUBREHUECOS 0.7",
+      "peso_unitario_kg": 2.52,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127819",
+      "descripcion": "LAMINA CUBREHUECOS 1.02",
+      "peso_unitario_kg": 3.83,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127822",
+      "descripcion": "LAMINA CUBREHUECOS 2.5",
+      "peso_unitario_kg": 10,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127821",
+      "descripcion": "LAMINA CUBREHUECOS 2m",
+      "peso_unitario_kg": 8,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "N900525",
+      "descripcion": "PERNO DE ENCHUFE DOBLE VIGA PORTANTE",
+      "peso_unitario_kg": 0.01,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127958",
+      "descripcion": "PIE 0,5 S/ENCHUFE",
+      "peso_unitario_kg": 2.2,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127500",
+      "descripcion": "PIE 1 C/ENCHUFE",
+      "peso_unitario_kg": 4.6,
+      "figura": "pies_con_enchufe",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127605",
+      "descripcion": "PIE 1 S/ENCHUFE",
+      "peso_unitario_kg": 4.4,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127501",
+      "descripcion": "PIE 1,5 C/ENCHUFE",
+      "peso_unitario_kg": 7.4,
+      "figura": "pies_con_enchufe",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127859",
+      "descripcion": "PIE 1,5 S/ENCHUFE",
+      "peso_unitario_kg": 6.6,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127502",
+      "descripcion": "PIE 2 C/ENCHUFE",
+      "peso_unitario_kg": 9,
+      "figura": "pies_con_enchufe",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127860",
+      "descripcion": "PIE 2 S/ENCHUFE",
+      "peso_unitario_kg": 8.5,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127503",
+      "descripcion": "PIE 3 C/ENCHUFE",
+      "peso_unitario_kg": 13.6,
+      "figura": "pies_con_enchufe",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127981",
+      "descripcion": "PIE 3 S/ENCHUFE",
+      "peso_unitario_kg": 12.5,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127718",
+      "descripcion": "PLATAFORMA 0,7",
+      "peso_unitario_kg": 6.6,
+      "figura": "plataformas",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127717",
+      "descripcion": "PLATAFORMA 1,02",
+      "peso_unitario_kg": 9,
+      "figura": "plataformas",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127716",
+      "descripcion": "PLATAFORMA 1,5",
+      "peso_unitario_kg": 12.4,
+      "figura": "plataformas",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127715",
+      "descripcion": "PLATAFORMA 2",
+      "peso_unitario_kg": 17,
+      "figura": "plataformas",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127714",
+      "descripcion": "PLATAFORMA 2,5",
+      "peso_unitario_kg": 20.2,
+      "figura": "plataformas",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127713",
+      "descripcion": "PLATAFORMA 3",
+      "peso_unitario_kg": 22.2,
+      "figura": "plataformas",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127656",
+      "descripcion": "PIE BARANDILLA",
+      "peso_unitario_kg": 5.2,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127868",
+      "descripcion": "PLATAFORMA C/TRAMPILLA 2",
+      "peso_unitario_kg": 23.3,
+      "figura": "plataformas_trampilla",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127867",
+      "descripcion": "PLATAFORMA C/TRAMPILLA 2,5",
+      "peso_unitario_kg": 26.5,
+      "figura": "plataformas_trampilla",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127712",
+      "descripcion": "PLATAFORMA C/TRAMPILLA 3",
+      "peso_unitario_kg": 30.6,
+      "figura": "plataformas_trampilla",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127154",
+      "descripcion": "PLATAFORMA SUPLETORIA 0,7",
+      "peso_unitario_kg": 4.1,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127158",
+      "descripcion": "PLATAFORMA SUPLETORIA 1,02",
+      "peso_unitario_kg": 5.5,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127756",
+      "descripcion": "PLATAFORMA SUPLETORIA 1,5",
+      "peso_unitario_kg": 8,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127755",
+      "descripcion": "PLATAFORMA SUPLETORIA 2",
+      "peso_unitario_kg": 10.2,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127754",
+      "descripcion": "PLATAFORMA SUPLETORIA 2,5",
+      "peso_unitario_kg": 12.8,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127753",
+      "descripcion": "PLATAFORMA SUPLETORIA 3",
+      "peso_unitario_kg": 15,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2125643",
+      "descripcion": "PLATAFORMA DE PASO",
+      "peso_unitario_kg": 13,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2128053",
+      "descripcion": "PORTILLON 0,7",
+      "peso_unitario_kg": 3.2,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127309",
+      "descripcion": "PORTILLON 1m C/RODAPIE",
+      "peso_unitario_kg": 7.7,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "N901141",
+      "descripcion": "RODAPIE 0.35",
+      "peso_unitario_kg": 1.3,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2124998",
+      "descripcion": "RODAPIE 0,7",
+      "peso_unitario_kg": 2.6,
+      "figura": "rodapies",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2124999",
+      "descripcion": "RODAPIE 1,02",
+      "peso_unitario_kg": 3.2,
+      "figura": "rodapies",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2124994",
+      "descripcion": "RODAPIE 1,5",
+      "peso_unitario_kg": 4.2,
+      "figura": "rodapies",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2124995",
+      "descripcion": "RODAPIE 2",
+      "peso_unitario_kg": 5.2,
+      "figura": "rodapies",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2124996",
+      "descripcion": "RODAPIE 2,5",
+      "peso_unitario_kg": 6,
+      "figura": "rodapies",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2124997",
+      "descripcion": "RODAPIE 3",
+      "peso_unitario_kg": 6.8,
+      "figura": "rodapies",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2129690",
+      "descripcion": "RUEDA 250 GIRAT. C/ HUSILLO 38",
+      "peso_unitario_kg": 21.9,
+      "figura": "rueda_husillo_250",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127739",
+      "descripcion": "SALVAVOLADIZOS 0,7 BRIO",
+      "peso_unitario_kg": 9,
+      "figura": "salvavoladizos",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127745",
+      "descripcion": "SALVAVOLADIZOS 1,02 BRIO",
+      "peso_unitario_kg": 10,
+      "figura": "salvavoladizos",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2128631",
+      "descripcion": "SOPORTE ENTREPLATAFORMAS 1  (0.32)",
+      "peso_unitario_kg": 2.1,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2128635",
+      "descripcion": "SOPORTE ENTREPLATAFORMAS 2 (0.64)",
+      "peso_unitario_kg": 3.2,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2128637",
+      "descripcion": "SOPORTE ENTREPLATAFORMAS 3 (0.96)",
+      "peso_unitario_kg": 4.3,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127861",
+      "descripcion": "SOPORTE INTERMEDIO 0,7",
+      "peso_unitario_kg": 3.5,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127862",
+      "descripcion": "SOPORTE INTERMEDIO 1,02",
+      "peso_unitario_kg": 4.7,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127863",
+      "descripcion": "SOPORTE INTERMEDIO 1,5",
+      "peso_unitario_kg": 6.4,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127864",
+      "descripcion": "SOPORTE INTERMEDIO 2",
+      "peso_unitario_kg": 8.2,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127865",
+      "descripcion": "SOPORTE INTERMEDIO 2,5",
+      "peso_unitario_kg": 10.1,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127733",
+      "descripcion": "SOPORTE PLATAFORMA 1,5",
+      "peso_unitario_kg": 12.2,
+      "figura": "soportes_plataforma",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127728",
+      "descripcion": "SOPORTE PLATAFORMA 2",
+      "peso_unitario_kg": 17,
+      "figura": "soportes_plataforma",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127724",
+      "descripcion": "SOPORTE PLATAFORMA 2,5",
+      "peso_unitario_kg": 20.1,
+      "figura": "soportes_plataforma",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "2127719",
+      "descripcion": "SOPORTE PLATAFORMA 3",
+      "peso_unitario_kg": 23.9,
+      "figura": "soportes_plataforma",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "104231",
+      "descripcion": "TACOS DE MADERA 20X20",
+      "peso_unitario_kg": 2,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "104232",
+      "descripcion": "TACOS DE MADERA 30X30",
+      "peso_unitario_kg": 3,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2125288",
+      "descripcion": "TUBO 48/0.50 M",
+      "peso_unitario_kg": 1.8,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "N900382",
+      "descripcion": "TUBO 48/1.00 M",
+      "peso_unitario_kg": 3.6,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "N900383",
+      "descripcion": "TUBO 48/1.20 M",
+      "peso_unitario_kg": 4.32,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "N900530",
+      "descripcion": "TUBO 48/1.50 M",
+      "peso_unitario_kg": 5.4,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "N900531",
+      "descripcion": "TUBO 48/2.00 M",
+      "peso_unitario_kg": 7.2,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127510",
+      "descripcion": "TUBO C/DISCO",
+      "peso_unitario_kg": 1.4,
+      "figura": "tubo_disco",
+      "pagina": 17,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    },
+    {
+      "codigo": "241230",
+      "descripcion": "TORNILLO M12x30 DIN-9338.8",
+      "peso_unitario_kg": 0.04,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "9371529",
+      "descripcion": "TUERCA MARIPOSA M-12 DIN315",
+      "peso_unitario_kg": 0.06,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "241008",
+      "descripcion": "TUERCA AUTOSEG M10 DIN-985-8.8",
+      "peso_unitario_kg": 0.01,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127215",
+      "descripcion": "GANCHO IZADO DORPA-BRIO",
+      "peso_unitario_kg": 2.8,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2125612",
+      "descripcion": "AMPLIAPLATAFORMA M 1,02",
+      "peso_unitario_kg": 6.5,
+      "figura": null,
+      "pagina": null,
+      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+    },
+    {
+      "codigo": "2127693",
+      "descripcion": "PASA CAMIONES 6",
+      "peso_unitario_kg": 68,
+      "figura": "pasa_camiones",
+      "pagina": 18,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
+    }
+  ]
+}

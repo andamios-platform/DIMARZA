@@ -1,5 +1,5 @@
 /* DIMARZA · Referencias visuales ULMA por código (catálogo DATA).  
-   102 fichas visuales individuales por código; fotos oficiales tendrán prioridad cuando se incorporen.
+   Recortes oficiales validados por código; sin imágenes esquemáticas sustitutivas.
    Para fotos verificadas, colocar img/materiales/ulma/<CODIGO>.webp o .jpg en GitHub.
    No interviene en registro de KARDEX ni Apps Script. */
 (function () {
@@ -102,31 +102,28 @@
     const enlace=modal.querySelector('.link-visual-ulma');
     nombre.textContent=item?.nombre||subgrupo;
     codigo.textContent='Código: '+(item?.codigo||'No identificado en DATA')+(item&&item.peso>0?'  ·  Peso unitario: '+item.peso.toLocaleString('es-PE')+' kg':'');
-    const esquema=directorio+cat+'.svg';
-    const codigoFoto=item?.codigo||'';
-    const individual=codigoFoto?directorio+codigoFoto+'.svg':esquema;
-    // Prioridad: fotografía específica por código; luego ficha individual por código.
-    // Las imágenes esquemáticas contienen una advertencia de su carácter referencial.
-    foto.onload=function(){
-      nota.textContent=(this.dataset.fase==='webp'||this.dataset.fase==='jpg')
-        ?'Fotografía del código seleccionado. Comprueba siempre el nombre, el código y las características físicas antes de registrar el movimiento.'
-        :(this.dataset.fase==='individual'
-          ?'Ficha esquemática individual de este código. Identifica las dimensiones y la configuración; consulta el catálogo original para verificar detalles constructivos.'
-          :'Esquema general de la familia. La identificación final debe realizarse por código y descripción.');
-    };
-    foto.onerror=function(){
-      if(this.dataset.fase==='webp'){this.dataset.fase='jpg';this.src=directorio+codigoFoto+'.jpg';}
-      else if(this.dataset.fase==='jpg'){this.dataset.fase='individual';this.src=individual;}
-      else if(this.dataset.fase==='individual'){this.dataset.fase='esquema';this.src=esquema;}
-      else {this.onerror=null;nota.textContent='No hay imagen disponible para este código. Revisa el catálogo oficial.';this.style.display='none';}
-    };
-    foto.style.display='block';
-    foto.alt='Vista del material '+(item?.nombre||subgrupo)+' ('+(codigoFoto||'sin código')+')';
-    nota.textContent='Cargando referencia del material…';
-    if(codigoFoto){foto.dataset.fase='webp';foto.src=directorio+codigoFoto+'.webp';}
-    else {foto.dataset.fase='esquema';foto.src=esquema;}
-    enlace.href=catalogoOficial;
-    enlace.textContent='Consultar catálogo original de ULMA';
+    const codigoMaterial = item?.codigo || '';
+    const mapa = window.DIMARZA_ULMA_RECORTES || {};
+    const recorte = mapa[codigoMaterial] || null;
+    const contenedor = modal.querySelector('.marco-visual-ulma');
+    const img = foto;
+    img.onerror=null;
+    img.onload=null;
+    img.style.display='none';
+    nota.textContent = recorte
+      ? 'Este código utiliza el dibujo original de ULMA BRIO, compartido con otras medidas de la misma familia. Verifica la medida en la descripción.'
+      : 'Recorte del catálogo todavía no validado para este código. No se mostrará un dibujo aproximado que pueda confundir materiales.';
+    enlace.href=catalogoOficial+(recorte?'#page='+recorte.pagina:'');
+    enlace.textContent=recorte?'Consultar página '+recorte.pagina+' del manual ULMA':'Consultar catálogo ULMA para identificación';
+    if(recorte){
+       img.alt='Recorte auténtico del catálogo ULMA para '+(item?.nombre||subgrupo);
+       img.onload=()=>{img.style.display='block';};
+       img.onerror=()=>{
+         img.style.display='none';
+         nota.textContent='La imagen del catálogo no está disponible todavía. Usa el enlace al manual original; no se mostrará un esquema artificial.';
+       };
+       img.src=recorte.imagen;
+    }
     modal.classList.add('abierto');
   }
   function prepararFila(fila){
