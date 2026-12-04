@@ -105,22 +105,29 @@
     const codigoMaterial = item?.codigo || '';
     const mapa = window.DIMARZA_ULMA_RECORTES || {};
     const recorte = mapa[codigoMaterial] || null;
-    const contenedor = modal.querySelector('.marco-visual-ulma');
     const img = foto;
     img.onerror=null;
     img.onload=null;
     img.style.display='none';
+    const fuenteManual=recorte?.fuente==='BRIO_HISTORICO'
+      ?'https://api.aecweb.com.br/cls/catalogos/ulma/andaime_brio.pdf'
+      :catalogoOficial;
+    const tipoReferencia=recorte?.estado==='REFERENCIA_POR_FAMILIA';
     nota.textContent = recorte
-      ? 'Este código utiliza el dibujo original de ULMA BRIO, compartido con otras medidas de la misma familia. Verifica la medida en la descripción.'
-      : 'Recorte del catálogo todavía no validado para este código. No se mostrará un dibujo aproximado que pueda confundir materiales.';
-    enlace.href=catalogoOficial+(recorte?'#page='+recorte.pagina:'');
-    enlace.textContent=recorte?'Consultar página '+recorte.pagina+' del manual ULMA':'Consultar catálogo ULMA para identificación';
+      ? (tipoReferencia
+        ?'El dibujo es un recorte auténtico de ULMA que representa la familia, pero este código específico no aparece en la tabla del manual consultado. Confirma las medidas y conexiones.'
+        :'Dibujo original del catálogo ULMA BRIO. Varias medidas comparten la misma figura; verifica el código y las dimensiones en el nombre.')
+      :'No se identificó un recorte del catálogo para este código. No se mostrará una imagen aproximada que pueda confundir materiales.';
+    enlace.href=fuenteManual+(recorte?'#page='+recorte.pagina:'');
+    enlace.textContent=recorte
+      ?'Consultar página '+recorte.pagina+' del catálogo ULMA ('+(recorte.fuente==='BRIO_HISTORICO'?'histórico':'BRIO')+')'
+      :'Consultar catálogo ULMA para identificación';
     if(recorte){
-       img.alt='Recorte auténtico del catálogo ULMA para '+(item?.nombre||subgrupo);
+       img.alt='Dibujo original del catálogo ULMA para '+(item?.nombre||subgrupo);
        img.onload=()=>{img.style.display='block';};
        img.onerror=()=>{
          img.style.display='none';
-         nota.textContent='La imagen del catálogo no está disponible todavía. Usa el enlace al manual original; no se mostrará un esquema artificial.';
+         nota.textContent='El recorte del catálogo no está disponible todavía. Abre el manual original; no se mostrará un esquema inventado.';
        };
        img.src=recorte.imagen;
     }

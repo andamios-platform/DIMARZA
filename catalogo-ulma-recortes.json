@@ -15,7 +15,8 @@
       "codigos": [
         "2124902",
         "2124907"
-      ]
+      ],
+      "fuente": "BRIO_OFICIAL"
     },
     "pies_con_enchufe": {
       "pagina": 17,
@@ -31,7 +32,8 @@
         "2127501",
         "2127502",
         "2127503"
-      ]
+      ],
+      "fuente": "BRIO_OFICIAL"
     },
     "diagonales": {
       "pagina": 17,
@@ -49,7 +51,8 @@
         "2127542",
         "2127618",
         "2127543"
-      ]
+      ],
+      "fuente": "BRIO_OFICIAL"
     },
     "rueda_husillo_250": {
       "pagina": 17,
@@ -62,7 +65,8 @@
       "archivo": "img/materiales/ulma-catalogo/rueda_husillo_250.webp",
       "codigos": [
         "2129690"
-      ]
+      ],
+      "fuente": "BRIO_OFICIAL"
     },
     "brazos": {
       "pagina": 17,
@@ -81,7 +85,8 @@
         "2127525",
         "2127526",
         "2127527"
-      ]
+      ],
+      "fuente": "BRIO_OFICIAL"
     },
     "soportes_plataforma": {
       "pagina": 17,
@@ -97,7 +102,8 @@
         "2127728",
         "2127724",
         "2127719"
-      ]
+      ],
+      "fuente": "BRIO_OFICIAL"
     },
     "tubo_disco": {
       "pagina": 17,
@@ -110,7 +116,8 @@
       "archivo": "img/materiales/ulma-catalogo/tubo_disco.webp",
       "codigos": [
         "2127510"
-      ]
+      ],
+      "fuente": "BRIO_OFICIAL"
     },
     "rodapies": {
       "pagina": 18,
@@ -128,7 +135,8 @@
         "2124995",
         "2124996",
         "2124997"
-      ]
+      ],
+      "fuente": "BRIO_OFICIAL"
     },
     "plataformas": {
       "pagina": 18,
@@ -146,7 +154,8 @@
         "2127715",
         "2127714",
         "2127713"
-      ]
+      ],
+      "fuente": "BRIO_OFICIAL"
     },
     "plataformas_trampilla": {
       "pagina": 18,
@@ -161,7 +170,8 @@
         "2127868",
         "2127867",
         "2127712"
-      ]
+      ],
+      "fuente": "BRIO_OFICIAL"
     },
     "salvavoladizos": {
       "pagina": 18,
@@ -175,7 +185,8 @@
       "codigos": [
         "2127739",
         "2127745"
-      ]
+      ],
+      "fuente": "BRIO_OFICIAL"
     },
     "ampliaplataformas": {
       "pagina": 18,
@@ -189,7 +200,8 @@
       "codigos": [
         "2127680",
         "2127681"
-      ]
+      ],
+      "fuente": "BRIO_OFICIAL"
     },
     "pasa_camiones": {
       "pagina": 18,
@@ -202,7 +214,161 @@
       "archivo": "img/materiales/ulma-catalogo/pasa_camiones.webp",
       "codigos": [
         "2127693"
-      ]
+      ],
+      "fuente": "BRIO_OFICIAL"
+    },
+    "pies_sin_enchufe": {
+      "pagina": 8,
+      "rect": [
+        0.078,
+        0.381,
+        0.241,
+        0.529
+      ],
+      "archivo": "img/materiales/ulma-catalogo/pies_sin_enchufe.webp",
+      "codigos": [
+        "2127958",
+        "2127605",
+        "2127859",
+        "2127860",
+        "2127981"
+      ],
+      "fuente": "BRIO_HISTORICO"
+    },
+    "plataformas_supletorias": {
+      "pagina": 8,
+      "rect": [
+        0.301,
+        0.662,
+        0.48,
+        0.743
+      ],
+      "archivo": "img/materiales/ulma-catalogo/plataformas_supletorias.webp",
+      "codigos": [
+        "2127756",
+        "2127755",
+        "2127754",
+        "2127753",
+        "2127154",
+        "2127158"
+      ],
+      "fuente": "BRIO_HISTORICO"
+    },
+    "ampliaplataforma_032": {
+      "pagina": 8,
+      "rect": [
+        0.305,
+        0.495,
+        0.466,
+        0.575
+      ],
+      "archivo": "img/materiales/ulma-catalogo/ampliaplataforma_032.webp",
+      "codigos": [
+        "2127679"
+      ],
+      "fuente": "BRIO_HISTORICO"
+    },
+    "abrazadera_giratoria": {
+      "pagina": 9,
+      "rect": [
+        0.765,
+        0.321,
+        0.929,
+        0.399
+      ],
+      "archivo": "img/materiales/ulma-catalogo/abrazadera_giratoria.webp",
+      "codigos": [
+        "2125147"
+      ],
+      "fuente": "BRIO_HISTORICO"
+    },
+    "abrazadera_fija": {
+      "pagina": 9,
+      "rect": [
+        0.751,
+        0.499,
+        0.936,
+        0.599
+      ],
+      "archivo": "img/materiales/ulma-catalogo/abrazadera_fija.webp",
+      "codigos": [
+        "2125148"
+      ],
+      "fuente": "BRIO_HISTORICO"
+    },
+    "abrazadera_enchufe": {
+      "pagina": 9,
+      "rect": [
+        0.766,
+        0.688,
+        0.927,
+        0.766
+      ],
+      "archivo": "img/materiales/ulma-catalogo/abrazadera_enchufe.webp",
+      "codigos": [
+        "2125309"
+      ],
+      "fuente": "BRIO_HISTORICO"
+    },
+    "pie_barandilla": {
+      "pagina": 9,
+      "rect": [
+        0.107,
+        0.555,
+        0.211,
+        0.665
+      ],
+      "archivo": "img/materiales/ulma-catalogo/pie_barandilla.webp",
+      "codigos": [
+        "2127656"
+      ],
+      "fuente": "BRIO_HISTORICO"
+    },
+    "tubos_48": {
+      "pagina": 9,
+      "rect": [
+        0.087,
+        0.821,
+        0.212,
+        0.883
+      ],
+      "archivo": "img/materiales/ulma-catalogo/tubos_48.webp",
+      "codigos": [
+        "2125288",
+        "N900382",
+        "N900383",
+        "N900530",
+        "N900531"
+      ],
+      "fuente": "BRIO_HISTORICO"
+    },
+    "brazo_extensible": {
+      "pagina": 9,
+      "rect": [
+        0.526,
+        0.691,
+        0.71,
+        0.877
+      ],
+      "archivo": "img/materiales/ulma-catalogo/brazo_extensible.webp",
+      "codigos": [
+        "2127813"
+      ],
+      "fuente": "BRIO_HISTORICO"
+    },
+    "zancadas_escaleras": {
+      "pagina": 9,
+      "rect": [
+        0.067,
+        0.132,
+        0.243,
+        0.3
+      ],
+      "archivo": "img/materiales/ulma-catalogo/zancadas_escaleras.webp",
+      "codigos": [
+        "ZAN-01"
+      ],
+      "fuente": "BRIO_HISTORICO"
     }
   },
   "materiales": [
@@ -234,33 +400,33 @@
       "codigo": "ZAN-01",
       "descripcion": "ZANCADAS ESCALERAS",
       "peso_unitario_kg": 25,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "zancadas_escaleras",
+      "pagina": 9,
+      "estado": "REFERENCIA_POR_FAMILIA"
     },
     {
       "codigo": "2125309",
       "descripcion": "ABRAZADERA 48 C/ENCHUFE",
       "peso_unitario_kg": 1.4,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "abrazadera_enchufe",
+      "pagina": 9,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2125148",
       "descripcion": "ABRAZADERA FIJA 48/48",
       "peso_unitario_kg": 1.2,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "abrazadera_fija",
+      "pagina": 9,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2125147",
       "descripcion": "ABRAZADERA GIRATORIA 48/48",
       "peso_unitario_kg": 1.3,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "abrazadera_giratoria",
+      "pagina": 9,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2128077",
@@ -274,9 +440,9 @@
       "codigo": "2127679",
       "descripcion": "AMPLIAPLATAFORMA 0,32",
       "peso_unitario_kg": 2.3,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "ampliaplataforma_032",
+      "pagina": 8,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2127680",
@@ -362,9 +528,9 @@
       "codigo": "2127813",
       "descripcion": "BRAZO EXTENSIBLE 2",
       "peso_unitario_kg": 8,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "brazo_extensible",
+      "pagina": 9,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2127540",
@@ -514,9 +680,9 @@
       "codigo": "2127958",
       "descripcion": "PIE 0,5 S/ENCHUFE",
       "peso_unitario_kg": 2.2,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "pies_sin_enchufe",
+      "pagina": 8,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2127500",
@@ -530,9 +696,9 @@
       "codigo": "2127605",
       "descripcion": "PIE 1 S/ENCHUFE",
       "peso_unitario_kg": 4.4,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "pies_sin_enchufe",
+      "pagina": 8,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2127501",
@@ -546,9 +712,9 @@
       "codigo": "2127859",
       "descripcion": "PIE 1,5 S/ENCHUFE",
       "peso_unitario_kg": 6.6,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "pies_sin_enchufe",
+      "pagina": 8,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2127502",
@@ -562,9 +728,9 @@
       "codigo": "2127860",
       "descripcion": "PIE 2 S/ENCHUFE",
       "peso_unitario_kg": 8.5,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "pies_sin_enchufe",
+      "pagina": 8,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2127503",
@@ -578,9 +744,9 @@
       "codigo": "2127981",
       "descripcion": "PIE 3 S/ENCHUFE",
       "peso_unitario_kg": 12.5,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "pies_sin_enchufe",
+      "pagina": 8,
+      "estado": "REFERENCIA_POR_FAMILIA"
     },
     {
       "codigo": "2127718",
@@ -634,9 +800,9 @@
       "codigo": "2127656",
       "descripcion": "PIE BARANDILLA",
       "peso_unitario_kg": 5.2,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "pie_barandilla",
+      "pagina": 9,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2127868",
@@ -666,49 +832,49 @@
       "codigo": "2127154",
       "descripcion": "PLATAFORMA SUPLETORIA 0,7",
       "peso_unitario_kg": 4.1,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "plataformas_supletorias",
+      "pagina": 8,
+      "estado": "REFERENCIA_POR_FAMILIA"
     },
     {
       "codigo": "2127158",
       "descripcion": "PLATAFORMA SUPLETORIA 1,02",
       "peso_unitario_kg": 5.5,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "plataformas_supletorias",
+      "pagina": 8,
+      "estado": "REFERENCIA_POR_FAMILIA"
     },
     {
       "codigo": "2127756",
       "descripcion": "PLATAFORMA SUPLETORIA 1,5",
       "peso_unitario_kg": 8,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "plataformas_supletorias",
+      "pagina": 8,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2127755",
       "descripcion": "PLATAFORMA SUPLETORIA 2",
       "peso_unitario_kg": 10.2,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "plataformas_supletorias",
+      "pagina": 8,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2127754",
       "descripcion": "PLATAFORMA SUPLETORIA 2,5",
       "peso_unitario_kg": 12.8,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "plataformas_supletorias",
+      "pagina": 8,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2127753",
       "descripcion": "PLATAFORMA SUPLETORIA 3",
       "peso_unitario_kg": 15,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "plataformas_supletorias",
+      "pagina": 8,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2125643",
@@ -930,41 +1096,41 @@
       "codigo": "2125288",
       "descripcion": "TUBO 48/0.50 M",
       "peso_unitario_kg": 1.8,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "tubos_48",
+      "pagina": 9,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "N900382",
       "descripcion": "TUBO 48/1.00 M",
       "peso_unitario_kg": 3.6,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "tubos_48",
+      "pagina": 9,
+      "estado": "REFERENCIA_POR_FAMILIA"
     },
     {
       "codigo": "N900383",
       "descripcion": "TUBO 48/1.20 M",
       "peso_unitario_kg": 4.32,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "tubos_48",
+      "pagina": 9,
+      "estado": "REFERENCIA_POR_FAMILIA"
     },
     {
       "codigo": "N900530",
       "descripcion": "TUBO 48/1.50 M",
       "peso_unitario_kg": 5.4,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "tubos_48",
+      "pagina": 9,
+      "estado": "REFERENCIA_POR_FAMILIA"
     },
     {
       "codigo": "N900531",
       "descripcion": "TUBO 48/2.00 M",
       "peso_unitario_kg": 7.2,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "tubos_48",
+      "pagina": 9,
+      "estado": "REFERENCIA_POR_FAMILIA"
     },
     {
       "codigo": "2127510",
@@ -1022,5 +1188,6 @@
       "pagina": 18,
       "estado": "IDENTIFICADO_EN_CATALOGO"
     }
-  ]
+  ],
+  "fuente_secundaria": "https://api.aecweb.com.br/cls/catalogos/ulma/andaime_brio.pdf"
 }
