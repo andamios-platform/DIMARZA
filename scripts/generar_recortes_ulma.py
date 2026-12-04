@@ -22,6 +22,7 @@ sources={
         "https://www.ulmaconstruction.com/en/ulma/media/products-catalogues/brio-catalogue/catalogo-andamio-multidireccional-brio/@@download/file_file/CAT_BRIO_ES.pdf",
     ],
     "BRIO_HISTORICO": [manifest["fuente_secundaria"]],
+    "CIMBRA_BRIO": [manifest["fuente_cimbra"]],
 }
 def obtener_pdf(candidates):
     errors=[]

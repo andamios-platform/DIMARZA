@@ -1,9 +1,10 @@
-/* Catálogo ULMA: dibujos reales extraídos de manuales BRIO, mapeados por código. */
+/* Código ULMA → recorte auténtico de catálogo BRIO */
 window.DIMARZA_ULMA_RECORTES = {
   "ZAN-01": {pagina: 9, imagen: "img/materiales/ulma-catalogo/zancadas_escaleras.webp", figura: "zancadas_escaleras", fuente: "BRIO_HISTORICO", estado: "REFERENCIA_POR_FAMILIA"},
   "2125309": {pagina: 9, imagen: "img/materiales/ulma-catalogo/abrazadera_enchufe.webp", figura: "abrazadera_enchufe", fuente: "BRIO_HISTORICO", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2125148": {pagina: 9, imagen: "img/materiales/ulma-catalogo/abrazadera_fija.webp", figura: "abrazadera_fija", fuente: "BRIO_HISTORICO", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2125147": {pagina: 9, imagen: "img/materiales/ulma-catalogo/abrazadera_giratoria.webp", figura: "abrazadera_giratoria", fuente: "BRIO_HISTORICO", estado: "IDENTIFICADO_EN_CATALOGO"},
+  "2128077": {pagina: 14, imagen: "img/materiales/ulma-catalogo/abrazadera_ipn_cimbra.webp", figura: "abrazadera_ipn_cimbra", fuente: "CIMBRA_BRIO", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2127679": {pagina: 8, imagen: "img/materiales/ulma-catalogo/ampliaplataforma_032.webp", figura: "ampliaplataforma_032", fuente: "BRIO_HISTORICO", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2127680": {pagina: 18, imagen: "img/materiales/ulma-catalogo/ampliaplataformas.webp", figura: "ampliaplataformas", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2127681": {pagina: 18, imagen: "img/materiales/ulma-catalogo/ampliaplataformas.webp", figura: "ampliaplataformas", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
@@ -21,8 +22,10 @@ window.DIMARZA_ULMA_RECORTES = {
   "2127618": {pagina: 17, imagen: "img/materiales/ulma-catalogo/diagonales.webp", figura: "diagonales", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2127542": {pagina: 17, imagen: "img/materiales/ulma-catalogo/diagonales.webp", figura: "diagonales", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2127543": {pagina: 17, imagen: "img/materiales/ulma-catalogo/diagonales.webp", figura: "diagonales", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
+  "2127340": {pagina: 14, imagen: "img/materiales/ulma-catalogo/disco_movil_cimbra.webp", figura: "disco_movil_cimbra", fuente: "CIMBRA_BRIO", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2124902": {pagina: 17, imagen: "img/materiales/ulma-catalogo/husillos_placa.webp", figura: "husillos_placa", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2124907": {pagina: 17, imagen: "img/materiales/ulma-catalogo/husillos_placa.webp", figura: "husillos_placa", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
+  "2127766": {pagina: 2, imagen: "img/materiales/ulma-catalogo/husillo_orientable_cimbra.webp", figura: "husillo_orientable_cimbra", fuente: "CIMBRA_BRIO", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2127958": {pagina: 8, imagen: "img/materiales/ulma-catalogo/pies_sin_enchufe.webp", figura: "pies_sin_enchufe", fuente: "BRIO_HISTORICO", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2127500": {pagina: 17, imagen: "img/materiales/ulma-catalogo/pies_con_enchufe.webp", figura: "pies_con_enchufe", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2127605": {pagina: 8, imagen: "img/materiales/ulma-catalogo/pies_sin_enchufe.webp", figura: "pies_sin_enchufe", fuente: "BRIO_HISTORICO", estado: "IDENTIFICADO_EN_CATALOGO"},
@@ -61,11 +64,12 @@ window.DIMARZA_ULMA_RECORTES = {
   "2127728": {pagina: 17, imagen: "img/materiales/ulma-catalogo/soportes_plataforma.webp", figura: "soportes_plataforma", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2127724": {pagina: 17, imagen: "img/materiales/ulma-catalogo/soportes_plataforma.webp", figura: "soportes_plataforma", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2127719": {pagina: 17, imagen: "img/materiales/ulma-catalogo/soportes_plataforma.webp", figura: "soportes_plataforma", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
-  "2125288": {pagina: 9, imagen: "img/materiales/ulma-catalogo/tubos_48.webp", figura: "tubos_48", fuente: "BRIO_HISTORICO", estado: "IDENTIFICADO_EN_CATALOGO"},
-  "N900382": {pagina: 9, imagen: "img/materiales/ulma-catalogo/tubos_48.webp", figura: "tubos_48", fuente: "BRIO_HISTORICO", estado: "REFERENCIA_POR_FAMILIA"},
-  "N900383": {pagina: 9, imagen: "img/materiales/ulma-catalogo/tubos_48.webp", figura: "tubos_48", fuente: "BRIO_HISTORICO", estado: "REFERENCIA_POR_FAMILIA"},
-  "N900530": {pagina: 9, imagen: "img/materiales/ulma-catalogo/tubos_48.webp", figura: "tubos_48", fuente: "BRIO_HISTORICO", estado: "REFERENCIA_POR_FAMILIA"},
-  "N900531": {pagina: 9, imagen: "img/materiales/ulma-catalogo/tubos_48.webp", figura: "tubos_48", fuente: "BRIO_HISTORICO", estado: "REFERENCIA_POR_FAMILIA"},
+  "2125288": {pagina: 13, imagen: "img/materiales/ulma-catalogo/tubos_48.webp", figura: "tubos_48", fuente: "CIMBRA_BRIO", estado: "IDENTIFICADO_EN_CATALOGO"},
+  "N900382": {pagina: 13, imagen: "img/materiales/ulma-catalogo/tubos_48.webp", figura: "tubos_48", fuente: "CIMBRA_BRIO", estado: "REFERENCIA_POR_FAMILIA"},
+  "N900383": {pagina: 13, imagen: "img/materiales/ulma-catalogo/tubos_48.webp", figura: "tubos_48", fuente: "CIMBRA_BRIO", estado: "REFERENCIA_POR_FAMILIA"},
+  "N900530": {pagina: 13, imagen: "img/materiales/ulma-catalogo/tubos_48.webp", figura: "tubos_48", fuente: "CIMBRA_BRIO", estado: "REFERENCIA_POR_FAMILIA"},
+  "N900531": {pagina: 13, imagen: "img/materiales/ulma-catalogo/tubos_48.webp", figura: "tubos_48", fuente: "CIMBRA_BRIO", estado: "REFERENCIA_POR_FAMILIA"},
   "2127510": {pagina: 17, imagen: "img/materiales/ulma-catalogo/tubo_disco.webp", figura: "tubo_disco", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
+  "2127215": {pagina: 13, imagen: "img/materiales/ulma-catalogo/gancho_izado_dorpa_cimbra.webp", figura: "gancho_izado_dorpa_cimbra", fuente: "CIMBRA_BRIO", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2127693": {pagina: 18, imagen: "img/materiales/ulma-catalogo/pasa_camiones.webp", figura: "pasa_camiones", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"}
 };

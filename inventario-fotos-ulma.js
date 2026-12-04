@@ -109,9 +109,11 @@
     img.onerror=null;
     img.onload=null;
     img.style.display='none';
-    const fuenteManual=recorte?.fuente==='BRIO_HISTORICO'
-      ?'https://api.aecweb.com.br/cls/catalogos/ulma/andaime_brio.pdf'
-      :catalogoOficial;
+    const fuenteManual = recorte?.fuente==='BRIO_HISTORICO'
+      ? 'https://api.aecweb.com.br/cls/catalogos/ulma/andaime_brio.pdf'
+      : recorte?.fuente==='CIMBRA_BRIO'
+        ? "https://www.ulmaconstruction.eus/eu/bezero-arloa/artikuluen-zerrendak/brio-zinbria-artikuluen%20zerrenda/lista-de-articulos-cimbra-brio/@@download/file_file/LISTA_ARTICULOS_CIMBRA_BRIO_ES.pdf"
+        : catalogoOficial;
     const tipoReferencia=recorte?.estado==='REFERENCIA_POR_FAMILIA';
     nota.textContent = recorte
       ? (tipoReferencia
@@ -120,7 +122,7 @@
       :'No se identificó un recorte del catálogo para este código. No se mostrará una imagen aproximada que pueda confundir materiales.';
     enlace.href=fuenteManual+(recorte?'#page='+recorte.pagina:'');
     enlace.textContent=recorte
-      ?'Consultar página '+recorte.pagina+' del catálogo ULMA ('+(recorte.fuente==='BRIO_HISTORICO'?'histórico':'BRIO')+')'
+      ?'Consultar página '+recorte.pagina+' del catálogo ULMA ('+(recorte.fuente==='BRIO_HISTORICO'?'histórico':recorte.fuente==='CIMBRA_BRIO'?'Cimbra BRIO':'BRIO')+')'
       :'Consultar catálogo ULMA para identificación';
     if(recorte){
        img.alt='Dibujo original del catálogo ULMA para '+(item?.nombre||subgrupo);

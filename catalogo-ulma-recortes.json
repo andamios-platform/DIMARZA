@@ -325,12 +325,12 @@
       "fuente": "BRIO_HISTORICO"
     },
     "tubos_48": {
-      "pagina": 9,
+      "pagina": 13,
       "rect": [
-        0.058,
-        0.785,
-        0.265,
-        0.894
+        0.155,
+        0.681,
+        0.468,
+        0.966
       ],
       "archivo": "img/materiales/ulma-catalogo/tubos_48.webp",
       "codigos": [
@@ -340,7 +340,7 @@
         "N900530",
         "N900531"
       ],
-      "fuente": "BRIO_HISTORICO"
+      "fuente": "CIMBRA_BRIO"
     },
     "brazo_extensible": {
       "pagina": 9,
@@ -369,6 +369,62 @@
         "ZAN-01"
       ],
       "fuente": "BRIO_HISTORICO"
+    },
+    "husillo_orientable_cimbra": {
+      "pagina": 2,
+      "rect": [
+        0.253,
+        0.513,
+        0.365,
+        0.731
+      ],
+      "archivo": "img/materiales/ulma-catalogo/husillo_orientable_cimbra.webp",
+      "codigos": [
+        "2127766"
+      ],
+      "fuente": "CIMBRA_BRIO"
+    },
+    "gancho_izado_dorpa_cimbra": {
+      "pagina": 13,
+      "rect": [
+        0.252,
+        0.353,
+        0.355,
+        0.513
+      ],
+      "archivo": "img/materiales/ulma-catalogo/gancho_izado_dorpa_cimbra.webp",
+      "codigos": [
+        "2127215"
+      ],
+      "fuente": "CIMBRA_BRIO"
+    },
+    "disco_movil_cimbra": {
+      "pagina": 14,
+      "rect": [
+        0.253,
+        0.345,
+        0.373,
+        0.47
+      ],
+      "archivo": "img/materiales/ulma-catalogo/disco_movil_cimbra.webp",
+      "codigos": [
+        "2127340"
+      ],
+      "fuente": "CIMBRA_BRIO"
+    },
+    "abrazadera_ipn_cimbra": {
+      "pagina": 14,
+      "rect": [
+        0.25,
+        0.596,
+        0.371,
+        0.704
+      ],
+      "archivo": "img/materiales/ulma-catalogo/abrazadera_ipn_cimbra.webp",
+      "codigos": [
+        "2128077"
+      ],
+      "fuente": "CIMBRA_BRIO"
     }
   },
   "materiales": [
@@ -432,9 +488,9 @@
       "codigo": "2128077",
       "descripcion": "ABRAZADERA IPN",
       "peso_unitario_kg": 1.6,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "abrazadera_ipn_cimbra",
+      "pagina": 14,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2127679",
@@ -584,9 +640,9 @@
       "codigo": "2127340",
       "descripcion": "DISCO MOVIL",
       "peso_unitario_kg": 1.3,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "disco_movil_cimbra",
+      "pagina": 14,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2127825",
@@ -632,9 +688,9 @@
       "codigo": "2127766",
       "descripcion": "HUSILLO ORIENTABLE",
       "peso_unitario_kg": 7.8,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "husillo_orientable_cimbra",
+      "pagina": 2,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2127818",
@@ -1097,7 +1153,7 @@
       "descripcion": "TUBO 48/0.50 M",
       "peso_unitario_kg": 1.8,
       "figura": "tubos_48",
-      "pagina": 9,
+      "pagina": 13,
       "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
@@ -1105,7 +1161,7 @@
       "descripcion": "TUBO 48/1.00 M",
       "peso_unitario_kg": 3.6,
       "figura": "tubos_48",
-      "pagina": 9,
+      "pagina": 13,
       "estado": "REFERENCIA_POR_FAMILIA"
     },
     {
@@ -1113,7 +1169,7 @@
       "descripcion": "TUBO 48/1.20 M",
       "peso_unitario_kg": 4.32,
       "figura": "tubos_48",
-      "pagina": 9,
+      "pagina": 13,
       "estado": "REFERENCIA_POR_FAMILIA"
     },
     {
@@ -1121,7 +1177,7 @@
       "descripcion": "TUBO 48/1.50 M",
       "peso_unitario_kg": 5.4,
       "figura": "tubos_48",
-      "pagina": 9,
+      "pagina": 13,
       "estado": "REFERENCIA_POR_FAMILIA"
     },
     {
@@ -1129,7 +1185,7 @@
       "descripcion": "TUBO 48/2.00 M",
       "peso_unitario_kg": 7.2,
       "figura": "tubos_48",
-      "pagina": 9,
+      "pagina": 13,
       "estado": "REFERENCIA_POR_FAMILIA"
     },
     {
@@ -1168,9 +1224,9 @@
       "codigo": "2127215",
       "descripcion": "GANCHO IZADO DORPA-BRIO",
       "peso_unitario_kg": 2.8,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "gancho_izado_dorpa_cimbra",
+      "pagina": 13,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2125612",
@@ -1189,5 +1245,6 @@
       "estado": "IDENTIFICADO_EN_CATALOGO"
     }
   ],
-  "fuente_secundaria": "https://api.aecweb.com.br/cls/catalogos/ulma/andaime_brio.pdf"
+  "fuente_secundaria": "https://api.aecweb.com.br/cls/catalogos/ulma/andaime_brio.pdf",
+  "fuente_cimbra": "https://www.ulmaconstruction.eus/eu/bezero-arloa/artikuluen-zerrendak/brio-zinbria-artikuluen%20zerrenda/lista-de-articulos-cimbra-brio/@@download/file_file/LISTA_ARTICULOS_CIMBRA_BRIO_ES.pdf"
 }
