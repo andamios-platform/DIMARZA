@@ -67,10 +67,10 @@
     "brazos": {
       "pagina": 17,
       "rect": [
-        0.386,
-        0.583,
-        0.607,
-        0.684
+        0.367,
+        0.573,
+        0.63,
+        0.696
       ],
       "archivo": "img/materiales/ulma-catalogo/brazos.webp",
       "codigos": [
@@ -166,10 +166,10 @@
     "salvavoladizos": {
       "pagina": 18,
       "rect": [
-        0.407,
-        0.34,
-        0.597,
-        0.536
+        0.395,
+        0.343,
+        0.619,
+        0.557
       ],
       "archivo": "img/materiales/ulma-catalogo/salvavoladizos.webp",
       "codigos": [
@@ -180,10 +180,10 @@
     "ampliaplataformas": {
       "pagina": 18,
       "rect": [
-        0.431,
-        0.632,
-        0.593,
-        0.761
+        0.393,
+        0.62,
+        0.635,
+        0.804
       ],
       "archivo": "img/materiales/ulma-catalogo/ampliaplataformas.webp",
       "codigos": [
@@ -194,10 +194,10 @@
     "pasa_camiones": {
       "pagina": 18,
       "rect": [
-        0.667,
-        0.184,
-        0.917,
-        0.312
+        0.666,
+        0.185,
+        0.919,
+        0.309
       ],
       "archivo": "img/materiales/ulma-catalogo/pasa_camiones.webp",
       "codigos": [
