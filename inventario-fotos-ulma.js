@@ -1,5 +1,5 @@
 /* DIMARZA · Referencias visuales ULMA por código (catálogo DATA).  
-   Primera etapa: esquemas técnicos referenciales y enlace al catálogo oficial.
+   102 fichas visuales individuales por código; fotos oficiales tendrán prioridad cuando se incorporen.
    Para fotos verificadas, colocar img/materiales/ulma/<CODIGO>.webp o .jpg en GitHub.
    No interviene en registro de KARDEX ni Apps Script. */
 (function () {
@@ -104,19 +104,29 @@
     codigo.textContent='Código: '+(item?.codigo||'No identificado en DATA')+(item&&item.peso>0?'  ·  Peso unitario: '+item.peso.toLocaleString('es-PE')+' kg':'');
     const esquema=directorio+cat+'.svg';
     const codigoFoto=item?.codigo||'';
-    // Si existe una fotografía real autorizada, se mostrará con prioridad.
-    // Si aún no se ha cargado, mostramos la ilustración referencial de esa familia.
-    foto.onerror=null;
-    foto.alt='Referencia visual '+(item?.nombre||subgrupo);
-    foto.onerror=function(){
-      if(this.dataset.fase==='webp') {this.dataset.fase='jpg';this.src=directorio+codigoFoto+'.jpg';}
-      else {this.onerror=null;this.dataset.fase='esquema';this.src=esquema;}
+    const individual=codigoFoto?directorio+codigoFoto+'.svg':esquema;
+    // Prioridad: fotografía específica por código; luego ficha individual por código.
+    // Las imágenes esquemáticas contienen una advertencia de su carácter referencial.
+    foto.onload=function(){
+      nota.textContent=(this.dataset.fase==='webp'||this.dataset.fase==='jpg')
+        ?'Fotografía del código seleccionado. Comprueba siempre el nombre, el código y las características físicas antes de registrar el movimiento.'
+        :(this.dataset.fase==='individual'
+          ?'Ficha esquemática individual de este código. Identifica las dimensiones y la configuración; consulta el catálogo original para verificar detalles constructivos.'
+          :'Esquema general de la familia. La identificación final debe realizarse por código y descripción.');
     };
+    foto.onerror=function(){
+      if(this.dataset.fase==='webp'){this.dataset.fase='jpg';this.src=directorio+codigoFoto+'.jpg';}
+      else if(this.dataset.fase==='jpg'){this.dataset.fase='individual';this.src=individual;}
+      else if(this.dataset.fase==='individual'){this.dataset.fase='esquema';this.src=esquema;}
+      else {this.onerror=null;nota.textContent='No hay imagen disponible para este código. Revisa el catálogo oficial.';this.style.display='none';}
+    };
+    foto.style.display='block';
+    foto.alt='Vista del material '+(item?.nombre||subgrupo)+' ('+(codigoFoto||'sin código')+')';
+    nota.textContent='Cargando referencia del material…';
     if(codigoFoto){foto.dataset.fase='webp';foto.src=directorio+codigoFoto+'.webp';}
-    else {foto.dataset.fase='esquema';foto.src=esquema;foto.onerror=null;}
-    nota.textContent='Ilustración referencial por familia de material. Para identificar la pieza exacta, comprueba el código, la descripción y las ilustraciones originales del fabricante.';
-    enlace.href=catalogoOficial+'#page='+pagina(cat);
-    enlace.textContent='Ver ilustraciones en catálogo oficial ULMA (pág. '+pagina(cat)+')';
+    else {foto.dataset.fase='esquema';foto.src=esquema;}
+    enlace.href=catalogoOficial;
+    enlace.textContent='Consultar catálogo original de ULMA';
     modal.classList.add('abierto');
   }
   function prepararFila(fila){
