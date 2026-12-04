@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/ulma-catalogo.yml"
       - "scripts/generar_recortes_ulma.py"
+      - "scripts/inspeccionar_catalogo_brio_clasico.py"
       - "catalogo-ulma-recortes.json"
 
 permissions:
