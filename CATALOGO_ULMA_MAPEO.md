@@ -2,7 +2,7 @@
 
 **Documentación de referencia:** [BRIO moderno](https://www.ulmaconstruction.com/en/ulma/media/products-catalogues/brio-catalogue/catalogo-andamio-multidireccional-brio/@@download/file_file/CAT_BRIO_ES_05B288ESM.pdf) · [BRIO histórico](https://api.aecweb.com.br/cls/catalogos/ulma/andaime_brio.pdf) · [Cimbra BRIO](https://www.ulmaconstruction.eus/eu/bezero-arloa/artikuluen-zerrendak/brio-zinbria-artikuluen%20zerrenda/lista-de-articulos-cimbra-brio/@@download/file_file/LISTA_ARTICULOS_CIMBRA_BRIO_ES.pdf)
 
-**Inventario:** 102 códigos de la hoja DATA. **Referencias visuales:** 72 códigos enlazados a 27 dibujos originales: 64 con coincidencia exacta del código y 8 con un dibujo de la familia (sin coincidencia textual del código); **30 pendientes**. Los pendientes NO muestran gráficos inventados.
+**Inventario:** 102 códigos de la hoja DATA. **Referencias visuales:** 72 códigos enlazados a 27 dibujos originales de manuales BRIO (64 con coincidencia de código y 8 de la misma familia), más 1 imagen técnica suministrada por DIMARZA para la PLATAFORMA DE PASO (2125643). Total: **73 códigos con imagen**, **29 pendientes**. Los pendientes NO muestran gráficos inventados.
 
 Las imágenes se recortan del manual real en la automatización `scripts/generar_recortes_ulma.py`, se guardan bajo `img/materiales/ulma-catalogo/` y se cargan únicamente al pulsar el ojito. No se altera el Apps Script ni el KARDEX.
 
@@ -71,7 +71,7 @@ Las imágenes se recortan del manual real en la automatización `scripts/generar
 | 2127755 | PLATAFORMA SUPLETORIA 2 | Código validado | BRIO_HISTORICO | 8 | plataformas_supletorias |
 | 2127754 | PLATAFORMA SUPLETORIA 2,5 | Código validado | BRIO_HISTORICO | 8 | plataformas_supletorias |
 | 2127753 | PLATAFORMA SUPLETORIA 3 | Código validado | BRIO_HISTORICO | 8 | plataformas_supletorias |
-| 2125643 | PLATAFORMA DE PASO | Pendiente | — | — | — |
+| 2125643 | PLATAFORMA DE PASO | Aporte de DIMARZA | APORTE_USUARIO | — | plataforma_de_paso |
 | 2128053 | PORTILLON 0,7 | Pendiente | — | — | — |
 | 2127309 | PORTILLON 1m C/RODAPIE | Pendiente | — | — | — |
 | N901141 | RODAPIE 0.35 | Pendiente | — | — | — |

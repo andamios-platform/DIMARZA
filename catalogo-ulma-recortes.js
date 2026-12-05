@@ -1,4 +1,4 @@
-/* Código ULMA → recorte auténtico de catálogo BRIO */
+/* Referencias visuales ULMA asociadas a códigos de DATA (manuales y aportes verificados). */
 window.DIMARZA_ULMA_RECORTES = {
   "ZAN-01": {pagina: 9, imagen: "img/materiales/ulma-catalogo/zancadas_escaleras.webp", figura: "zancadas_escaleras", fuente: "BRIO_HISTORICO", estado: "REFERENCIA_POR_FAMILIA"},
   "2125309": {pagina: 9, imagen: "img/materiales/ulma-catalogo/abrazadera_enchufe.webp", figura: "abrazadera_enchufe", fuente: "BRIO_HISTORICO", estado: "IDENTIFICADO_EN_CATALOGO"},
@@ -51,6 +51,7 @@ window.DIMARZA_ULMA_RECORTES = {
   "2127755": {pagina: 8, imagen: "img/materiales/ulma-catalogo/plataformas_supletorias.webp", figura: "plataformas_supletorias", fuente: "BRIO_HISTORICO", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2127754": {pagina: 8, imagen: "img/materiales/ulma-catalogo/plataformas_supletorias.webp", figura: "plataformas_supletorias", fuente: "BRIO_HISTORICO", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2127753": {pagina: 8, imagen: "img/materiales/ulma-catalogo/plataformas_supletorias.webp", figura: "plataformas_supletorias", fuente: "BRIO_HISTORICO", estado: "IDENTIFICADO_EN_CATALOGO"},
+  "2125643": {pagina: null, imagen: "img/materiales/ulma-catalogo/2125643.png", figura: "plataforma_de_paso", fuente: "APORTE_USUARIO", estado: "IMAGEN_APORTADA_POR_USUARIO"},
   "2124998": {pagina: 18, imagen: "img/materiales/ulma-catalogo/rodapies.webp", figura: "rodapies", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2124999": {pagina: 18, imagen: "img/materiales/ulma-catalogo/rodapies.webp", figura: "rodapies", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2124994": {pagina: 18, imagen: "img/materiales/ulma-catalogo/rodapies.webp", figura: "rodapies", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},

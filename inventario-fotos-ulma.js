@@ -105,6 +105,7 @@
     const codigoMaterial = item?.codigo || '';
     const mapa = window.DIMARZA_ULMA_RECORTES || {};
     const recorte = mapa[codigoMaterial] || null;
+    const aporteUsuario = recorte?.fuente === 'APORTE_USUARIO';
     const img = foto;
     img.onerror=null;
     img.onload=null;
@@ -112,24 +113,28 @@
     const fuenteManual = recorte?.fuente==='BRIO_HISTORICO'
       ? 'https://api.aecweb.com.br/cls/catalogos/ulma/andaime_brio.pdf'
       : recorte?.fuente==='CIMBRA_BRIO'
-        ? "https://www.ulmaconstruction.eus/eu/bezero-arloa/artikuluen-zerrendak/brio-zinbria-artikuluen%20zerrenda/lista-de-articulos-cimbra-brio/@@download/file_file/LISTA_ARTICULOS_CIMBRA_BRIO_ES.pdf"
+        ? 'https://www.ulmaconstruction.eus/eu/bezero-arloa/artikuluen-zerrendak/brio-zinbria-artikuluen%20zerrenda/lista-de-articulos-cimbra-brio/@@download/file_file/LISTA_ARTICULOS_CIMBRA_BRIO_ES.pdf'
         : catalogoOficial;
     const tipoReferencia=recorte?.estado==='REFERENCIA_POR_FAMILIA';
-    nota.textContent = recorte
-      ? (tipoReferencia
-        ?'El dibujo es un recorte auténtico de ULMA que representa la familia, pero este código específico no aparece en la tabla del manual consultado. Confirma las medidas y conexiones.'
-        :'Dibujo original del catálogo ULMA BRIO. Varias medidas comparten la misma figura; verifica el código y las dimensiones en el nombre.')
-      :'No se identificó un recorte del catálogo para este código. No se mostrará una imagen aproximada que pueda confundir materiales.';
-    enlace.href=fuenteManual+(recorte?'#page='+recorte.pagina:'');
-    enlace.textContent=recorte
-      ?'Consultar página '+recorte.pagina+' del catálogo ULMA ('+(recorte.fuente==='BRIO_HISTORICO'?'histórico':recorte.fuente==='CIMBRA_BRIO'?'Cimbra BRIO':'BRIO')+')'
-      :'Consultar catálogo ULMA para identificación';
+    nota.textContent = aporteUsuario
+      ? 'Dibujo técnico proporcionado por DIMARZA para este código. Se conservaron sus vistas y cotas de referencia.'
+      : recorte
+        ? (tipoReferencia
+          ? 'El dibujo es un recorte auténtico de ULMA que representa la familia, pero este código específico no aparece en la tabla del manual consultado. Confirma las medidas y conexiones.'
+          : 'Dibujo original del catálogo ULMA BRIO. Varias medidas comparten la misma figura; verifica el código y las dimensiones en el nombre.')
+        : 'No se identificó un recorte del catálogo para este código. No se mostrará una imagen aproximada que pueda confundir materiales.';
+    enlace.href = aporteUsuario ? recorte.imagen : fuenteManual+(recorte&&recorte.pagina?'#page='+recorte.pagina:'');
+    enlace.textContent = aporteUsuario
+      ? 'Ver dibujo técnico completo'
+      : recorte
+        ? 'Consultar página '+recorte.pagina+' del catálogo ULMA ('+(recorte.fuente==='BRIO_HISTORICO'?'histórico':recorte.fuente==='CIMBRA_BRIO'?'Cimbra BRIO':'BRIO')+')'
+        : 'Consultar catálogo ULMA para identificación';
     if(recorte){
-       img.alt='Dibujo original del catálogo ULMA para '+(item?.nombre||subgrupo);
+       img.alt = 'Vista técnica de '+(item?.nombre||subgrupo);
        img.onload=()=>{img.style.display='block';};
        img.onerror=()=>{
          img.style.display='none';
-         nota.textContent='El recorte del catálogo no está disponible todavía. Abre el manual original; no se mostrará un esquema inventado.';
+         nota.textContent='No se pudo cargar la imagen de este material. Revisa el enlace de referencia.';
        };
        img.src=recorte.imagen;
     }

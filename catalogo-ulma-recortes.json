@@ -425,6 +425,15 @@
         "2128077"
       ],
       "fuente": "CIMBRA_BRIO"
+    },
+    "plataforma_de_paso": {
+      "pagina": null,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/2125643.png",
+      "codigos": [
+        "2125643"
+      ],
+      "fuente": "APORTE_USUARIO"
     }
   },
   "materiales": [
@@ -936,9 +945,9 @@
       "codigo": "2125643",
       "descripcion": "PLATAFORMA DE PASO",
       "peso_unitario_kg": 13,
-      "figura": null,
+      "figura": "plataforma_de_paso",
       "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "estado": "IMAGEN_APORTADA_POR_USUARIO"
     },
     {
       "codigo": "2128053",
