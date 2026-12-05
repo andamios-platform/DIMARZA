@@ -434,6 +434,30 @@
         "2125643"
       ],
       "fuente": "APORTE_USUARIO"
+    },
+    "soporte_intermedio": {
+      "pagina": null,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/soporte_intermedio.webp",
+      "codigos": [
+        "2127861",
+        "2127862",
+        "2127863",
+        "2127864",
+        "2127865"
+      ],
+      "fuente": "APORTE_USUARIO"
+    },
+    "soporte_entreplataformas": {
+      "pagina": null,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/soporte_entreplataformas.webp",
+      "codigos": [
+        "2128631",
+        "2128635",
+        "2128637"
+      ],
+      "fuente": "APORTE_USUARIO"
     }
   },
   "materiales": [
@@ -1049,65 +1073,65 @@
       "codigo": "2128631",
       "descripcion": "SOPORTE ENTREPLATAFORMAS 1  (0.32)",
       "peso_unitario_kg": 2.1,
-      "figura": null,
+      "figura": "soporte_entreplataformas",
       "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "estado": "IMAGEN_APORTADA_POR_USUARIO"
     },
     {
       "codigo": "2128635",
       "descripcion": "SOPORTE ENTREPLATAFORMAS 2 (0.64)",
       "peso_unitario_kg": 3.2,
-      "figura": null,
+      "figura": "soporte_entreplataformas",
       "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "estado": "IMAGEN_APORTADA_POR_USUARIO"
     },
     {
       "codigo": "2128637",
       "descripcion": "SOPORTE ENTREPLATAFORMAS 3 (0.96)",
       "peso_unitario_kg": 4.3,
-      "figura": null,
+      "figura": "soporte_entreplataformas",
       "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "estado": "IMAGEN_APORTADA_POR_USUARIO"
     },
     {
       "codigo": "2127861",
       "descripcion": "SOPORTE INTERMEDIO 0,7",
       "peso_unitario_kg": 3.5,
-      "figura": null,
+      "figura": "soporte_intermedio",
       "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "estado": "IMAGEN_APORTADA_POR_USUARIO"
     },
     {
       "codigo": "2127862",
       "descripcion": "SOPORTE INTERMEDIO 1,02",
       "peso_unitario_kg": 4.7,
-      "figura": null,
+      "figura": "soporte_intermedio",
       "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "estado": "IMAGEN_APORTADA_POR_USUARIO"
     },
     {
       "codigo": "2127863",
       "descripcion": "SOPORTE INTERMEDIO 1,5",
       "peso_unitario_kg": 6.4,
-      "figura": null,
+      "figura": "soporte_intermedio",
       "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "estado": "IMAGEN_APORTADA_POR_USUARIO"
     },
     {
       "codigo": "2127864",
       "descripcion": "SOPORTE INTERMEDIO 2",
       "peso_unitario_kg": 8.2,
-      "figura": null,
+      "figura": "soporte_intermedio",
       "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "estado": "IMAGEN_APORTADA_POR_USUARIO"
     },
     {
       "codigo": "2127865",
       "descripcion": "SOPORTE INTERMEDIO 2,5",
       "peso_unitario_kg": 10.1,
-      "figura": null,
+      "figura": "soporte_intermedio",
       "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "estado": "IMAGEN_APORTADA_POR_USUARIO"
     },
     {
       "codigo": "2127733",

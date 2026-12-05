@@ -1,4 +1,4 @@
-/* Referencias visuales ULMA asociadas a códigos de DATA (manuales y aportes verificados). */
+/* Referencias de ULMA por código: recortes del fabricante y dibujos aportados por DIMARZA. */
 window.DIMARZA_ULMA_RECORTES = {
   "ZAN-01": {pagina: 9, imagen: "img/materiales/ulma-catalogo/zancadas_escaleras.webp", figura: "zancadas_escaleras", fuente: "BRIO_HISTORICO", estado: "REFERENCIA_POR_FAMILIA"},
   "2125309": {pagina: 9, imagen: "img/materiales/ulma-catalogo/abrazadera_enchufe.webp", figura: "abrazadera_enchufe", fuente: "BRIO_HISTORICO", estado: "IDENTIFICADO_EN_CATALOGO"},
@@ -61,6 +61,14 @@ window.DIMARZA_ULMA_RECORTES = {
   "2129690": {pagina: 17, imagen: "img/materiales/ulma-catalogo/rueda_husillo_250.webp", figura: "rueda_husillo_250", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2127739": {pagina: 18, imagen: "img/materiales/ulma-catalogo/salvavoladizos.webp", figura: "salvavoladizos", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2127745": {pagina: 18, imagen: "img/materiales/ulma-catalogo/salvavoladizos.webp", figura: "salvavoladizos", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
+  "2128631": {pagina: null, imagen: "img/materiales/ulma-catalogo/soporte_entreplataformas.webp", figura: "soporte_entreplataformas", fuente: "APORTE_USUARIO", estado: "IMAGEN_APORTADA_POR_USUARIO"},
+  "2128635": {pagina: null, imagen: "img/materiales/ulma-catalogo/soporte_entreplataformas.webp", figura: "soporte_entreplataformas", fuente: "APORTE_USUARIO", estado: "IMAGEN_APORTADA_POR_USUARIO"},
+  "2128637": {pagina: null, imagen: "img/materiales/ulma-catalogo/soporte_entreplataformas.webp", figura: "soporte_entreplataformas", fuente: "APORTE_USUARIO", estado: "IMAGEN_APORTADA_POR_USUARIO"},
+  "2127861": {pagina: null, imagen: "img/materiales/ulma-catalogo/soporte_intermedio.webp", figura: "soporte_intermedio", fuente: "APORTE_USUARIO", estado: "IMAGEN_APORTADA_POR_USUARIO"},
+  "2127862": {pagina: null, imagen: "img/materiales/ulma-catalogo/soporte_intermedio.webp", figura: "soporte_intermedio", fuente: "APORTE_USUARIO", estado: "IMAGEN_APORTADA_POR_USUARIO"},
+  "2127863": {pagina: null, imagen: "img/materiales/ulma-catalogo/soporte_intermedio.webp", figura: "soporte_intermedio", fuente: "APORTE_USUARIO", estado: "IMAGEN_APORTADA_POR_USUARIO"},
+  "2127864": {pagina: null, imagen: "img/materiales/ulma-catalogo/soporte_intermedio.webp", figura: "soporte_intermedio", fuente: "APORTE_USUARIO", estado: "IMAGEN_APORTADA_POR_USUARIO"},
+  "2127865": {pagina: null, imagen: "img/materiales/ulma-catalogo/soporte_intermedio.webp", figura: "soporte_intermedio", fuente: "APORTE_USUARIO", estado: "IMAGEN_APORTADA_POR_USUARIO"},
   "2127733": {pagina: 17, imagen: "img/materiales/ulma-catalogo/soportes_plataforma.webp", figura: "soportes_plataforma", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2127728": {pagina: 17, imagen: "img/materiales/ulma-catalogo/soportes_plataforma.webp", figura: "soportes_plataforma", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
   "2127724": {pagina: 17, imagen: "img/materiales/ulma-catalogo/soportes_plataforma.webp", figura: "soportes_plataforma", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO"},
