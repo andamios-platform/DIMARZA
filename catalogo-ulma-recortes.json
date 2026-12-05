@@ -516,6 +516,42 @@
         "9371529"
       ],
       "fuente": "GUIA_BRIO_USUARIO"
+    },
+    "taco_madera_20x20_guia": {
+      "pagina": 80,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/taco_madera_20x20_guia.webp",
+      "codigos": [
+        "104231"
+      ],
+      "fuente": "GUIA_BRIO_USUARIO"
+    },
+    "husillo_rueda_peru_guia": {
+      "pagina": 82,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/husillo_rueda_peru_guia.webp",
+      "codigos": [
+        "N900583"
+      ],
+      "fuente": "GUIA_BRIO_USUARIO"
+    },
+    "rodapie_035_guia": {
+      "pagina": 92,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/rodapie_035_guia.webp",
+      "codigos": [
+        "N901141"
+      ],
+      "fuente": "GUIA_BRIO_USUARIO"
+    },
+    "tuerca_autoseg_m10_guia": {
+      "pagina": 104,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/tuerca_autoseg_m10_guia.webp",
+      "codigos": [
+        "241008"
+      ],
+      "fuente": "GUIA_BRIO_USUARIO"
     }
   },
   "materiales": [
@@ -771,9 +807,11 @@
       "codigo": "N900583",
       "descripcion": "HUSILLO CON RUEDA - PERU",
       "peso_unitario_kg": 11.8,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "husillo_rueda_peru_guia",
+      "pagina": 82,
+      "estado": "IDENTIFICADO_EN_CATALOGO",
+      "codigo_en_guia": "2129690",
+      "validacion": "ASIGNACION_DIRECTA_DIMARZA"
     },
     {
       "codigo": "2127766",
@@ -1054,9 +1092,11 @@
       "codigo": "N901141",
       "descripcion": "RODAPIE 0.35",
       "peso_unitario_kg": 1.3,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "rodapie_035_guia",
+      "pagina": 92,
+      "estado": "IDENTIFICADO_EN_CATALOGO",
+      "codigo_en_guia": "2124998/2124999/2124994/2124995/2124996/2124997",
+      "validacion": "ASIGNACION_DIRECTA_DIMARZA"
     },
     {
       "codigo": "2124998",
@@ -1230,9 +1270,11 @@
       "codigo": "104231",
       "descripcion": "TACOS DE MADERA 20X20",
       "peso_unitario_kg": 2,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "taco_madera_20x20_guia",
+      "pagina": 80,
+      "estado": "IDENTIFICADO_EN_CATALOGO",
+      "codigo_en_guia": "2127889",
+      "validacion": "ASIGNACION_DIRECTA_DIMARZA"
     },
     {
       "codigo": "104232",
@@ -1311,9 +1353,11 @@
       "codigo": "241008",
       "descripcion": "TUERCA AUTOSEG M10 DIN-985-8.8",
       "peso_unitario_kg": 0.01,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "tuerca_autoseg_m10_guia",
+      "pagina": 104,
+      "estado": "IDENTIFICADO_EN_CATALOGO",
+      "codigo_en_guia": "9056600",
+      "validacion": "ASIGNACION_DIRECTA_DIMARZA"
     },
     {
       "codigo": "2127215",

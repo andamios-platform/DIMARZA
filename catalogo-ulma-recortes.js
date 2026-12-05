@@ -1,4 +1,5 @@
-/* ULMA · Código en DATA a imagen verificada; manuales y recortes autorizados */
+/* ULMA: imágenes de guías oficiales asociadas a códigos del inventario DIMARZA.
+   En 4 referencias, la asignación directa fue solicitada por DIMARZA aunque el código del manual es distinto. */
 window.DIMARZA_ULMA_RECORTES = {
   "ZAN-01": {pagina: 9, imagen: "img/materiales/ulma-catalogo/zancadas_escaleras.webp", figura: "zancadas_escaleras", fuente: "BRIO_HISTORICO", estado: "REFERENCIA_POR_FAMILIA", observacion: ""},
   "2125309": {pagina: 9, imagen: "img/materiales/ulma-catalogo/abrazadera_enchufe.webp", figura: "abrazadera_enchufe", fuente: "BRIO_HISTORICO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
@@ -26,6 +27,7 @@ window.DIMARZA_ULMA_RECORTES = {
   "2127340": {pagina: 14, imagen: "img/materiales/ulma-catalogo/disco_movil_cimbra.webp", figura: "disco_movil_cimbra", fuente: "CIMBRA_BRIO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2124902": {pagina: 17, imagen: "img/materiales/ulma-catalogo/husillos_placa.webp", figura: "husillos_placa", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2124907": {pagina: 17, imagen: "img/materiales/ulma-catalogo/husillos_placa.webp", figura: "husillos_placa", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
+  "N900583": {pagina: 82, imagen: "img/materiales/ulma-catalogo/husillo_rueda_peru_guia.webp", figura: "husillo_rueda_peru_guia", fuente: "GUIA_BRIO_USUARIO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2127766": {pagina: 2, imagen: "img/materiales/ulma-catalogo/husillo_orientable_cimbra.webp", figura: "husillo_orientable_cimbra", fuente: "CIMBRA_BRIO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2127818": {pagina: 96, imagen: "img/materiales/ulma-catalogo/lamina_cubrehuecos_guia.webp", figura: "lamina_cubrehuecos_guia", fuente: "GUIA_BRIO_USUARIO", estado: "REFERENCIA_POR_FAMILIA", observacion: "Dibujo de familia de lámina cubrehuecos. Esta medida no figura en la tabla de la página 96."},
   "2127819": {pagina: 96, imagen: "img/materiales/ulma-catalogo/lamina_cubrehuecos_guia.webp", figura: "lamina_cubrehuecos_guia", fuente: "GUIA_BRIO_USUARIO", estado: "REFERENCIA_POR_FAMILIA", observacion: "Dibujo de familia de lámina cubrehuecos. Esta medida no figura en la tabla de la página 96."},
@@ -59,6 +61,7 @@ window.DIMARZA_ULMA_RECORTES = {
   "2125643": {pagina: null, imagen: "img/materiales/ulma-catalogo/2125643.png", figura: "plataforma_de_paso", fuente: "APORTE_USUARIO", estado: "IMAGEN_APORTADA_POR_USUARIO", observacion: ""},
   "2128053": {pagina: 90, imagen: "img/materiales/ulma-catalogo/portillon_07_guia.webp", figura: "portillon_07_guia", fuente: "GUIA_BRIO_USUARIO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2127309": {pagina: 91, imagen: "img/materiales/ulma-catalogo/portillon_102_rodapie_guia.webp", figura: "portillon_102_rodapie_guia", fuente: "GUIA_BRIO_USUARIO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: "En DATA aparece 1 m; en la guía figura como portillón 1,02 m con rodapié."},
+  "N901141": {pagina: 92, imagen: "img/materiales/ulma-catalogo/rodapie_035_guia.webp", figura: "rodapie_035_guia", fuente: "GUIA_BRIO_USUARIO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2124998": {pagina: 18, imagen: "img/materiales/ulma-catalogo/rodapies.webp", figura: "rodapies", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2124999": {pagina: 18, imagen: "img/materiales/ulma-catalogo/rodapies.webp", figura: "rodapies", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2124994": {pagina: 18, imagen: "img/materiales/ulma-catalogo/rodapies.webp", figura: "rodapies", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
@@ -80,6 +83,7 @@ window.DIMARZA_ULMA_RECORTES = {
   "2127728": {pagina: 17, imagen: "img/materiales/ulma-catalogo/soportes_plataforma.webp", figura: "soportes_plataforma", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2127724": {pagina: 17, imagen: "img/materiales/ulma-catalogo/soportes_plataforma.webp", figura: "soportes_plataforma", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2127719": {pagina: 17, imagen: "img/materiales/ulma-catalogo/soportes_plataforma.webp", figura: "soportes_plataforma", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
+  "104231": {pagina: 80, imagen: "img/materiales/ulma-catalogo/taco_madera_20x20_guia.webp", figura: "taco_madera_20x20_guia", fuente: "GUIA_BRIO_USUARIO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2125288": {pagina: 13, imagen: "img/materiales/ulma-catalogo/tubos_48.webp", figura: "tubos_48", fuente: "CIMBRA_BRIO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "N900382": {pagina: 13, imagen: "img/materiales/ulma-catalogo/tubos_48.webp", figura: "tubos_48", fuente: "CIMBRA_BRIO", estado: "REFERENCIA_POR_FAMILIA", observacion: ""},
   "N900383": {pagina: 13, imagen: "img/materiales/ulma-catalogo/tubos_48.webp", figura: "tubos_48", fuente: "CIMBRA_BRIO", estado: "REFERENCIA_POR_FAMILIA", observacion: ""},
@@ -88,6 +92,7 @@ window.DIMARZA_ULMA_RECORTES = {
   "2127510": {pagina: 17, imagen: "img/materiales/ulma-catalogo/tubo_disco.webp", figura: "tubo_disco", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "241230": {pagina: 105, imagen: "img/materiales/ulma-catalogo/tornillo_m12x30_guia.webp", figura: "tornillo_m12x30_guia", fuente: "GUIA_BRIO_USUARIO", estado: "CODIGO_EQUIVALENTE_CERO_INICIAL", observacion: "El manual cita 0241230; DATA utiliza 241230. Coinciden denominación y medida; validar el cero inicial."},
   "9371529": {pagina: 105, imagen: "img/materiales/ulma-catalogo/tuerca_mariposa_m12_guia.webp", figura: "tuerca_mariposa_m12_guia", fuente: "GUIA_BRIO_USUARIO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
+  "241008": {pagina: 104, imagen: "img/materiales/ulma-catalogo/tuerca_autoseg_m10_guia.webp", figura: "tuerca_autoseg_m10_guia", fuente: "GUIA_BRIO_USUARIO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2127215": {pagina: 13, imagen: "img/materiales/ulma-catalogo/gancho_izado_dorpa_cimbra.webp", figura: "gancho_izado_dorpa_cimbra", fuente: "CIMBRA_BRIO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2125612": {pagina: 97, imagen: "img/materiales/ulma-catalogo/ampliaplataforma_m_guia.webp", figura: "ampliaplataforma_m_guia", fuente: "GUIA_BRIO_USUARIO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2127693": {pagina: 18, imagen: "img/materiales/ulma-catalogo/pasa_camiones.webp", figura: "pasa_camiones", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""}
