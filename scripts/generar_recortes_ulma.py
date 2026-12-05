@@ -46,7 +46,7 @@ dirout=ROOT / "img" / "materiales" / "ulma-catalogo"
 dirout.mkdir(parents=True,exist_ok=True)
 result=[]
 for name,fig in manifest["figuras"].items():
-    if fig.get("fuente")=="APORTE_USUARIO":
+    if fig.get("fuente") in ("APORTE_USUARIO", "GUIA_BRIO_USUARIO"):
         continue  # Imagen recibida del usuario; no reemplazar por un recorte automático.
     # Índice de PyMuPDF empieza en cero y el catálogo impreso en uno.
     pageno=int(fig["pagina"])-1

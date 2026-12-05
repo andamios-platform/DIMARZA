@@ -458,6 +458,64 @@
         "2128637"
       ],
       "fuente": "APORTE_USUARIO"
+    },
+    "ampliaplataforma_m_guia": {
+      "pagina": 97,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/ampliaplataforma_m_guia.webp",
+      "codigos": [
+        "2125608",
+        "2125612"
+      ],
+      "fuente": "GUIA_BRIO_USUARIO"
+    },
+    "lamina_cubrehuecos_guia": {
+      "pagina": 96,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/lamina_cubrehuecos_guia.webp",
+      "codigos": [
+        "2127821",
+        "2127822",
+        "2127818",
+        "2127819"
+      ],
+      "fuente": "GUIA_BRIO_USUARIO"
+    },
+    "portillon_07_guia": {
+      "pagina": 90,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/portillon_07_guia.webp",
+      "codigos": [
+        "2128053"
+      ],
+      "fuente": "GUIA_BRIO_USUARIO"
+    },
+    "portillon_102_rodapie_guia": {
+      "pagina": 91,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/portillon_102_rodapie_guia.webp",
+      "codigos": [
+        "2127309"
+      ],
+      "fuente": "GUIA_BRIO_USUARIO"
+    },
+    "tornillo_m12x30_guia": {
+      "pagina": 105,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/tornillo_m12x30_guia.webp",
+      "codigos": [
+        "241230"
+      ],
+      "fuente": "GUIA_BRIO_USUARIO"
+    },
+    "tuerca_mariposa_m12_guia": {
+      "pagina": 105,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/tuerca_mariposa_m12_guia.webp",
+      "codigos": [
+        "9371529"
+      ],
+      "fuente": "GUIA_BRIO_USUARIO"
     }
   },
   "materiales": [
@@ -553,9 +611,9 @@
       "codigo": "2125608",
       "descripcion": "AMPLIAPLATAFORMA M 0,7",
       "peso_unitario_kg": 5.3,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "ampliaplataforma_m_guia",
+      "pagina": 97,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2127985",
@@ -729,33 +787,35 @@
       "codigo": "2127818",
       "descripcion": "LAMINA CUBREHUECOS 0.7",
       "peso_unitario_kg": 2.52,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "lamina_cubrehuecos_guia",
+      "pagina": 96,
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "observacion": "Dibujo de familia de lámina cubrehuecos. Esta medida no figura en la tabla de la página 96."
     },
     {
       "codigo": "2127819",
       "descripcion": "LAMINA CUBREHUECOS 1.02",
       "peso_unitario_kg": 3.83,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "lamina_cubrehuecos_guia",
+      "pagina": 96,
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "observacion": "Dibujo de familia de lámina cubrehuecos. Esta medida no figura en la tabla de la página 96."
     },
     {
       "codigo": "2127822",
       "descripcion": "LAMINA CUBREHUECOS 2.5",
       "peso_unitario_kg": 10,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "lamina_cubrehuecos_guia",
+      "pagina": 96,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2127821",
       "descripcion": "LAMINA CUBREHUECOS 2m",
       "peso_unitario_kg": 8,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "lamina_cubrehuecos_guia",
+      "pagina": 96,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "N900525",
@@ -977,17 +1037,18 @@
       "codigo": "2128053",
       "descripcion": "PORTILLON 0,7",
       "peso_unitario_kg": 3.2,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "portillon_07_guia",
+      "pagina": 90,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2127309",
       "descripcion": "PORTILLON 1m C/RODAPIE",
       "peso_unitario_kg": 7.7,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "portillon_102_rodapie_guia",
+      "pagina": 91,
+      "estado": "IDENTIFICADO_EN_CATALOGO",
+      "observacion": "En DATA aparece 1 m; en la guía figura como portillón 1,02 m con rodapié."
     },
     {
       "codigo": "N901141",
@@ -1233,17 +1294,18 @@
       "codigo": "241230",
       "descripcion": "TORNILLO M12x30 DIN-9338.8",
       "peso_unitario_kg": 0.04,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "tornillo_m12x30_guia",
+      "pagina": 105,
+      "estado": "CODIGO_EQUIVALENTE_CERO_INICIAL",
+      "observacion": "El manual cita 0241230; DATA utiliza 241230. Coinciden denominación y medida; validar el cero inicial."
     },
     {
       "codigo": "9371529",
       "descripcion": "TUERCA MARIPOSA M-12 DIN315",
       "peso_unitario_kg": 0.06,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "tuerca_mariposa_m12_guia",
+      "pagina": 105,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "241008",
@@ -1265,9 +1327,9 @@
       "codigo": "2125612",
       "descripcion": "AMPLIAPLATAFORMA M 1,02",
       "peso_unitario_kg": 6.5,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "ampliaplataforma_m_guia",
+      "pagina": 97,
+      "estado": "IDENTIFICADO_EN_CATALOGO"
     },
     {
       "codigo": "2127693",
@@ -1279,5 +1341,6 @@
     }
   ],
   "fuente_secundaria": "https://api.aecweb.com.br/cls/catalogos/ulma/andaime_brio.pdf",
-  "fuente_cimbra": "https://www.ulmaconstruction.eus/eu/bezero-arloa/artikuluen-zerrendak/brio-zinbria-artikuluen%20zerrenda/lista-de-articulos-cimbra-brio/@@download/file_file/LISTA_ARTICULOS_CIMBRA_BRIO_ES.pdf"
+  "fuente_cimbra": "https://www.ulmaconstruction.eus/eu/bezero-arloa/artikuluen-zerrendak/brio-zinbria-artikuluen%20zerrenda/lista-de-articulos-cimbra-brio/@@download/file_file/LISTA_ARTICULOS_CIMBRA_BRIO_ES.pdf",
+  "fuente_guia_usuario": "GU_BRIO_ES (1).pdf, guía de usuario ULMA BRIO aportada el 2026-12-05"
 }

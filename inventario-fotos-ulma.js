@@ -106,6 +106,8 @@
     const mapa = window.DIMARZA_ULMA_RECORTES || {};
     const recorte = mapa[codigoMaterial] || null;
     const aporteUsuario = recorte?.fuente === 'APORTE_USUARIO';
+    const guiaAportada = recorte?.fuente === 'GUIA_BRIO_USUARIO';
+    const imagenLocal = aporteUsuario || guiaAportada;
     const img = foto;
     img.onerror=null;
     img.onload=null;
@@ -116,27 +118,34 @@
         ? 'https://www.ulmaconstruction.eus/eu/bezero-arloa/artikuluen-zerrendak/brio-zinbria-artikuluen%20zerrenda/lista-de-articulos-cimbra-brio/@@download/file_file/LISTA_ARTICULOS_CIMBRA_BRIO_ES.pdf'
         : catalogoOficial;
     const tipoReferencia=recorte?.estado==='REFERENCIA_POR_FAMILIA';
+    const excepcionCodigo=recorte?.estado==='CODIGO_EQUIVALENTE_CERO_INICIAL';
     nota.textContent = aporteUsuario
       ? 'Dibujo técnico proporcionado por DIMARZA para este código. Se conservaron sus vistas y cotas de referencia.'
-      : recorte
+      : guiaAportada
         ? (tipoReferencia
-          ? 'El dibujo es un recorte auténtico de ULMA que representa la familia, pero este código específico no aparece en la tabla del manual consultado. Confirma las medidas y conexiones.'
-          : 'Dibujo original del catálogo ULMA BRIO. Varias medidas comparten la misma figura; verifica el código y las dimensiones en el nombre.')
-        : 'No se identificó un recorte del catálogo para este código. No se mostrará una imagen aproximada que pueda confundir materiales.';
-    enlace.href = aporteUsuario ? recorte.imagen : fuenteManual+(recorte&&recorte.pagina?'#page='+recorte.pagina:'');
-    enlace.textContent = aporteUsuario
-      ? 'Ver dibujo técnico completo'
-      : recorte
-        ? 'Consultar página '+recorte.pagina+' del catálogo ULMA ('+(recorte.fuente==='BRIO_HISTORICO'?'histórico':recorte.fuente==='CIMBRA_BRIO'?'Cimbra BRIO':'BRIO')+')'
-        : 'Consultar catálogo ULMA para identificación';
+          ? 'Recorte real de la guía ULMA BRIO para esta familia. La medida indicada en DATA no está confirmada en la tabla del manual.'
+          : excepcionCodigo
+            ? 'Recorte real de la guía ULMA BRIO. El código tiene una diferencia de cero inicial respecto de DATA.'
+            : 'Recorte real de la Guía de Usuario ULMA BRIO aportada por DIMARZA; confirma la medida en el nombre del material.')
+        : recorte
+          ? (tipoReferencia
+            ? 'El dibujo es un recorte auténtico de ULMA que representa la familia, pero este código específico no aparece en la tabla del manual consultado. Confirma las medidas y conexiones.'
+            : 'Dibujo original del catálogo ULMA BRIO. Varias medidas comparten la misma figura; verifica el código y las dimensiones en el nombre.')
+          : 'No se identificó un recorte del catálogo para este código. No se mostrará una imagen aproximada que pueda confundir materiales.';
+    if(recorte?.observacion)nota.textContent+=' '+recorte.observacion;
+    enlace.href = imagenLocal ? recorte.imagen : fuenteManual+(recorte&&recorte.pagina?'#page='+recorte.pagina:'');
+    enlace.textContent = guiaAportada
+      ? 'Ampliar recorte de Guía BRIO (p. '+recorte.pagina+')'
+      : aporteUsuario
+        ? 'Ver dibujo técnico completo'
+        : recorte
+          ? 'Consultar página '+recorte.pagina+' del catálogo ULMA ('+(recorte.fuente==='BRIO_HISTORICO'?'histórico':recorte.fuente==='CIMBRA_BRIO'?'Cimbra BRIO':'BRIO')+')'
+          : 'Consultar catálogo ULMA para identificación';
     if(recorte){
-       img.alt = 'Vista técnica de '+(item?.nombre||subgrupo);
-       img.onload=()=>{img.style.display='block';};
-       img.onerror=()=>{
-         img.style.display='none';
-         nota.textContent='No se pudo cargar la imagen de este material. Revisa el enlace de referencia.';
-       };
-       img.src=recorte.imagen;
+      img.alt='Vista técnica de '+(item?.nombre||subgrupo);
+      img.onload=()=>{img.style.display='block';};
+      img.onerror=()=>{img.style.display='none';nota.textContent='No se pudo cargar la imagen de este material. Revisa el enlace de referencia.';};
+      img.src=recorte.imagen;
     }
     modal.classList.add('abierto');
   }
