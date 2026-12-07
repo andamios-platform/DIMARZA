@@ -537,6 +537,54 @@ tbody tr:hover {
 .fecha-registro-ath { display: inline-flex; flex-direction: column; gap: 3px; font-weight: 600; }
 .fecha-registro-ath small { color: #64748b; font-size: 11px; font-weight: 400; }
 
+
+/* Pestañas de estado en ATH, alineadas con el estilo de Operaciones. */
+.subtabs-ath {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 2px solid #dce3ec;
+  margin: 18px 0 14px;
+}
+.subtab-ath {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 14px 8px;
+  margin-bottom: -2px;
+  color: #617086;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+.subtab-ath:hover:not(.activa) { background: #f5f8fc; color: #334155; }
+.subtab-ath.activa { color: #1d4ed8; background: #eff5ff; border-bottom-color: #2563eb; }
+.subtab-ath:focus-visible { outline: 3px solid #93b1fa; outline-offset: -3px; }
+.contador-candidatos-ath {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 25px;
+  min-height: 23px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #334155;
+}
+.subtab-ath.activa .contador-candidatos-ath { background:#dbe7ff; color:#1d4ed8; }
+.descripcion-filtro-ath { margin: 0 0 15px; color: #64748b; font-size:13px; }
+.estado-observado-ath { background: #fef3c7; color: #92400e; }
+@media (max-width: 600px) {
+  .subtab-ath { font-size: 12px; padding: 11px 4px; gap: 4px; }
+}
+
 </style>
 
 </head>
@@ -903,8 +951,23 @@ tbody tr:hover {
     Candidatos registrados
   </div>
 
+  <div id="pestanasCandidatosATH" class="subtabs-ath" role="tablist" aria-label="Candidatos según estado">
+    <button type="button" class="subtab-ath activa" id="tabEnProcesoATH" role="tab"
+      data-filtro-ath="PROCESO" aria-selected="true" aria-controls="panelCandidatosATH">
+      En proceso <span class="contador-candidatos-ath" id="totalEnProcesoATH">0</span>
+    </button>
+    <button type="button" class="subtab-ath" id="tabNoAptoATH" role="tab"
+      data-filtro-ath="NO_APTO" aria-selected="false" aria-controls="panelCandidatosATH">
+      No apto <span class="contador-candidatos-ath" id="totalNoAptoATH">0</span>
+    </button>
+    <button type="button" class="subtab-ath" id="tabObservadosATH" role="tab"
+      data-filtro-ath="OBSERVADOS" aria-selected="false" aria-controls="panelCandidatosATH">
+      Observados <span class="contador-candidatos-ath" id="totalObservadosATH">0</span>
+    </button>
+  </div>
+  <p id="descripcionCandidatosATH" class="descripcion-filtro-ath">Candidatos con procesos activos y en seguimiento.</p>
 
-  <div class="tabla-contenedor">
+  <div class="tabla-contenedor" id="panelCandidatosATH" role="tabpanel" aria-labelledby="tabEnProcesoATH">
 
     <table>
 
@@ -1004,6 +1067,71 @@ const API =
 let requerimientos = [];
 
 let candidatos = [];
+
+// Sólo organiza visualmente la lista: no cambia datos, estados ni API.
+let filtroCandidatosATH = 'PROCESO';
+
+document.getElementById('pestanasCandidatosATH').addEventListener('click', function(evento) {
+  const boton = evento.target.closest('button[data-filtro-ath]');
+  if (!boton) return;
+  filtroCandidatosATH = boton.dataset.filtroAth;
+  renderizarCandidatosATH();
+});
+
+function normalizarEstadoATH(valor) {
+  return String(valor ?? '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toUpperCase().trim().replace(/\s+/g, ' ');
+}
+
+function grupoCandidatoATH(candidato) {
+  const estado = normalizarEstadoATH(candidato.estadoGeneral);
+  const resultado = normalizarEstadoATH(candidato.resultadoCV);
+  const etapa = normalizarEstadoATH(candidato.etapaActual);
+  const area = normalizarEstadoATH(candidato.areaActual);
+  if (estado.includes('NO APTO') || estado.includes('NO_APTO') ||
+      resultado === 'NO APTO') return 'NO_APTO';
+  if (estado.includes('OBSERVAD') || resultado.includes('OBSERVAD') ||
+      etapa === 'OBSERVADO' || etapa === 'OBSERVADA' ||
+      area === 'OBSERVADOS' || area === 'OBSERVADO') return 'OBSERVADOS';
+  // Se conservan aquí otros estados (p. ej. CONTRATADO o HABILITADO)
+  // porque ATH sólo necesita tres pestañas y no se debe ocultar ningún candidato.
+  return 'PROCESO';
+}
+
+function renderizarCandidatosATH() {
+  const tbody = document.getElementById('tablaCandidatos');
+  const grupos = {PROCESO: [], NO_APTO: [], OBSERVADOS: []};
+  candidatos.slice().reverse().forEach(c => grupos[grupoCandidatoATH(c)].push(c));
+  document.getElementById('totalEnProcesoATH').textContent = grupos.PROCESO.length;
+  document.getElementById('totalNoAptoATH').textContent = grupos.NO_APTO.length;
+  document.getElementById('totalObservadosATH').textContent = grupos.OBSERVADOS.length;
+
+  document.querySelectorAll('#pestanasCandidatosATH button[data-filtro-ath]').forEach(boton => {
+    const activo = boton.dataset.filtroAth === filtroCandidatosATH;
+    boton.classList.toggle('activa', activo);
+    boton.setAttribute('aria-selected', String(activo));
+    boton.tabIndex = activo ? 0 : -1;
+    if (activo) document.getElementById('panelCandidatosATH').setAttribute('aria-labelledby', boton.id);
+  });
+
+  const descripciones = {
+    PROCESO: 'Candidatos con procesos activos y en seguimiento.',
+    NO_APTO: 'Candidatos cuyo estado o resultado del filtro CV es No apto.',
+    OBSERVADOS: 'Candidatos registrados con estado Observado u Observados.'
+  };
+  document.getElementById('descripcionCandidatosATH').textContent = descripciones[filtroCandidatosATH];
+
+  const filas = grupos[filtroCandidatosATH];
+  if (!filas.length) {
+    const mensaje = !candidatos.length
+      ? 'No existen candidatos registrados.'
+      : 'No hay candidatos en esta pestaña.';
+    tbody.innerHTML = '<tr><td colspan="14" class="vacio">' + mensaje + '</td></tr>';
+    return;
+  }
+  tbody.innerHTML = filas.map(crearFilaCandidato).join('');
+}
 
 
 
@@ -1678,34 +1806,7 @@ async function cargarCandidatos() {
     actualizarKPIs();
 
 
-    if (!candidatos.length) {
-
-      tbody.innerHTML = `
-        <tr>
-
-          <td
-            colspan="14"
-            class="vacio"
-          >
-            No existen candidatos registrados.
-          </td>
-
-        </tr>
-      `;
-
-      return;
-    }
-
-
-    tbody.innerHTML =
-      candidatos
-        .slice()
-        .reverse()
-        .map(
-          crearFilaCandidato
-        )
-        .join('');
-
+    renderizarCandidatosATH();
 
   } catch (error) {
 
@@ -1772,6 +1873,8 @@ function crearFilaCandidato(c) {
 
     clase =
       'estado-habilitado';
+  } else if (estado.includes('OBSERVAD')) {
+    clase = 'estado-observado-ath';
   }
 
 
