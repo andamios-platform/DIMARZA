@@ -1,5 +1,4 @@
-/* ULMA: imágenes de guías oficiales asociadas a códigos del inventario DIMARZA.
-   En 4 referencias, la asignación directa fue solicitada por DIMARZA aunque el código del manual es distinto. */
+/* Imágenes ULMA por código: manuales BRIO y dibujos proporcionados por DIMARZA. */
 window.DIMARZA_ULMA_RECORTES = {
   "ZAN-01": {pagina: 9, imagen: "img/materiales/ulma-catalogo/zancadas_escaleras.webp", figura: "zancadas_escaleras", fuente: "BRIO_HISTORICO", estado: "REFERENCIA_POR_FAMILIA", observacion: ""},
   "2125309": {pagina: 9, imagen: "img/materiales/ulma-catalogo/abrazadera_enchufe.webp", figura: "abrazadera_enchufe", fuente: "BRIO_HISTORICO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
@@ -25,6 +24,7 @@ window.DIMARZA_ULMA_RECORTES = {
   "2127542": {pagina: 17, imagen: "img/materiales/ulma-catalogo/diagonales.webp", figura: "diagonales", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2127543": {pagina: 17, imagen: "img/materiales/ulma-catalogo/diagonales.webp", figura: "diagonales", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2127340": {pagina: 14, imagen: "img/materiales/ulma-catalogo/disco_movil_cimbra.webp", figura: "disco_movil_cimbra", fuente: "CIMBRA_BRIO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
+  "2135352": {pagina: null, imagen: "img/materiales/ulma-catalogo/2135352_escalera.webp", figura: "escalera_aluminio_plataforma_trampilla", fuente: "APORTE_USUARIO", estado: "IMAGEN_APORTADA_POR_USUARIO", observacion: ""},
   "2124902": {pagina: 17, imagen: "img/materiales/ulma-catalogo/husillos_placa.webp", figura: "husillos_placa", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2124907": {pagina: 17, imagen: "img/materiales/ulma-catalogo/husillos_placa.webp", figura: "husillos_placa", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "N900583": {pagina: 82, imagen: "img/materiales/ulma-catalogo/husillo_rueda_peru_guia.webp", figura: "husillo_rueda_peru_guia", fuente: "GUIA_BRIO_USUARIO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},

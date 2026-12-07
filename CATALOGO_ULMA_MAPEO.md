@@ -1,6 +1,6 @@
 # ULMA · Matriz código → imágenes del catálogo y dibujos suministrados
 
-Actualmente **95 de 102** materiales poseen una imagen; **7 pendientes**.
+Actualmente **96 de 102** materiales poseen una imagen; **6 pendientes**.
 
 Los recortes de las páginas **80, 82, 92 y 104** de la guía BRIO se asignaron directamente a cuatro códigos y se muestran como seleccionados en DIMARZA por instrucción del responsable. Los códigos impresos en la guía no siempre coinciden con los códigos internos de DATA; para conservar trazabilidad, se registran ambos códigos en `catalogo-ulma-recortes.json`.
 
@@ -44,7 +44,7 @@ Las demás imágenes anteriores se mantienen. El registro de movimientos, Apps S
 | 2127543 | DIAGONAL 3X2 | Con imagen | img/materiales/ulma-catalogo/diagonales.webp |
 | 2127340 | DISCO MOVIL | Con imagen | img/materiales/ulma-catalogo/disco_movil_cimbra.webp |
 | 2127825 | ENCHUFE DOBLE VIGA PORTANTE | Pendiente | — |
-| 2135352 | ESCALERA ALUM P/PLAT C/TRAMP | Pendiente | — |
+| 2135352 | ESCALERA ALUM P/PLAT C/TRAMP | Aporte DIMARZA | — |
 | 2124902 | HUSILLO C/PLACA 0,5 | Con imagen | img/materiales/ulma-catalogo/husillos_placa.webp |
 | 2124907 | HUSILLO C/PLACA 1 | Con imagen | img/materiales/ulma-catalogo/husillos_placa.webp |
 | N900583 | HUSILLO CON RUEDA - PERU | Con imagen | img/materiales/ulma-catalogo/husillo_rueda_peru_guia.webp |
@@ -118,3 +118,7 @@ Las demás imágenes anteriores se mantienen. El registro de movimientos, Apps S
 | 2127215 | GANCHO IZADO DORPA-BRIO | Con imagen | img/materiales/ulma-catalogo/gancho_izado_dorpa_cimbra.webp |
 | 2125612 | AMPLIAPLATAFORMA M 1,02 | Con imagen | img/materiales/ulma-catalogo/ampliaplataforma_m_guia.webp |
 | 2127693 | PASA CAMIONES 6 | Con imagen | img/materiales/ulma-catalogo/pasa_camiones.webp |
+
+## Imagen recibida de DIMARZA
+
+- **2135352 – ESCALERA ALUM P/PLAT C/TRAMP**: dibujo proporcionado por el usuario, conservado sin recreación en `img/materiales/ulma-catalogo/2135352_escalera.webp`.

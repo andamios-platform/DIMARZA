@@ -552,6 +552,15 @@
         "241008"
       ],
       "fuente": "GUIA_BRIO_USUARIO"
+    },
+    "escalera_aluminio_plataforma_trampilla": {
+      "pagina": null,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/2135352_escalera.webp",
+      "codigos": [
+        "2135352"
+      ],
+      "fuente": "APORTE_USUARIO"
     }
   },
   "materiales": [
@@ -783,9 +792,9 @@
       "codigo": "2135352",
       "descripcion": "ESCALERA ALUM P/PLAT C/TRAMP",
       "peso_unitario_kg": 4.13,
-      "figura": null,
+      "figura": "escalera_aluminio_plataforma_trampilla",
       "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "estado": "IMAGEN_APORTADA_POR_USUARIO"
     },
     {
       "codigo": "2124902",
