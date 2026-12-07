@@ -562,6 +562,24 @@
         "2135352"
       ],
       "fuente": "APORTE_USUARIO"
+    },
+    "enchufe_doble_viga_portante_dimarza": {
+      "pagina": null,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/2127825_enchufe_doble_viga_portante.webp",
+      "codigos": [
+        "2127825"
+      ],
+      "fuente": "APORTE_USUARIO"
+    },
+    "perno_enchufe_doble_viga_portante_dimarza": {
+      "pagina": null,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/N900525_perno_enchufe_doble_viga_portante.webp",
+      "codigos": [
+        "N900525"
+      ],
+      "fuente": "APORTE_USUARIO"
     }
   },
   "materiales": [
@@ -785,9 +803,9 @@
       "codigo": "2127825",
       "descripcion": "ENCHUFE DOBLE VIGA PORTANTE",
       "peso_unitario_kg": 1.1,
-      "figura": null,
+      "figura": "enchufe_doble_viga_portante_dimarza",
       "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "estado": "IMAGEN_APORTADA_POR_USUARIO"
     },
     {
       "codigo": "2135352",
@@ -869,9 +887,9 @@
       "codigo": "N900525",
       "descripcion": "PERNO DE ENCHUFE DOBLE VIGA PORTANTE",
       "peso_unitario_kg": 0.01,
-      "figura": null,
+      "figura": "perno_enchufe_doble_viga_portante_dimarza",
       "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "estado": "IMAGEN_APORTADA_POR_USUARIO"
     },
     {
       "codigo": "2127958",

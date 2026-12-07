@@ -1,6 +1,6 @@
 # ULMA · Matriz código → imágenes del catálogo y dibujos suministrados
 
-Actualmente **97 de 102** materiales poseen una imagen; **5 pendientes**.
+Actualmente **99 de 102** materiales poseen una imagen; **3 pendientes**.
 
 Los recortes de las páginas **80, 82, 92 y 104** de la guía BRIO se asignaron directamente a cuatro códigos y se muestran como seleccionados en DIMARZA por instrucción del responsable. Los códigos impresos en la guía no siempre coinciden con los códigos internos de DATA; para conservar trazabilidad, se registran ambos códigos en `catalogo-ulma-recortes.json`.
 
@@ -43,7 +43,7 @@ Las demás imágenes anteriores se mantienen. El registro de movimientos, Apps S
 | 2127542 | DIAGONAL 2X2 | Con imagen | img/materiales/ulma-catalogo/diagonales.webp |
 | 2127543 | DIAGONAL 3X2 | Con imagen | img/materiales/ulma-catalogo/diagonales.webp |
 | 2127340 | DISCO MOVIL | Con imagen | img/materiales/ulma-catalogo/disco_movil_cimbra.webp |
-| 2127825 | ENCHUFE DOBLE VIGA PORTANTE | Pendiente | — |
+| 2127825 | ENCHUFE DOBLE VIGA PORTANTE | Aporte DIMARZA (imagen original) | img/materiales/ulma-catalogo/2127825_enchufe_doble_viga_portante.webp |
 | 2135352 | ESCALERA ALUM P/PLAT C/TRAMP | Aporte DIMARZA | — |
 | 2124902 | HUSILLO C/PLACA 0,5 | Con imagen | img/materiales/ulma-catalogo/husillos_placa.webp |
 | 2124907 | HUSILLO C/PLACA 1 | Con imagen | img/materiales/ulma-catalogo/husillos_placa.webp |
@@ -53,7 +53,7 @@ Las demás imágenes anteriores se mantienen. El registro de movimientos, Apps S
 | 2127819 | LAMINA CUBREHUECOS 1.02 | Con imagen | img/materiales/ulma-catalogo/lamina_cubrehuecos_guia.webp |
 | 2127822 | LAMINA CUBREHUECOS 2.5 | Con imagen | img/materiales/ulma-catalogo/lamina_cubrehuecos_guia.webp |
 | 2127821 | LAMINA CUBREHUECOS 2m | Con imagen | img/materiales/ulma-catalogo/lamina_cubrehuecos_guia.webp |
-| N900525 | PERNO DE ENCHUFE DOBLE VIGA PORTANTE | Pendiente | — |
+| N900525 | PERNO DE ENCHUFE DOBLE VIGA PORTANTE | Aporte DIMARZA (imagen original) | img/materiales/ulma-catalogo/N900525_perno_enchufe_doble_viga_portante.webp |
 | 2127958 | PIE 0,5 S/ENCHUFE | Con imagen | img/materiales/ulma-catalogo/pies_sin_enchufe.webp |
 | 2127500 | PIE 1 C/ENCHUFE | Con imagen | img/materiales/ulma-catalogo/pies_con_enchufe.webp |
 | 2127605 | PIE 1 S/ENCHUFE | Con imagen | img/materiales/ulma-catalogo/pies_sin_enchufe.webp |
@@ -124,3 +124,8 @@ Las demás imágenes anteriores se mantienen. El registro de movimientos, Apps S
 - **2135352 – ESCALERA ALUM P/PLAT C/TRAMP**: dibujo proporcionado por el usuario, conservado sin recreación en `img/materiales/ulma-catalogo/2135352_escalera.webp`.
 
 **104232:** usa el mismo recorte que **104231** por indicación de DIMARZA; corresponde a la misma forma de taco con medidas 30×30 en vez de 20×20. No se duplicó el archivo.
+
+## Imágenes de enchufe y perno de DIMARZA
+
+- **2127825:** primera imagen entregada por el usuario (enchufe doble viga portante).
+- **N900525:** tercera imagen entregada por el usuario (perno de enchufe doble viga portante), seleccionada expresamente por DIMARZA en lugar de la segunda imagen.
