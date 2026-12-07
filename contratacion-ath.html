@@ -1071,6 +1071,73 @@ let candidatos = [];
 // Sólo organiza visualmente la lista: no cambia datos, estados ni API.
 let filtroCandidatosATH = 'PROCESO';
 
+// ATH usa la MISMA fuente de Observados que Operaciones:
+// agenda de entrevista técnica y entrevistas efectivamente realizadas.
+// null = todavía no se pudo consultar; Set = candidatos observados.
+let observadosOperacionesATH = null;
+
+function leerMarcaEntrevistaNoRealizadaATH(agenda) {
+  const marca = '[[DIMARZA_ENTREVISTA_NO_REALIZADA_V1]]';
+  const texto = String(agenda?.observacion || '');
+  if (!texto.startsWith(marca)) return false;
+  const salto = texto.indexOf('\n');
+  if (salto < 0) return false;
+  try {
+    const datos = JSON.parse(texto.slice(marca.length, salto));
+    return !!String(datos?.motivo || '').trim();
+  } catch (_) {
+    return false;
+  }
+}
+
+function crearIndiceObservadosOperacionesATH(agenda, entrevistas) {
+  // Igual que Operaciones: entrevista realizada tiene prioridad sobre NO REALIZADA.
+  const realizadas = new Set((entrevistas || []).map(e =>
+    String(e.idCandidato ?? '').trim()
+  ).filter(Boolean));
+  const observadas = new Set();
+  for (const cita of (agenda || [])) {
+    const id = String(cita.idCandidato ?? '').trim();
+    if (!id || realizadas.has(id)) continue;
+    const estado = String(cita.estadoCita || '').toUpperCase().trim();
+    if (estado === 'REALIZADA') continue;
+    if (leerMarcaEntrevistaNoRealizadaATH(cita) ||
+        ['NO REALIZADA', 'NO_REALIZADA', 'OBSERVADO', 'OBSERVADA'].includes(estado)) {
+      observadas.add(id);
+    }
+  }
+  return observadas;
+}
+
+async function sincronizarObservadosOperacionesATH() {
+  // Los mismos endpoints y campos que usa contratacion-operaciones.js.
+  try {
+    const [respuestaAgenda, respuestaEntrevistas] = await Promise.all([
+      fetch(API + '?accion=listarAgendaEntrevistas&t=' + Date.now()),
+      fetch(API + '?accion=listarEntrevistasOperaciones&t=' + Date.now())
+    ]);
+    if (!respuestaAgenda.ok || !respuestaEntrevistas.ok) {
+      throw new Error('La API no respondió correctamente.');
+    }
+    const [datosAgenda, datosEntrevistas] = await Promise.all([
+      respuestaAgenda.json(), respuestaEntrevistas.json()
+    ]);
+    if (!datosAgenda.ok || !datosEntrevistas.ok) {
+      throw new Error(datosAgenda.mensaje || datosEntrevistas.mensaje ||
+        'No se pudo consultar el seguimiento de Operaciones.');
+    }
+    if (!Array.isArray(datosAgenda.agenda) || !Array.isArray(datosEntrevistas.entrevistas)) {
+      throw new Error('Los datos recibidos de entrevistas no tienen el formato esperado.');
+    }
+    observadosOperacionesATH = crearIndiceObservadosOperacionesATH(
+      datosAgenda.agenda, datosEntrevistas.entrevistas
+    );
+  } catch (error) {
+    observadosOperacionesATH = null;
+    console.error('ATH: No se pudo sincronizar Observados de Operaciones:', error);
+  }
+}
+
 document.getElementById('pestanasCandidatosATH').addEventListener('click', function(evento) {
   const boton = evento.target.closest('button[data-filtro-ath]');
   if (!boton) return;
@@ -1085,17 +1152,15 @@ function normalizarEstadoATH(valor) {
 }
 
 function grupoCandidatoATH(candidato) {
+  const id = String(candidato.idCandidato ?? '').trim();
+  // Prioridad absoluta a los Observados de Entrevista Técnica.
+  // No se usa estadoGeneral para decidir Observados: evita listas distintas.
+  if (observadosOperacionesATH?.has(id)) return 'OBSERVADOS';
   const estado = normalizarEstadoATH(candidato.estadoGeneral);
   const resultado = normalizarEstadoATH(candidato.resultadoCV);
-  const etapa = normalizarEstadoATH(candidato.etapaActual);
-  const area = normalizarEstadoATH(candidato.areaActual);
   if (estado.includes('NO APTO') || estado.includes('NO_APTO') ||
       resultado === 'NO APTO') return 'NO_APTO';
-  if (estado.includes('OBSERVAD') || resultado.includes('OBSERVAD') ||
-      etapa === 'OBSERVADO' || etapa === 'OBSERVADA' ||
-      area === 'OBSERVADOS' || area === 'OBSERVADO') return 'OBSERVADOS';
-  // Se conservan aquí otros estados (p. ej. CONTRATADO o HABILITADO)
-  // porque ATH sólo necesita tres pestañas y no se debe ocultar ningún candidato.
+  // Mantener visibles los restantes, incluidos CONTRATADO y HABILITADO.
   return 'PROCESO';
 }
 
@@ -1105,7 +1170,8 @@ function renderizarCandidatosATH() {
   candidatos.slice().reverse().forEach(c => grupos[grupoCandidatoATH(c)].push(c));
   document.getElementById('totalEnProcesoATH').textContent = grupos.PROCESO.length;
   document.getElementById('totalNoAptoATH').textContent = grupos.NO_APTO.length;
-  document.getElementById('totalObservadosATH').textContent = grupos.OBSERVADOS.length;
+  document.getElementById('totalObservadosATH').textContent =
+    observadosOperacionesATH === null ? '—' : grupos.OBSERVADOS.length;
 
   document.querySelectorAll('#pestanasCandidatosATH button[data-filtro-ath]').forEach(boton => {
     const activo = boton.dataset.filtroAth === filtroCandidatosATH;
@@ -1118,15 +1184,19 @@ function renderizarCandidatosATH() {
   const descripciones = {
     PROCESO: 'Candidatos con procesos activos y en seguimiento.',
     NO_APTO: 'Candidatos cuyo estado o resultado del filtro CV es No apto.',
-    OBSERVADOS: 'Candidatos registrados con estado Observado u Observados.'
+    OBSERVADOS: observadosOperacionesATH === null
+      ? 'No se pudo consultar Observados de Entrevista Técnica. Actualiza la página para reintentar.'
+      : 'Los mismos candidatos que figuran en Observados de Entrevista Técnica (Operaciones).'
   };
   document.getElementById('descripcionCandidatosATH').textContent = descripciones[filtroCandidatosATH];
 
   const filas = grupos[filtroCandidatosATH];
   if (!filas.length) {
-    const mensaje = !candidatos.length
-      ? 'No existen candidatos registrados.'
-      : 'No hay candidatos en esta pestaña.';
+    const mensaje = filtroCandidatosATH === 'OBSERVADOS' && observadosOperacionesATH === null
+      ? 'No se pudo consultar el estado de Observados en Operaciones. Actualiza para reintentar.'
+      : !candidatos.length
+        ? 'No existen candidatos registrados.'
+        : 'No hay candidatos en esta pestaña.';
     tbody.innerHTML = '<tr><td colspan="14" class="vacio">' + mensaje + '</td></tr>';
     return;
   }
@@ -1805,6 +1875,9 @@ async function cargarCandidatos() {
 
     actualizarKPIs();
 
+    // Los observados deben ser exactamente los mismos que en Operaciones.
+    // El registro inicial de candidatos sigue independiente.
+    await sincronizarObservadosOperacionesATH();
 
     renderizarCandidatosATH();
 
@@ -1843,10 +1916,14 @@ function mostrarFechaRegistroATH(valor) {
 
 function crearFilaCandidato(c) {
 
-  const estado =
-    String(
-      c.estadoGeneral || ''
-    ).toUpperCase();
+  const observadaEnEntrevista =
+    observadosOperacionesATH?.has(String(c.idCandidato || '').trim()) || false;
+  const estado = observadaEnEntrevista
+    ? 'OBSERVADO'
+    : String(c.estadoGeneral || '').toUpperCase();
+  const etiquetaEstado = observadaEnEntrevista
+    ? 'OBSERVADO (ENTREVISTA)'
+    : c.estadoGeneral;
 
 
   let clase =
@@ -1939,7 +2016,7 @@ function crearFilaCandidato(c) {
         <span
           class="estado ${clase}"
         >
-          ${escapar(c.estadoGeneral)}
+          ${escapar(etiquetaEstado)}
         </span>
 
       </td>
