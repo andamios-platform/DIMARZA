@@ -580,6 +580,33 @@
         "N900525"
       ],
       "fuente": "APORTE_USUARIO"
+    },
+    "anaquel_azul_dimarza": {
+      "pagina": null,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/ANQ-01_anaquel_azul.webp",
+      "codigos": [
+        "ANQ-01"
+      ],
+      "fuente": "APORTE_USUARIO"
+    },
+    "caja_metalica_roja_dimarza": {
+      "pagina": null,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/CAJ-01_caja_metalica_roja.webp",
+      "codigos": [
+        "CAJ-01"
+      ],
+      "fuente": "APORTE_USUARIO"
+    },
+    "caja_metalica_azul_dimarza": {
+      "pagina": null,
+      "rect": null,
+      "archivo": "img/materiales/ulma-catalogo/CAJ-02_caja_metalica_azul.webp",
+      "codigos": [
+        "CAJ-02"
+      ],
+      "fuente": "APORTE_USUARIO"
     }
   },
   "materiales": [
@@ -587,25 +614,25 @@
       "codigo": "ANQ-01",
       "descripcion": "ANAQUEL AZUL DE ANDAMIOS",
       "peso_unitario_kg": 100,
-      "figura": null,
+      "figura": "anaquel_azul_dimarza",
       "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "estado": "IMAGEN_APORTADA_POR_USUARIO"
     },
     {
       "codigo": "CAJ-01",
       "descripcion": "CAJA METALICA ROJO",
       "peso_unitario_kg": 100,
-      "figura": null,
+      "figura": "caja_metalica_roja_dimarza",
       "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "estado": "IMAGEN_APORTADA_POR_USUARIO"
     },
     {
       "codigo": "CAJ-02",
       "descripcion": "CAJA METALICA AZUL",
       "peso_unitario_kg": 100,
-      "figura": null,
+      "figura": "caja_metalica_azul_dimarza",
       "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "estado": "IMAGEN_APORTADA_POR_USUARIO"
     },
     {
       "codigo": "ZAN-01",

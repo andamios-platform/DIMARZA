@@ -1,5 +1,8 @@
 /* ULMA · Código en DATA a imagen verificada; manuales y recortes autorizados */
 window.DIMARZA_ULMA_RECORTES = {
+  "ANQ-01": {pagina: null, imagen: "img/materiales/ulma-catalogo/ANQ-01_anaquel_azul.webp", figura: "anaquel_azul_dimarza", fuente: "APORTE_USUARIO", estado: "IMAGEN_APORTADA_POR_USUARIO", observacion: ""},
+  "CAJ-01": {pagina: null, imagen: "img/materiales/ulma-catalogo/CAJ-01_caja_metalica_roja.webp", figura: "caja_metalica_roja_dimarza", fuente: "APORTE_USUARIO", estado: "IMAGEN_APORTADA_POR_USUARIO", observacion: ""},
+  "CAJ-02": {pagina: null, imagen: "img/materiales/ulma-catalogo/CAJ-02_caja_metalica_azul.webp", figura: "caja_metalica_azul_dimarza", fuente: "APORTE_USUARIO", estado: "IMAGEN_APORTADA_POR_USUARIO", observacion: ""},
   "ZAN-01": {pagina: 9, imagen: "img/materiales/ulma-catalogo/zancadas_escaleras.webp", figura: "zancadas_escaleras", fuente: "BRIO_HISTORICO", estado: "REFERENCIA_POR_FAMILIA", observacion: ""},
   "2125309": {pagina: 9, imagen: "img/materiales/ulma-catalogo/abrazadera_enchufe.webp", figura: "abrazadera_enchufe", fuente: "BRIO_HISTORICO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2125148": {pagina: 9, imagen: "img/materiales/ulma-catalogo/abrazadera_fija.webp", figura: "abrazadera_fija", fuente: "BRIO_HISTORICO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},

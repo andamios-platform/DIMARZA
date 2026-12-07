@@ -1,6 +1,6 @@
 # ULMA · Matriz código → imágenes del catálogo y dibujos suministrados
 
-Actualmente **99 de 102** materiales poseen una imagen; **3 pendientes**.
+Actualmente **102 de 102** materiales poseen una imagen; **0 pendientes**.
 
 Los recortes de las páginas **80, 82, 92 y 104** de la guía BRIO se asignaron directamente a cuatro códigos y se muestran como seleccionados en DIMARZA por instrucción del responsable. Los códigos impresos en la guía no siempre coinciden con los códigos internos de DATA; para conservar trazabilidad, se registran ambos códigos en `catalogo-ulma-recortes.json`.
 
@@ -16,9 +16,9 @@ Las demás imágenes anteriores se mantienen. El registro de movimientos, Apps S
 ## Los 102 códigos
 | Código | Nombre | Estado | Imagen |
 |---|---|---|---|
-| ANQ-01 | ANAQUEL AZUL DE ANDAMIOS | Pendiente | — |
-| CAJ-01 | CAJA METALICA ROJO | Pendiente | — |
-| CAJ-02 | CAJA METALICA AZUL | Pendiente | — |
+| ANQ-01 | ANAQUEL AZUL DE ANDAMIOS | Aporte DIMARZA (fotografía) | img/materiales/ulma-catalogo/ANQ-01_anaquel_azul.webp |
+| CAJ-01 | CAJA METALICA ROJO | Aporte DIMARZA (fotografía) | img/materiales/ulma-catalogo/CAJ-01_caja_metalica_roja.webp |
+| CAJ-02 | CAJA METALICA AZUL | Aporte DIMARZA (fotografía) | img/materiales/ulma-catalogo/CAJ-02_caja_metalica_azul.webp |
 | ZAN-01 | ZANCADAS ESCALERAS | Con imagen | img/materiales/ulma-catalogo/zancadas_escaleras.webp |
 | 2125309 | ABRAZADERA 48 C/ENCHUFE | Con imagen | img/materiales/ulma-catalogo/abrazadera_enchufe.webp |
 | 2125148 | ABRAZADERA FIJA 48/48 | Con imagen | img/materiales/ulma-catalogo/abrazadera_fija.webp |
@@ -129,3 +129,7 @@ Las demás imágenes anteriores se mantienen. El registro de movimientos, Apps S
 
 - **2127825:** primera imagen entregada por el usuario (enchufe doble viga portante).
 - **N900525:** tercera imagen entregada por el usuario (perno de enchufe doble viga portante), seleccionada expresamente por DIMARZA en lugar de la segunda imagen.
+
+## Anaquel y cajas metálicas de DIMARZA
+
+Se incluyeron fotografías entregadas por el usuario para los últimos tres materiales del inventario: **ANQ-01**, **CAJ-01** y **CAJ-02**. Se optimizaron a formato WebP conservando su apariencia. La clasificación queda completa con **102 de 102 imágenes**.
