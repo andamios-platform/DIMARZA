@@ -1,4 +1,4 @@
-/* Imágenes ULMA por código: manuales BRIO y dibujos proporcionados por DIMARZA. */
+/* ULMA · Código en DATA a imagen verificada; manuales y recortes autorizados */
 window.DIMARZA_ULMA_RECORTES = {
   "ZAN-01": {pagina: 9, imagen: "img/materiales/ulma-catalogo/zancadas_escaleras.webp", figura: "zancadas_escaleras", fuente: "BRIO_HISTORICO", estado: "REFERENCIA_POR_FAMILIA", observacion: ""},
   "2125309": {pagina: 9, imagen: "img/materiales/ulma-catalogo/abrazadera_enchufe.webp", figura: "abrazadera_enchufe", fuente: "BRIO_HISTORICO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
@@ -84,6 +84,7 @@ window.DIMARZA_ULMA_RECORTES = {
   "2127724": {pagina: 17, imagen: "img/materiales/ulma-catalogo/soportes_plataforma.webp", figura: "soportes_plataforma", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "2127719": {pagina: 17, imagen: "img/materiales/ulma-catalogo/soportes_plataforma.webp", figura: "soportes_plataforma", fuente: "BRIO_OFICIAL", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "104231": {pagina: 80, imagen: "img/materiales/ulma-catalogo/taco_madera_20x20_guia.webp", figura: "taco_madera_20x20_guia", fuente: "GUIA_BRIO_USUARIO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
+  "104232": {pagina: 80, imagen: "img/materiales/ulma-catalogo/taco_madera_20x20_guia.webp", figura: "taco_madera_20x20_guia", fuente: "GUIA_BRIO_USUARIO", estado: "REFERENCIA_POR_FAMILIA", observacion: "Misma forma que el taco 20×20 según DIMARZA; para este código las dimensiones son 30×30."},
   "2125288": {pagina: 13, imagen: "img/materiales/ulma-catalogo/tubos_48.webp", figura: "tubos_48", fuente: "CIMBRA_BRIO", estado: "IDENTIFICADO_EN_CATALOGO", observacion: ""},
   "N900382": {pagina: 13, imagen: "img/materiales/ulma-catalogo/tubos_48.webp", figura: "tubos_48", fuente: "CIMBRA_BRIO", estado: "REFERENCIA_POR_FAMILIA", observacion: ""},
   "N900383": {pagina: 13, imagen: "img/materiales/ulma-catalogo/tubos_48.webp", figura: "tubos_48", fuente: "CIMBRA_BRIO", estado: "REFERENCIA_POR_FAMILIA", observacion: ""},

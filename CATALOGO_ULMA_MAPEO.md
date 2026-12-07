@@ -1,6 +1,6 @@
 # ULMA · Matriz código → imágenes del catálogo y dibujos suministrados
 
-Actualmente **96 de 102** materiales poseen una imagen; **6 pendientes**.
+Actualmente **97 de 102** materiales poseen una imagen; **5 pendientes**.
 
 Los recortes de las páginas **80, 82, 92 y 104** de la guía BRIO se asignaron directamente a cuatro códigos y se muestran como seleccionados en DIMARZA por instrucción del responsable. Los códigos impresos en la guía no siempre coinciden con los códigos internos de DATA; para conservar trazabilidad, se registran ambos códigos en `catalogo-ulma-recortes.json`.
 
@@ -105,7 +105,7 @@ Las demás imágenes anteriores se mantienen. El registro de movimientos, Apps S
 | 2127724 | SOPORTE PLATAFORMA 2,5 | Con imagen | img/materiales/ulma-catalogo/soportes_plataforma.webp |
 | 2127719 | SOPORTE PLATAFORMA 3 | Con imagen | img/materiales/ulma-catalogo/soportes_plataforma.webp |
 | 104231 | TACOS DE MADERA 20X20 | Con imagen | img/materiales/ulma-catalogo/taco_madera_20x20_guia.webp |
-| 104232 | TACOS DE MADERA 30X30 | Pendiente | — |
+| 104232 | TACOS DE MADERA 30X30 | Referencia compartida con taco 20x20 (solo cambia medida) | img/materiales/ulma-catalogo/taco_madera_20x20_guia.webp |
 | 2125288 | TUBO 48/0.50 M | Con imagen | img/materiales/ulma-catalogo/tubos_48.webp |
 | N900382 | TUBO 48/1.00 M | Con imagen | img/materiales/ulma-catalogo/tubos_48.webp |
 | N900383 | TUBO 48/1.20 M | Con imagen | img/materiales/ulma-catalogo/tubos_48.webp |
@@ -122,3 +122,5 @@ Las demás imágenes anteriores se mantienen. El registro de movimientos, Apps S
 ## Imagen recibida de DIMARZA
 
 - **2135352 – ESCALERA ALUM P/PLAT C/TRAMP**: dibujo proporcionado por el usuario, conservado sin recreación en `img/materiales/ulma-catalogo/2135352_escalera.webp`.
+
+**104232:** usa el mismo recorte que **104231** por indicación de DIMARZA; corresponde a la misma forma de taco con medidas 30×30 en vez de 20×20. No se duplicó el archivo.

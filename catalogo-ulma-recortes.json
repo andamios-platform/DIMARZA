@@ -522,7 +522,8 @@
       "rect": null,
       "archivo": "img/materiales/ulma-catalogo/taco_madera_20x20_guia.webp",
       "codigos": [
-        "104231"
+        "104231",
+        "104232"
       ],
       "fuente": "GUIA_BRIO_USUARIO"
     },
@@ -1289,9 +1290,10 @@
       "codigo": "104232",
       "descripcion": "TACOS DE MADERA 30X30",
       "peso_unitario_kg": 3,
-      "figura": null,
-      "pagina": null,
-      "estado": "PENDIENTE_VALIDACION_CATALOGO"
+      "figura": "taco_madera_20x20_guia",
+      "pagina": 80,
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "observacion": "Misma forma que el taco 20×20 según DIMARZA; para este código las dimensiones son 30×30."
     },
     {
       "codigo": "2125288",
