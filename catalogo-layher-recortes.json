@@ -202,11 +202,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 4.8,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 17,
+      "figura": "1b",
+      "imagen": "img/materiales/layher/2621008.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 16,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen reutilizada del código 2621008, autorizada por DIMARZA. Referencia visual; verificar código, dimensiones y conexiones del material. El archivo de referencia K2000 existente coincide con la ilustración LW; pendiente de validación visual específica K2000."
     },
     {
       "codigo": "2680073",
@@ -214,11 +217,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 3.6,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2680157.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen reutilizada del código 2680157, autorizada por DIMARZA. Referencia visual; verificar código, dimensiones y conexiones del material."
     },
     {
       "codigo": "2680157",
@@ -2185,11 +2191,14 @@
       "grupo": "TORNILLOS Y PASADORES",
       "marca": "LAYHER",
       "peso_unitario_kg": 0.1,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 7,
+      "figura": "4",
+      "imagen": "img/materiales/layher/4905061.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 6,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen reutilizada del código 4905061, autorizada por DIMARZA. Referencia visual; verificar código, dimensiones y conexiones del material."
     },
     {
       "codigo": "4600050",
@@ -2302,11 +2311,14 @@
       "grupo": "TUBOS",
       "marca": "LAYHER",
       "peso_unitario_kg": 20.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 9,
+      "figura": "4",
+      "imagen": "img/materiales/layher/4600500.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen reutilizada del código 4600500, autorizada por DIMARZA. Referencia visual; verificar código, dimensiones y conexiones del material."
     },
     {
       "codigo": "4600500",
@@ -2329,11 +2341,14 @@
       "grupo": "TUBOS",
       "marca": "LAYHER",
       "peso_unitario_kg": 25,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 9,
+      "figura": "4",
+      "imagen": "img/materiales/layher/4600500.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen reutilizada del código 4600500, autorizada por DIMARZA. Referencia visual; verificar código, dimensiones y conexiones del material."
     },
     {
       "codigo": "4600600",
