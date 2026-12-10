@@ -86,12 +86,48 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('abierto'))cerrar();});
   }
   function cerrar(){if(modal)modal.classList.remove('abierto');}
+  let catalogoLayherPromise = null;
+  let solicitudLayher = 0;
+  async function abrirLayher(fila,subgrupo) {
+  const turno=++solicitudLayher;
+  crearModal();
+  const nombre=modal.querySelector('.titulo-visual-ulma'), codigo=modal.querySelector('.codigo-visual-ulma'), foto=modal.querySelector('img'), nota=modal.querySelector('.nota-visual-ulma'), enlace=modal.querySelector('.link-visual-ulma');
+  nombre.textContent=subgrupo;
+  codigo.textContent='LAYHER · Consultando catálogo…';
+  foto.onload=null;foto.onerror=null;foto.style.display='none';foto.removeAttribute('src');
+  nota.textContent='Cargando referencia visual…';
+  enlace.style.display='none';
+  modal.classList.add('abierto');
+  try {
+    if(!catalogoLayherPromise) catalogoLayherPromise=fetch('catalogo-layher-recortes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Catálogo no disponible');return r.json();}).catch(e=>{catalogoLayherPromise=null;throw e;});
+    const data=await catalogoLayherPromise;
+    if(turno!==solicitudLayher || !modal.classList.contains('abierto') || normalizar(document.getElementById('marcaPaso1')?.value)!=='LAYHER')return;
+    const item=(data.materiales||[]).find(x=>normalizar(x.descripcion)===normalizar(subgrupo)||String(x.codigo)===subgrupo);
+    nombre.textContent=item?.descripcion||subgrupo;
+    codigo.textContent='Código: '+(item?.codigo||'No identificado en DATA LAYHER')+(item?.peso_unitario_kg>0?'  ·  Peso unitario: '+Number(item.peso_unitario_kg).toLocaleString('es-PE')+' kg':'');
+    if(!item?.imagen){
+      nota.textContent='Imagen LAYHER pendiente de incorporación para este material. No se mostrará una imagen de otra pieza.';
+      return;
+    }
+    const familia=item.estado==='REFERENCIA_POR_FAMILIA';
+    nota.textContent=(familia?'Ilustración original representativa de la familia; verifica la longitud y conexiones en el nombre del material.':'Ilustración original del catálogo LAYHER; verifica el código y las dimensiones en el nombre del material.')+' Página '+item.pagina_imagen+' del catálogo '+(item.fuente==='ESPECTACULOS_2019_USUARIO'?'Sistemas para espectáculos':'Allround')+'.';
+    enlace.href=item.imagen;
+    enlace.textContent='Ampliar imagen del catálogo LAYHER';
+    enlace.style.display='';
+    foto.alt='Vista técnica de '+(item.descripcion||subgrupo);
+    foto.onload=()=>{if(turno===solicitudLayher)foto.style.display='block';};
+    foto.onerror=()=>{if(turno===solicitudLayher){foto.style.display='none';nota.textContent='No se pudo cargar la imagen LAYHER. Revisa el enlace de referencia.';}};
+    foto.src=item.imagen;
+  }catch(e){if(turno===solicitudLayher)nota.textContent='No se pudo cargar el catálogo LAYHER. Intenta nuevamente.';}
+}
   function abrirReferencia(fila){
     const selects=fila.querySelectorAll('select');
     const subgrupo=selects[1]?.value?.trim();
     if(!subgrupo){alert('Selecciona primero un material en SUBGRUPO.');return;}
     const marca=document.getElementById('marcaPaso1')?.value||'ULMA';
-    if(normalizar(marca)!=='ULMA'){alert('Por ahora las referencias visuales están disponibles para ULMA.');return;}
+    if(normalizar(marca)==='LAYHER'){abrirLayher(fila,subgrupo);return;}
+    ++solicitudLayher;
+    if(normalizar(marca)!=='ULMA'){alert('Las referencias visuales están disponibles para ULMA y LAYHER.');return;}
     const item=porNombre.get(normalizar(subgrupo));
     const cat=categoria(subgrupo);
     crearModal();
@@ -133,6 +169,7 @@
             : 'Dibujo original del catálogo ULMA BRIO. Varias medidas comparten la misma figura; verifica el código y las dimensiones en el nombre.')
           : 'No se identificó un recorte del catálogo para este código. No se mostrará una imagen aproximada que pueda confundir materiales.';
     if(recorte?.observacion)nota.textContent+=' '+recorte.observacion;
+    enlace.style.display='';
     enlace.href = imagenLocal ? recorte.imagen : fuenteManual+(recorte&&recorte.pagina?'#page='+recorte.pagina:'');
     enlace.textContent = guiaAportada
       ? 'Ampliar recorte de Guía BRIO (p. '+recorte.pagina+')'

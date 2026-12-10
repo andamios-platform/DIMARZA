@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "estado": "MATRIZ_PREPARATORIA_NO_INTEGRADA",
+  "version": 2,
+  "estado": "INTEGRADO_PARCIALMENTE",
   "origen": {
     "spreadsheet_id": "14s7kqVJ1og1prWa9jzuzzfolHGsYP5VJoTtgUFmQhQE",
     "hojas": [
@@ -12,7 +12,8 @@
     "ALLROUND_2018": "https://layher.pe/wp-content/uploads/2020/07/Sistema-de-andamio-multidireccional-Layher-Allround.pdf",
     "ACCESORIOS_2018": "https://layher.pe/wp-content/uploads/2020/07/accesorios_para_andamios_layher_2018.pdf",
     "LIGHTWEIGHT": "https://layher.pe/catalogos/Lightweight%20.pdf",
-    "ATPAC": "https://www.at-pac.com/world-of-concrete-2024"
+    "ATPAC": "https://www.at-pac.com/world-of-concrete-2024",
+    "ESPECTACULOS_2019_USUARIO": "Catálogo Sistemas para espectáculos de Layher (2019), aportado por DIMARZA"
   },
   "materiales": [
     {
@@ -45,11 +46,14 @@
       "grupo": "BASES",
       "marca": "LAYHER",
       "peso_unitario_kg": 1.4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 7,
+      "figura": "7",
+      "imagen": "img/materiales/layher/2602000.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 6,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "4001000",
@@ -81,11 +85,14 @@
       "grupo": "BASES",
       "marca": "LAYHER",
       "peso_unitario_kg": 2.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ESPECTACULOS_2019_USUARIO",
+      "pagina": 9,
+      "figura": "9",
+      "imagen": "img/materiales/layher/5602020.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "4001060",
@@ -153,11 +160,14 @@
       "grupo": "ACCESORIOS ALLROUND",
       "marca": "LAYHER",
       "peso_unitario_kg": 2.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 7,
+      "figura": "8",
+      "imagen": "img/materiales/layher/2660000.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 6,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "4419040",
@@ -177,11 +187,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 17,
+      "figura": "1b",
+      "imagen": "img/materiales/layher/2621008.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 16,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2621109",
@@ -213,11 +226,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 5.6,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2680157.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2680207",
@@ -225,11 +241,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 6.9,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2680207.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2680257",
@@ -237,11 +256,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 8.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2680257.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2680307",
@@ -249,11 +271,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 9.6,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2680307.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2681073",
@@ -261,11 +286,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 4.8,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2681073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2681157",
@@ -273,11 +301,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 6.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2681157.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2681207",
@@ -285,11 +316,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 7.4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2681207.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2681257",
@@ -297,11 +331,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 8.6,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2681257.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2681307",
@@ -309,11 +346,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 9.9,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2681307.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2682073",
@@ -321,11 +361,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 5.8,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2682073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2682109",
@@ -333,11 +376,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 6.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2682109.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2682157",
@@ -345,11 +391,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 7.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2682157.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2682207",
@@ -357,11 +406,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 8.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2682207.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2682257",
@@ -369,11 +421,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 9.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2682257.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2682307",
@@ -381,11 +436,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 10.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2682307.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2683073",
@@ -393,11 +451,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 7.1,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2683073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2683109",
@@ -405,11 +466,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 7.6,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2683109.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2683157",
@@ -417,11 +481,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 8.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2683157.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2683207",
@@ -429,11 +496,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 9.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2683207.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2683257",
@@ -441,11 +511,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 10,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2683257.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2683307",
@@ -453,11 +526,14 @@
       "grupo": "DIAGONALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 11.1,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 15,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2683307.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 14,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2628000",
@@ -549,11 +625,14 @@
       "grupo": "ESPIGAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 1.6,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 7,
+      "figura": "2",
+      "imagen": "img/materiales/layher/2605000.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 6,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "2656000",
@@ -693,11 +772,14 @@
       "grupo": "GRAPAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 1.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 7,
+      "figura": "5",
+      "imagen": "img/materiales/layher/2602022.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 6,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "2602122",
@@ -741,11 +823,14 @@
       "grupo": "HORIZONTALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 3.1,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 11,
+      "figura": "4",
+      "imagen": "img/materiales/layher/2613073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 10,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2614070",
@@ -803,9 +888,12 @@
       "peso_unitario_kg": 1.9,
       "fuente": "ALLROUND_2018",
       "pagina": 9,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "figura": "1/2",
+      "imagen": "img/materiales/layher/2601039.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2601073",
@@ -815,9 +903,12 @@
       "peso_unitario_kg": 2.9,
       "fuente": "ALLROUND_2018",
       "pagina": 9,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "figura": "1/2",
+      "imagen": "img/materiales/layher/2601073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2601109",
@@ -827,9 +918,12 @@
       "peso_unitario_kg": 4,
       "fuente": "ALLROUND_2018",
       "pagina": 9,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "figura": "1/2",
+      "imagen": "img/materiales/layher/2601109.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2601157",
@@ -839,9 +933,12 @@
       "peso_unitario_kg": 5.5,
       "fuente": "ALLROUND_2018",
       "pagina": 9,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "figura": "1/2",
+      "imagen": "img/materiales/layher/2601157.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2601207",
@@ -851,9 +948,12 @@
       "peso_unitario_kg": 7,
       "fuente": "ALLROUND_2018",
       "pagina": 9,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "figura": "1/2",
+      "imagen": "img/materiales/layher/2601207.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2601257",
@@ -863,9 +963,12 @@
       "peso_unitario_kg": 8.5,
       "fuente": "ALLROUND_2018",
       "pagina": 9,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "figura": "1/2",
+      "imagen": "img/materiales/layher/2601257.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2601307",
@@ -875,9 +978,12 @@
       "peso_unitario_kg": 10.1,
       "fuente": "ALLROUND_2018",
       "pagina": 9,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "figura": "1/2",
+      "imagen": "img/materiales/layher/2601307.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2614069",
@@ -1689,11 +1795,14 @@
       "grupo": "OTROS ACCESORIOS",
       "marca": "LAYHER",
       "peso_unitario_kg": 4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 7,
+      "figura": "6",
+      "imagen": "img/materiales/layher/2603000.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 6,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "2648073",
@@ -2013,11 +2122,14 @@
       "grupo": "TORNILLOS Y PASADORES",
       "marca": "LAYHER",
       "peso_unitario_kg": 0.1,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 7,
+      "figura": "4",
+      "imagen": "img/materiales/layher/4905061.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 6,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "103800009",
@@ -2087,9 +2199,12 @@
       "peso_unitario_kg": 2.3,
       "fuente": "ALLROUND_2018",
       "pagina": 9,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "figura": "4",
+      "imagen": "img/materiales/layher/4600050.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "4600100",
@@ -2099,9 +2214,12 @@
       "peso_unitario_kg": 4.5,
       "fuente": "ALLROUND_2018",
       "pagina": 9,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "figura": "4",
+      "imagen": "img/materiales/layher/4600100.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "4600150",
@@ -2111,9 +2229,12 @@
       "peso_unitario_kg": 6.8,
       "fuente": "ALLROUND_2018",
       "pagina": 9,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "figura": "4",
+      "imagen": "img/materiales/layher/4600150.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "4600250",
@@ -2123,9 +2244,12 @@
       "peso_unitario_kg": 11.3,
       "fuente": "ALLROUND_2018",
       "pagina": 9,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "figura": "4",
+      "imagen": "img/materiales/layher/4600250.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "4600300",
@@ -2135,9 +2259,12 @@
       "peso_unitario_kg": 13.5,
       "fuente": "ALLROUND_2018",
       "pagina": 9,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "figura": "4",
+      "imagen": "img/materiales/layher/4600300.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "4600350",
@@ -2147,9 +2274,12 @@
       "peso_unitario_kg": 15.8,
       "fuente": "ALLROUND_2018",
       "pagina": 9,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "figura": "4",
+      "imagen": "img/materiales/layher/4600350.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "4600400",
@@ -2159,9 +2289,12 @@
       "peso_unitario_kg": 18.1,
       "fuente": "ALLROUND_2018",
       "pagina": 9,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "figura": "4",
+      "imagen": "img/materiales/layher/4600400.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "4600450",
@@ -2183,9 +2316,12 @@
       "peso_unitario_kg": 22.7,
       "fuente": "ALLROUND_2018",
       "pagina": 9,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "figura": "4",
+      "imagen": "img/materiales/layher/4600500.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "4600550",
@@ -2207,9 +2343,12 @@
       "peso_unitario_kg": 27.3,
       "fuente": "ALLROUND_2018",
       "pagina": 9,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "figura": "4",
+      "imagen": "img/materiales/layher/4600600.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "4600200",
@@ -2219,9 +2358,12 @@
       "peso_unitario_kg": 9,
       "fuente": "ALLROUND_2018",
       "pagina": 9,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "figura": "4",
+      "imagen": "img/materiales/layher/4600200.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 8,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2617050",
@@ -2229,11 +2371,14 @@
       "grupo": "VERTICALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 2.7,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 7,
+      "figura": "1d",
+      "imagen": "img/materiales/layher/2617050.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 6,
+      "tipo_imagen": "Ilustración de la longitud correspondiente",
+      "observacion": null
     },
     {
       "codigo": "2617100",
@@ -2241,11 +2386,14 @@
       "grupo": "VERTICALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 4.9,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 7,
+      "figura": "1d",
+      "imagen": "img/materiales/layher/2617100.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 6,
+      "tipo_imagen": "Ilustración de la longitud correspondiente",
+      "observacion": null
     },
     {
       "codigo": "2617150",
@@ -2253,11 +2401,14 @@
       "grupo": "VERTICALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 7.1,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 7,
+      "figura": "1d",
+      "imagen": "img/materiales/layher/2617150.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 6,
+      "tipo_imagen": "Ilustración de la longitud correspondiente",
+      "observacion": null
     },
     {
       "codigo": "2617200",
@@ -2265,11 +2416,14 @@
       "grupo": "VERTICALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 9.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 7,
+      "figura": "1d",
+      "imagen": "img/materiales/layher/2617200.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 6,
+      "tipo_imagen": "Ilustración de la longitud correspondiente",
+      "observacion": null
     },
     {
       "codigo": "2617300",
@@ -2277,11 +2431,14 @@
       "grupo": "VERTICALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 13.7,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 7,
+      "figura": "1d",
+      "imagen": "img/materiales/layher/2617300.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 6,
+      "tipo_imagen": "Ilustración de la longitud correspondiente",
+      "observacion": null
     },
     {
       "codigo": "2617400",
@@ -2289,11 +2446,14 @@
       "grupo": "VERTICALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 18.1,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 7,
+      "figura": "1d",
+      "imagen": "img/materiales/layher/2617400.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 6,
+      "tipo_imagen": "Ilustración de la longitud correspondiente",
+      "observacion": null
     },
     {
       "codigo": "2619050",
@@ -2445,11 +2605,14 @@
       "grupo": "VIGAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 12.1,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 11,
+      "figura": "6",
+      "imagen": "img/materiales/layher/2624207.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 10,
+      "tipo_imagen": "Representativa de familia",
+      "observacion": "Imagen representativa de la familia; la longitud puede diferir de la indicada en DATA."
     },
     {
       "codigo": "2672157",
