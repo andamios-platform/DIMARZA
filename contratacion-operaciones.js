@@ -1469,9 +1469,16 @@ function renderizarEntrevistas() {
         }
 
 
+        // Entrevistas realizadas: registro más reciente primero (incluye segundos).
+        // Sin registro válido: al final, sin sustituirlo por la fecha programada.
+        if (realizadaA && realizadaB) {
+          const registroA = convertirRegistroEntrevistaOrden(a.entrevista?.fechaRegistro);
+          const registroB = convertirRegistroEntrevistaOrden(b.entrevista?.fechaRegistro);
+          return registroA === registroB ? 0 : registroB - registroA;
+        }
+
         /*
-         * Dentro del mismo grupo:
-         * fecha más próxima primero.
+         * Pendientes y observadas: conservar el orden por fecha programada.
          */
 
         const fechaA =
@@ -1835,6 +1842,27 @@ function filtrarEntrevistas() {
       (filtroEntrevistadorSeleccionado ? ' para este entrevistador.' : '.');
   }
 }
+// El Apps Script entrega fechaRegistro como dd/MM/yyyy HH:mm:ss (hora local).
+function convertirRegistroEntrevistaOrden(valor) {
+  const texto = String(valor ?? '').trim();
+  const local = texto.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+  const iso = texto.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/);
+  if (!local && !iso) return -Infinity;
+  const [anio,mes,dia,hora,minuto,segundo] = (local
+    ? [local[3],local[2],local[1],local[4],local[5],local[6]]
+    : iso.slice(1,7)).map(v => Number(v || 0));
+  const fecha = new Date(Date.UTC(anio,mes-1,dia,hora,minuto,segundo));
+  if (fecha.getUTCFullYear() !== anio || fecha.getUTCMonth() !== mes-1 ||
+      fecha.getUTCDate() !== dia || fecha.getUTCHours() !== hora ||
+      fecha.getUTCMinutes() !== minuto || fecha.getUTCSeconds() !== segundo) return -Infinity;
+  if (iso?.[7]) {
+    const instante = Date.parse(texto.replace(' ','T'));
+    return Number.isFinite(instante) ? instante : -Infinity;
+  }
+  // Perú y Bogotá (zona de la hoja de contratación): UTC-05:00.
+  return fecha.getTime() + 5*60*60*1000;
+}
+
 function convertirFechaOrden(
   fecha,
   hora
