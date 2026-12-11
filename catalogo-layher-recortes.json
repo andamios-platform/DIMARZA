@@ -15,7 +15,8 @@
     "ATPAC": "https://www.at-pac.com/world-of-concrete-2024",
     "ESPECTACULOS_2019_USUARIO": "Catálogo Sistemas para espectáculos de Layher (2019), aportado por DIMARZA",
     "ALLROUND_2011_USUARIO": "Sistema-de-andamio-Layher-Allround-3.pdf, catálogo Allround 01/05/2011, 2ª edición, aportado por DIMARZA",
-    "BOLSILLO_USUARIO": "Catalogo_General_de_Bolsillo-2.pdf, Manual de Piezas y Montajes Layher: Allround, Blitz y Torres de Acceso, aportado por DIMARZA"
+    "BOLSILLO_USUARIO": "Catalogo_General_de_Bolsillo-2.pdf, Manual de Piezas y Montajes Layher: Allround, Blitz y Torres de Acceso, aportado por DIMARZA",
+    "ACCESORIOS_2020_USUARIO": "F10-2020-SP-Catalogo-PIEZAS-Y-ACCESORIOS.pdf, catálogo Layher Piezas y Accesorios 2020, aportado por DIMARZA"
   },
   "materiales": [
     {
@@ -198,11 +199,15 @@
       "grupo": "ACCESORIOS DE IZAJE",
       "marca": "LAYHER",
       "peso_unitario_kg": 4.8,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ACCESORIOS_2020_USUARIO",
+      "pagina": 33,
+      "figura": "18",
+      "imagen": "img/materiales/layher/4419040.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 32,
+      "tipo_imagen": "Ilustración de referencia por familia o equivalencia",
+      "observacion": "Figura común a las cuerdas naranjas de 20 y 40 m.",
+      "referencia_catalogo": "4419.040"
     },
     {
       "codigo": "2621008",
@@ -600,11 +605,15 @@
       "grupo": "OTROS ACCESORIOS",
       "marca": "LAYHER",
       "peso_unitario_kg": 0.9,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ACCESORIOS_2020_USUARIO",
+      "pagina": 17,
+      "figura": "2",
+      "imagen": "img/materiales/layher/4714000.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 16,
+      "tipo_imagen": "Ilustración original de catálogo",
+      "observacion": null,
+      "referencia_catalogo": "4714.000"
     },
     {
       "codigo": "4005007",
@@ -627,11 +636,15 @@
       "grupo": "ESCALERILLAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 7.6,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ACCESORIOS_2020_USUARIO",
+      "pagina": 23,
+      "figura": "6a/b/c",
+      "imagen": "img/materiales/layher/4009007.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 22,
+      "tipo_imagen": "Ilustración de referencia por familia o equivalencia",
+      "observacion": "La figura 6a/b/c es común a tres variantes de escalerilla T15; la referencia 4009.007 corresponde a la variante 6a.",
+      "referencia_catalogo": "4009.007"
     },
     {
       "codigo": "4008007",
@@ -699,11 +712,15 @@
       "grupo": "ACCESORIOS DE IZAJE",
       "marca": "LAYHER",
       "peso_unitario_kg": 0.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ACCESORIOS_2020_USUARIO",
+      "pagina": 33,
+      "figura": "3",
+      "imagen": "img/materiales/layher/4416001.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 32,
+      "tipo_imagen": "Ilustración original de catálogo",
+      "observacion": null,
+      "referencia_catalogo": "4416.001"
     },
     {
       "codigo": "4716022",
@@ -711,11 +728,15 @@
       "grupo": "GRAPAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 1.1,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ACCESORIOS_2020_USUARIO",
+      "pagina": 17,
+      "figura": "3",
+      "imagen": "img/materiales/layher/4716022.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 16,
+      "tipo_imagen": "Ilustración original de catálogo",
+      "observacion": null,
+      "referencia_catalogo": "4716.022"
     },
     {
       "codigo": "4722022",
@@ -795,11 +816,15 @@
       "grupo": "GRAPAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 3.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ACCESORIOS_2020_USUARIO",
+      "pagina": 13,
+      "figura": "8",
+      "imagen": "img/materiales/layher/4724022.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 12,
+      "tipo_imagen": "Ilustración original de catálogo",
+      "observacion": null,
+      "referencia_catalogo": "4724.022"
     },
     {
       "codigo": "4715022",
@@ -819,11 +844,15 @@
       "grupo": "GRAPAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 3.8,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ACCESORIOS_2020_USUARIO",
+      "pagina": 17,
+      "figura": "1",
+      "imagen": "img/materiales/layher/4713022.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 16,
+      "tipo_imagen": "Ilustración original de catálogo",
+      "observacion": null,
+      "referencia_catalogo": "4713.022"
     },
     {
       "codigo": "2602022",
@@ -1430,11 +1459,15 @@
       "grupo": "TORNILLOS Y PASADORES",
       "marca": "LAYHER",
       "peso_unitario_kg": 0.15,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ACCESORIOS_2020_USUARIO",
+      "pagina": 19,
+      "figura": "11",
+      "imagen": "img/materiales/layher/104000001.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 18,
+      "tipo_imagen": "Ilustración de referencia por familia o equivalencia",
+      "observacion": "Referencia visual por equivalencia de código (prefijo 10 en inventario). Catálogo: pasador rojo Ø 11 mm.",
+      "referencia_catalogo": "4000.001"
     },
     {
       "codigo": "3863073",
@@ -1985,11 +2018,15 @@
       "grupo": "ACCESORIOS DE IZAJE",
       "marca": "LAYHER",
       "peso_unitario_kg": 0.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ACCESORIOS_2020_USUARIO",
+      "pagina": 33,
+      "figura": "4",
+      "imagen": "img/materiales/layher/4416014.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 32,
+      "tipo_imagen": "Ilustración original de catálogo",
+      "observacion": null,
+      "referencia_catalogo": "4416.014"
     },
     {
       "codigo": "2627004",
@@ -2339,11 +2376,15 @@
       "grupo": "RUEDAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 6.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ACCESORIOS_2020_USUARIO",
+      "pagina": 19,
+      "figura": "3",
+      "imagen": "img/materiales/layher/1260201.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 18,
+      "tipo_imagen": "Ilustración original de catálogo",
+      "observacion": null,
+      "referencia_catalogo": "1260.201"
     },
     {
       "codigo": "1267200",
@@ -2351,11 +2392,15 @@
       "grupo": "RUEDAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 12,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ACCESORIOS_2020_USUARIO",
+      "pagina": 19,
+      "figura": "5",
+      "imagen": "img/materiales/layher/1267200.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 18,
+      "tipo_imagen": "Ilustración original de catálogo",
+      "observacion": null,
+      "referencia_catalogo": "1267.200"
     },
     {
       "codigo": "5221048",
@@ -2363,11 +2408,15 @@
       "grupo": "RUEDAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 16.8,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ACCESORIOS_2020_USUARIO",
+      "pagina": 19,
+      "figura": "10",
+      "imagen": "img/materiales/layher/5221048.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 18,
+      "tipo_imagen": "Ilustración original de catálogo",
+      "observacion": null,
+      "referencia_catalogo": "5221.048"
     },
     {
       "codigo": "2602033",
@@ -2402,11 +2451,15 @@
       "grupo": "OTROS ACCESORIOS",
       "marca": "LAYHER",
       "peso_unitario_kg": 0.01,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ACCESORIOS_2020_USUARIO",
+      "pagina": 27,
+      "figura": "10",
+      "imagen": "img/materiales/layher/103800006.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia o equivalencia",
+      "observacion": "Referencia visual por equivalencia de código (prefijo 10 en inventario). Catálogo: pasador plástico para plataforma sin garra Ø 11 mm.",
+      "referencia_catalogo": "3800.006"
     },
     {
       "codigo": "4905061",
@@ -2429,11 +2482,15 @@
       "grupo": "TORNILLOS Y PASADORES",
       "marca": "LAYHER",
       "peso_unitario_kg": 0.08,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ACCESORIOS_2020_USUARIO",
+      "pagina": 27,
+      "figura": "12a",
+      "imagen": "img/materiales/layher/103800009.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia o equivalencia",
+      "observacion": "Referencia visual por equivalencia de código (prefijo 10 en inventario). Catálogo: tornillo largo, cabeza roja, llave 19 mm.",
+      "referencia_catalogo": "3800.009"
     },
     {
       "codigo": "103800016",
@@ -2453,11 +2510,15 @@
       "grupo": "TORNILLOS Y PASADORES",
       "marca": "LAYHER",
       "peso_unitario_kg": 0.05,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ACCESORIOS_2020_USUARIO",
+      "pagina": 27,
+      "figura": "12b",
+      "imagen": "img/materiales/layher/103800011.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia o equivalencia",
+      "observacion": "Referencia visual por equivalencia de código (prefijo 10 en inventario). Catálogo: tornillo corto, cabeza azul, llave 19 mm.",
+      "referencia_catalogo": "3800.011"
     },
     {
       "codigo": "103800012",
