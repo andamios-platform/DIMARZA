@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "estado": "INTEGRADO_PARCIALMENTE",
+  "estado": "INTEGRADO_PARCIAL",
   "origen": {
     "spreadsheet_id": "14s7kqVJ1og1prWa9jzuzzfolHGsYP5VJoTtgUFmQhQE",
     "hojas": [
@@ -13,7 +13,8 @@
     "ACCESORIOS_2018": "https://layher.pe/wp-content/uploads/2020/07/accesorios_para_andamios_layher_2018.pdf",
     "LIGHTWEIGHT": "https://layher.pe/catalogos/Lightweight%20.pdf",
     "ATPAC": "https://www.at-pac.com/world-of-concrete-2024",
-    "ESPECTACULOS_2019_USUARIO": "Catálogo Sistemas para espectáculos de Layher (2019), aportado por DIMARZA"
+    "ESPECTACULOS_2019_USUARIO": "Catálogo Sistemas para espectáculos de Layher (2019), aportado por DIMARZA",
+    "ALLROUND_2011_USUARIO": "Sistema-de-andamio-Layher-Allround-3.pdf, catálogo Allround 01/05/2011, 2ª edición, aportado por DIMARZA"
   },
   "materiales": [
     {
@@ -61,11 +62,14 @@
       "grupo": "BASES",
       "marca": "LAYHER",
       "peso_unitario_kg": 1,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 21,
+      "figura": "Base fija",
+      "imagen": "img/materiales/layher/4001000.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 20,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "4003000",
@@ -73,11 +77,14 @@
       "grupo": "BASES",
       "marca": "LAYHER",
       "peso_unitario_kg": 5.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 21,
+      "figura": "Base para superficie inclinada 0.60",
+      "imagen": "img/materiales/layher/4003000.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 20,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "5602020",
@@ -100,11 +107,14 @@
       "grupo": "BASES",
       "marca": "LAYHER",
       "peso_unitario_kg": 3.6,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 21,
+      "figura": "Base regulable 0.60",
+      "imagen": "img/materiales/layher/4001060.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 20,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "4002080",
@@ -112,11 +122,14 @@
       "grupo": "BASES",
       "marca": "LAYHER",
       "peso_unitario_kg": 4.9,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 21,
+      "figura": "Base regulable reforzada 0.80",
+      "imagen": "img/materiales/layher/4002080.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 20,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "5602060",
@@ -124,11 +137,14 @@
       "grupo": "BASES",
       "marca": "LAYHER",
       "peso_unitario_kg": 6.7,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 21,
+      "figura": "Base regulable maciza 0.60",
+      "imagen": "img/materiales/layher/5602060.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 20,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "4002130",
@@ -547,11 +563,14 @@
       "grupo": "ACCESORIOS ALLROUND",
       "marca": "LAYHER",
       "peso_unitario_kg": 1.6,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 57,
+      "figura": "Doble cabeza Allround (ref. 2011)",
+      "imagen": "img/materiales/layher/2628000.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 56,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "2629000",
@@ -559,11 +578,14 @@
       "grupo": "ACCESORIOS ALLROUND",
       "marca": "LAYHER",
       "peso_unitario_kg": 1.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 31,
+      "figura": "3",
+      "imagen": "img/materiales/layher/2629000.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 30,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "4714000",
@@ -583,11 +605,14 @@
       "grupo": "ESCALERILLAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 7.8,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 37,
+      "figura": "Escalerilla 7 peldaños",
+      "imagen": "img/materiales/layher/4005007.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 37,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "4009007",
@@ -607,11 +632,14 @@
       "grupo": "ESCALERILLAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 7.8,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 23,
+      "figura": "6",
+      "imagen": "img/materiales/layher/4008007.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 22,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "4706022",
@@ -619,11 +647,14 @@
       "grupo": "ESPIGAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 1.8,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 43,
+      "figura": "Espiga con media grapa 22 mm",
+      "imagen": "img/materiales/layher/4706022.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 42,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "2605000",
@@ -646,11 +677,14 @@
       "grupo": "ESPIGAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 1.8,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 43,
+      "figura": "Espiga para viga U",
+      "imagen": "img/materiales/layher/2656000.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 42,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "4416001",
@@ -694,11 +728,14 @@
       "grupo": "GRAPAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 1.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 31,
+      "figura": "5a",
+      "imagen": "img/materiales/layher/4702022.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 30,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "2629022",
@@ -706,11 +743,14 @@
       "grupo": "GRAPAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 1.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 57,
+      "figura": "Grapa giratoria con cabeza Allround",
+      "imagen": "img/materiales/layher/2629022.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 56,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "4700022",
@@ -718,11 +758,14 @@
       "grupo": "GRAPAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 1.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 31,
+      "figura": "4a",
+      "imagen": "img/materiales/layher/4700022.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 30,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "2628022",
@@ -730,11 +773,14 @@
       "grupo": "GRAPAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 1.4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 57,
+      "figura": "Grapa ortogonal con cabeza Allround",
+      "imagen": "img/materiales/layher/2628022.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 56,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "4724022",
@@ -793,11 +839,14 @@
       "grupo": "GRAPAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 1.7,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 21,
+      "figura": "Grapa roseta para base, llave 22",
+      "imagen": "img/materiales/layher/2602122.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 20,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "2609258",
@@ -848,7 +897,8 @@
       "pagina": null,
       "figura": null,
       "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "estado": "PENDIENTE_IDENTIFICACION",
+      "observacion": "El inventario indica en U, pero el catálogo identifica estos códigos como horizontal tubo plataforma/plataforma. Requiere confirmar descripción antes de publicar."
     },
     {
       "codigo": "2614071",
@@ -860,7 +910,8 @@
       "pagina": null,
       "figura": null,
       "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "estado": "PENDIENTE_IDENTIFICACION",
+      "observacion": "El inventario indica en U, pero el catálogo identifica estos códigos como horizontal tubo plataforma/plataforma. Requiere confirmar descripción antes de publicar."
     },
     {
       "codigo": "2606001",
@@ -868,11 +919,14 @@
       "grupo": "HORIZONTALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 5.7,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 25,
+      "figura": "Barandilla ajustable / horizontal extensible",
+      "imagen": "img/materiales/layher/2606001.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 24,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": "El catálogo denomina la pieza barandilla ajustable; códigos y rangos de longitud coinciden."
     },
     {
       "codigo": "2606000",
@@ -880,11 +934,14 @@
       "grupo": "HORIZONTALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 8.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 25,
+      "figura": "Barandilla ajustable / horizontal extensible",
+      "imagen": "img/materiales/layher/2606001.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 24,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": "El catálogo denomina la pieza barandilla ajustable; códigos y rangos de longitud coinciden."
     },
     {
       "codigo": "2601039",
@@ -997,11 +1054,14 @@
       "grupo": "HORIZONTALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 3.1,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 23,
+      "figura": "Horizontal tubo plataforma a plataforma",
+      "imagen": "img/materiales/layher/2614069.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 22,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "2614032",
@@ -1009,11 +1069,14 @@
       "grupo": "HORIZONTALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 2.4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 23,
+      "figura": "Horizontal tubo a plataforma",
+      "imagen": "img/materiales/layher/2614032.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 22,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2614064",
@@ -1021,11 +1084,14 @@
       "grupo": "HORIZONTALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 4.4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 23,
+      "figura": "Horizontal tubo a plataforma",
+      "imagen": "img/materiales/layher/2614032.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 22,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2614096",
@@ -1033,11 +1099,14 @@
       "grupo": "HORIZONTALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 5.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 23,
+      "figura": "Horizontal tubo a plataforma",
+      "imagen": "img/materiales/layher/2614032.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 22,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2615257",
@@ -1045,11 +1114,14 @@
       "grupo": "HORIZONTALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 12.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 23,
+      "figura": "Horizontal tubo a tubo",
+      "imagen": "img/materiales/layher/2615073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 22,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2615073",
@@ -1057,11 +1129,14 @@
       "grupo": "HORIZONTALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 3.7,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 23,
+      "figura": "Horizontal tubo a tubo",
+      "imagen": "img/materiales/layher/2615073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 22,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2615157",
@@ -1069,11 +1144,14 @@
       "grupo": "HORIZONTALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 7.4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 23,
+      "figura": "Horizontal tubo a tubo",
+      "imagen": "img/materiales/layher/2615073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 22,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2615109",
@@ -1081,11 +1159,14 @@
       "grupo": "HORIZONTALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 4.6,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 23,
+      "figura": "Horizontal tubo a tubo",
+      "imagen": "img/materiales/layher/2615073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 22,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2615207",
@@ -1093,11 +1174,14 @@
       "grupo": "HORIZONTALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 10.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 23,
+      "figura": "Horizontal tubo a tubo",
+      "imagen": "img/materiales/layher/2615073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 22,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2615307",
@@ -1105,11 +1189,14 @@
       "grupo": "HORIZONTALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 15,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 23,
+      "figura": "Horizontal tubo a tubo",
+      "imagen": "img/materiales/layher/2615073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 22,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3881003",
@@ -1117,11 +1204,14 @@
       "grupo": "LAMINAS CUBRE HUECOS",
       "marca": "LAYHER",
       "peso_unitario_kg": 8,
-      "fuente": "ACCESORIOS_2018",
-      "pagina": 29,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 39,
+      "figura": "Lámina cubre huecos 0.32",
+      "imagen": "img/materiales/layher/3881000.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 38,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3881004",
@@ -1129,11 +1219,14 @@
       "grupo": "LAMINAS CUBRE HUECOS",
       "marca": "LAYHER",
       "peso_unitario_kg": 10,
-      "fuente": "ACCESORIOS_2018",
-      "pagina": 29,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 39,
+      "figura": "Lámina cubre huecos 0.32",
+      "imagen": "img/materiales/layher/3881000.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 38,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3881005",
@@ -1141,11 +1234,14 @@
       "grupo": "LAMINAS CUBRE HUECOS",
       "marca": "LAYHER",
       "peso_unitario_kg": 12,
-      "fuente": "ACCESORIOS_2018",
-      "pagina": 29,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 39,
+      "figura": "Lámina cubre huecos 0.32",
+      "imagen": "img/materiales/layher/3881000.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 38,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3881000",
@@ -1153,11 +1249,14 @@
       "grupo": "LAMINAS CUBRE HUECOS",
       "marca": "LAYHER",
       "peso_unitario_kg": 2.6,
-      "fuente": "ACCESORIOS_2018",
-      "pagina": 29,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 39,
+      "figura": "Lámina cubre huecos 0.32",
+      "imagen": "img/materiales/layher/3881000.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 38,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3881001",
@@ -1165,11 +1264,14 @@
       "grupo": "LAMINAS CUBRE HUECOS",
       "marca": "LAYHER",
       "peso_unitario_kg": 4,
-      "fuente": "ACCESORIOS_2018",
-      "pagina": 29,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 39,
+      "figura": "Lámina cubre huecos 0.32",
+      "imagen": "img/materiales/layher/3881000.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 38,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3881002",
@@ -1177,11 +1279,14 @@
       "grupo": "LAMINAS CUBRE HUECOS",
       "marca": "LAYHER",
       "peso_unitario_kg": 6,
-      "fuente": "ACCESORIOS_2018",
-      "pagina": 29,
-      "figura": null,
-      "imagen": null,
-      "estado": "CODIGO_LOCALIZADO_PENDIENTE_RECORTE"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 39,
+      "figura": "Lámina cubre huecos 0.32",
+      "imagen": "img/materiales/layher/3881000.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 38,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "1744722",
@@ -1201,11 +1306,14 @@
       "grupo": "MENSULAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 3.9,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 41,
+      "figura": "Ménsula tubular 0.39",
+      "imagen": "img/materiales/layher/2631039.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 40,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "2631073",
@@ -1213,11 +1321,14 @@
       "grupo": "MENSULAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 6.8,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 41,
+      "figura": "Ménsula tubular 0.73",
+      "imagen": "img/materiales/layher/2631073.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 40,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "2631109",
@@ -1225,11 +1336,14 @@
       "grupo": "MENSULAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 12,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 41,
+      "figura": "Ménsula tubular 1.09",
+      "imagen": "img/materiales/layher/2631109.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 40,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "2630109",
@@ -1237,11 +1351,14 @@
       "grupo": "MENSULAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 12,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 41,
+      "figura": "Ménsula U 1.09",
+      "imagen": "img/materiales/layher/2630109.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 40,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "1744022",
@@ -1261,11 +1378,14 @@
       "grupo": "MENSULAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 8.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 41,
+      "figura": "Ménsula para vanos intermedios 0.73",
+      "imagen": "img/materiales/layher/4005073.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 40,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "2630069",
@@ -1273,11 +1393,14 @@
       "grupo": "MENSULAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 4.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 41,
+      "figura": "Ménsula tubular regulable",
+      "imagen": "img/materiales/layher/2630069.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 40,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "104905062",
@@ -1309,11 +1432,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 31,
+      "figura": "Plataforma acero tubular T9 0.19",
+      "imagen": "img/materiales/layher/3863073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 30,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3863109",
@@ -1321,11 +1447,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 7,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 31,
+      "figura": "Plataforma acero tubular T9 0.19",
+      "imagen": "img/materiales/layher/3863073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 30,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3812109",
@@ -1333,11 +1462,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 9.4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 31,
+      "figura": "Plataforma acero T4 U 0.32",
+      "imagen": "img/materiales/layher/3812109.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 30,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3863157",
@@ -1345,11 +1477,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 8.4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 31,
+      "figura": "Plataforma acero tubular T9 0.19",
+      "imagen": "img/materiales/layher/3863073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 30,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3863207",
@@ -1357,11 +1492,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 10.71,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 31,
+      "figura": "Plataforma acero tubular T9 0.19",
+      "imagen": "img/materiales/layher/3863073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 30,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3801207",
@@ -1369,11 +1507,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 10.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 31,
+      "figura": "Plataforma acero U 0.19",
+      "imagen": "img/materiales/layher/3801207.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 30,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3863257",
@@ -1381,11 +1522,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 13,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 31,
+      "figura": "Plataforma acero tubular T9 0.19",
+      "imagen": "img/materiales/layher/3863073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 30,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3801257",
@@ -1393,11 +1537,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 13.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 31,
+      "figura": "Plataforma acero U 0.19",
+      "imagen": "img/materiales/layher/3801207.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 30,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3812257",
@@ -1405,11 +1552,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 18.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 31,
+      "figura": "Plataforma acero T4 U 0.32",
+      "imagen": "img/materiales/layher/3812109.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 30,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3863307",
@@ -1417,11 +1567,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 18.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 31,
+      "figura": "Plataforma acero tubular T9 0.19",
+      "imagen": "img/materiales/layher/3863073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 30,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3801307",
@@ -1429,11 +1582,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 15.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 31,
+      "figura": "Plataforma acero U 0.19",
+      "imagen": "img/materiales/layher/3801207.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 30,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3812307",
@@ -1441,11 +1597,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 21.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 31,
+      "figura": "Plataforma acero T4 U 0.32",
+      "imagen": "img/materiales/layher/3812109.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 30,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3890073",
@@ -1525,11 +1684,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 10,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 23,
+      "figura": "7",
+      "imagen": "img/materiales/layher/3871100.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 22,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3871157",
@@ -1537,11 +1699,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 14.9,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 23,
+      "figura": "7",
+      "imagen": "img/materiales/layher/3871100.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 22,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "723281",
@@ -1561,11 +1726,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 29.7,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 23,
+      "figura": "Plataforma Robust tubular con trampilla y escalera",
+      "imagen": "img/materiales/layher/3872257.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 22,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3835257",
@@ -1573,11 +1741,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 19.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 31,
+      "figura": "Plataforma Robust U sin trampilla 0.61",
+      "imagen": "img/materiales/layher/3835257.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 30,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3835307",
@@ -1585,11 +1756,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 22.6,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 31,
+      "figura": "Plataforma Robust U sin trampilla 0.61",
+      "imagen": "img/materiales/layher/3835257.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 30,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "719543",
@@ -1609,11 +1783,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 25.9,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 23,
+      "figura": "Plataforma Robust tubular con trampilla y escalera",
+      "imagen": "img/materiales/layher/3872257.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 22,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "724660",
@@ -1633,11 +1810,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 4.8,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 25,
+      "figura": "Plataforma sin garra 0.20",
+      "imagen": "img/materiales/layher/3878100.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 24,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3880100",
@@ -1645,11 +1825,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 6.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 25,
+      "figura": "Plataforma sin garra 0.30",
+      "imagen": "img/materiales/layher/3880100.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 24,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3878150",
@@ -1657,11 +1840,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 7.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 25,
+      "figura": "Plataforma sin garra 0.20",
+      "imagen": "img/materiales/layher/3878100.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 24,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3880150",
@@ -1669,11 +1855,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 9.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 25,
+      "figura": "Plataforma sin garra 0.30",
+      "imagen": "img/materiales/layher/3880100.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 24,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3878200",
@@ -1681,11 +1870,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 9.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 25,
+      "figura": "Plataforma sin garra 0.20",
+      "imagen": "img/materiales/layher/3878100.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 24,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3880200",
@@ -1693,11 +1885,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 12.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 25,
+      "figura": "Plataforma sin garra 0.30",
+      "imagen": "img/materiales/layher/3880100.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 24,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3878250",
@@ -1705,11 +1900,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 11.8,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 25,
+      "figura": "Plataforma sin garra 0.20",
+      "imagen": "img/materiales/layher/3878100.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 24,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3880250",
@@ -1717,11 +1915,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 15.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 25,
+      "figura": "Plataforma sin garra 0.30",
+      "imagen": "img/materiales/layher/3880100.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 24,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "3871207",
@@ -1729,11 +1930,14 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 17.9,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 23,
+      "figura": "7",
+      "imagen": "img/materiales/layher/3871100.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 22,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "4419001",
@@ -1777,11 +1981,14 @@
       "grupo": "PUERTAS DE ACCESO",
       "marca": "LAYHER",
       "peso_unitario_kg": 5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 51,
+      "figura": "Puerta acceso 0.73",
+      "imagen": "img/materiales/layher/2627004.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 50,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "2627005",
@@ -1789,11 +1996,14 @@
       "grupo": "PUERTAS DE ACCESO",
       "marca": "LAYHER",
       "peso_unitario_kg": 6.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 51,
+      "figura": "Puerta acceso 1.09",
+      "imagen": "img/materiales/layher/2627005.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 50,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "2603000",
@@ -1816,11 +2026,14 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 1.7,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié acero para tubo",
+      "imagen": "img/materiales/layher/2648073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2648109",
@@ -1828,11 +2041,14 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 2.4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié acero para tubo",
+      "imagen": "img/materiales/layher/2648073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2648157",
@@ -1840,11 +2056,14 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 3.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié acero para tubo",
+      "imagen": "img/materiales/layher/2648073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2648207",
@@ -1852,11 +2071,14 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 4.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié acero para tubo",
+      "imagen": "img/materiales/layher/2648073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2648257",
@@ -1864,11 +2086,14 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 5.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié acero para tubo",
+      "imagen": "img/materiales/layher/2648073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2648307",
@@ -1876,11 +2101,14 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 6.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié acero para tubo",
+      "imagen": "img/materiales/layher/2648073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2642073",
@@ -1888,11 +2116,14 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 1.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié madera para tubo",
+      "imagen": "img/materiales/layher/2642073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2640073",
@@ -1900,11 +2131,14 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 0.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié madera para U",
+      "imagen": "img/materiales/layher/2640073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2642109",
@@ -1912,11 +2146,14 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 2.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié madera para tubo",
+      "imagen": "img/materiales/layher/2642073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2640109",
@@ -1924,11 +2161,14 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 1.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié madera para U",
+      "imagen": "img/materiales/layher/2640073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2642157",
@@ -1936,11 +2176,14 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 3.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié madera para tubo",
+      "imagen": "img/materiales/layher/2642073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2640157",
@@ -1948,11 +2191,14 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 2.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié madera para U",
+      "imagen": "img/materiales/layher/2640073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2642207",
@@ -1960,11 +2206,14 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 4.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié madera para tubo",
+      "imagen": "img/materiales/layher/2642073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2640207",
@@ -1972,11 +2221,14 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 3.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié madera para U",
+      "imagen": "img/materiales/layher/2640073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2642257",
@@ -1984,11 +2236,14 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 5.7,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié madera para tubo",
+      "imagen": "img/materiales/layher/2642073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2640257",
@@ -1996,11 +2251,14 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 4.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié madera para U",
+      "imagen": "img/materiales/layher/2640073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2642307",
@@ -2008,11 +2266,14 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 6.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié madera para tubo",
+      "imagen": "img/materiales/layher/2642073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2640307",
@@ -2020,11 +2281,14 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 5.7,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié madera para U",
+      "imagen": "img/materiales/layher/2640073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2642039",
@@ -2104,11 +2368,14 @@
       "grupo": "OTROS ACCESORIOS",
       "marca": "LAYHER",
       "peso_unitario_kg": 2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 21,
+      "figura": "Pieza de unión base vertical",
+      "imagen": "img/materiales/layher/2602100.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 20,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "103800006",
@@ -2476,11 +2743,14 @@
       "grupo": "VERTICALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 2.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 7,
+      "figura": "1c/e/i",
+      "imagen": "img/materiales/layher/2619050.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 6,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": "Detalle del extremo sin espiga; imagen común, no muestra la longitud completa."
     },
     {
       "codigo": "2619100",
@@ -2488,11 +2758,14 @@
       "grupo": "VERTICALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 4.4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 7,
+      "figura": "1c/e/i",
+      "imagen": "img/materiales/layher/2619050.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 6,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": "Detalle del extremo sin espiga; imagen común, no muestra la longitud completa."
     },
     {
       "codigo": "2619150",
@@ -2500,11 +2773,14 @@
       "grupo": "VERTICALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 6.6,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 7,
+      "figura": "1c/e/i",
+      "imagen": "img/materiales/layher/2619050.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 6,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": "Detalle del extremo sin espiga; imagen común, no muestra la longitud completa."
     },
     {
       "codigo": "2619200",
@@ -2512,11 +2788,14 @@
       "grupo": "VERTICALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 8.8,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 7,
+      "figura": "1c/e/i",
+      "imagen": "img/materiales/layher/2619050.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 6,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": "Detalle del extremo sin espiga; imagen común, no muestra la longitud completa."
     },
     {
       "codigo": "2674207",
@@ -2524,11 +2803,14 @@
       "grupo": "VIGAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 22.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 47,
+      "figura": "6",
+      "imagen": "img/materiales/layher/2674207.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 46,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2674257",
@@ -2536,11 +2818,14 @@
       "grupo": "VIGAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 25.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 47,
+      "figura": "6",
+      "imagen": "img/materiales/layher/2674207.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 46,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2674307",
@@ -2548,11 +2833,14 @@
       "grupo": "VIGAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 30.9,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 47,
+      "figura": "6",
+      "imagen": "img/materiales/layher/2674207.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 46,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2674414",
@@ -2560,11 +2848,14 @@
       "grupo": "VIGAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 40.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 47,
+      "figura": "6",
+      "imagen": "img/materiales/layher/2674207.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 46,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2674514",
@@ -2572,11 +2863,14 @@
       "grupo": "VIGAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 51.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 47,
+      "figura": "6",
+      "imagen": "img/materiales/layher/2674207.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 46,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2674614",
@@ -2584,11 +2878,14 @@
       "grupo": "VIGAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 59.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 47,
+      "figura": "6",
+      "imagen": "img/materiales/layher/2674207.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 46,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2674771",
@@ -2596,11 +2893,14 @@
       "grupo": "VIGAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 71,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 47,
+      "figura": "6",
+      "imagen": "img/materiales/layher/2674207.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 46,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2639004",
@@ -2608,11 +2908,14 @@
       "grupo": "VIGAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 18,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 43,
+      "figura": "1",
+      "imagen": "img/materiales/layher/2639004.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 42,
+      "tipo_imagen": "Ilustración de referencia",
+      "observacion": null
     },
     {
       "codigo": "2624207",
@@ -2635,11 +2938,14 @@
       "grupo": "VIGAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 8.7,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 13,
+      "figura": "10",
+      "imagen": "img/materiales/layher/2672157.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 12,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2672207",
@@ -2647,11 +2953,14 @@
       "grupo": "VIGAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 11.4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 13,
+      "figura": "10",
+      "imagen": "img/materiales/layher/2672157.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 12,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2672257",
@@ -2659,11 +2968,14 @@
       "grupo": "VIGAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 14.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 13,
+      "figura": "10",
+      "imagen": "img/materiales/layher/2672157.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 12,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "2672307",
@@ -2671,11 +2983,14 @@
       "grupo": "VIGAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 17,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018",
+      "pagina": 13,
+      "figura": "10",
+      "imagen": "img/materiales/layher/2672157.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 12,
+      "tipo_imagen": "Ilustración de referencia por familia y longitud variable",
+      "observacion": null
     },
     {
       "codigo": "01.06.109.00",
