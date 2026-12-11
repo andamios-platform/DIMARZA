@@ -14,7 +14,8 @@
     "LIGHTWEIGHT": "https://layher.pe/catalogos/Lightweight%20.pdf",
     "ATPAC": "https://www.at-pac.com/world-of-concrete-2024",
     "ESPECTACULOS_2019_USUARIO": "Catálogo Sistemas para espectáculos de Layher (2019), aportado por DIMARZA",
-    "ALLROUND_2011_USUARIO": "Sistema-de-andamio-Layher-Allround-3.pdf, catálogo Allround 01/05/2011, 2ª edición, aportado por DIMARZA"
+    "ALLROUND_2011_USUARIO": "Sistema-de-andamio-Layher-Allround-3.pdf, catálogo Allround 01/05/2011, 2ª edición, aportado por DIMARZA",
+    "BOLSILLO_USUARIO": "Catalogo_General_de_Bolsillo-2.pdf, Manual de Piezas y Montajes Layher: Allround, Blitz y Torres de Acceso, aportado por DIMARZA"
   },
   "materiales": [
     {
@@ -23,11 +24,14 @@
       "grupo": "ACCESORIOS DE IZAJE",
       "marca": "LAYHER",
       "peso_unitario_kg": 1.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "BOLSILLO_USUARIO",
+      "pagina": 41,
+      "figura": "Adaptador para polea (5)",
+      "imagen": "img/materiales/layher/4419002.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 41,
+      "tipo_imagen": "Ilustración original de catálogo",
+      "observacion": null
     },
     {
       "codigo": "2602040",
@@ -152,11 +156,14 @@
       "grupo": "BASES",
       "marca": "LAYHER",
       "peso_unitario_kg": 10,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "BOLSILLO_USUARIO",
+      "pagina": 11,
+      "figura": "Base regulable (1)",
+      "imagen": "img/materiales/layher/4002130.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 11,
+      "tipo_imagen": "Ilustración de referencia; discrepancia de longitud",
+      "observacion": "Código 4002.130 y peso 10 kg coinciden. El catálogo de bolsillo indica 1.50 m; el inventario indica 1.30 m. Imagen referencial, longitud pendiente de confirmar. No se modifica el inventario."
     },
     {
       "codigo": "104905066",
@@ -1294,11 +1301,14 @@
       "grupo": "MENSULAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 6.4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "BOLSILLO_USUARIO",
+      "pagina": 36,
+      "figura": "Ménsula 0,73 m (2)",
+      "imagen": "img/materiales/layher/1744722.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 36,
+      "tipo_imagen": "Ilustración original de catálogo",
+      "observacion": null
     },
     {
       "codigo": "2631039",
@@ -1945,11 +1955,14 @@
       "grupo": "ACCESORIOS DE IZAJE",
       "marca": "LAYHER",
       "peso_unitario_kg": 5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "BOLSILLO_USUARIO",
+      "pagina": 41,
+      "figura": "Polea con freno automático (4)",
+      "imagen": "img/materiales/layher/4419001.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 41,
+      "tipo_imagen": "Ilustración original de catálogo",
+      "observacion": null
     },
     {
       "codigo": "4419000",
@@ -1957,11 +1970,14 @@
       "grupo": "ACCESORIOS DE IZAJE",
       "marca": "LAYHER",
       "peso_unitario_kg": 2.7,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "BOLSILLO_USUARIO",
+      "pagina": 40,
+      "figura": "Polea (3)",
+      "imagen": "img/materiales/layher/4419000.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 40,
+      "tipo_imagen": "Ilustración original de catálogo",
+      "observacion": null
     },
     {
       "codigo": "4416014",
@@ -2308,11 +2324,14 @@
       "grupo": "RUEDAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 9.4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "BOLSILLO_USUARIO",
+      "pagina": 36,
+      "figura": "Rueda con husillo y freno-bloqueo",
+      "imagen": "img/materiales/layher/1260200.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 36,
+      "tipo_imagen": "Ilustración original de catálogo",
+      "observacion": null
     },
     {
       "codigo": "1260201",
