@@ -26,22 +26,56 @@ function prepararVistaObservadosOps() {
     estilo.id = 'cssObservadosOperaciones';
     estilo.textContent = `
       #tabEntrevistas .subtabs-entrevistas { grid-template-columns:repeat(3,minmax(0,1fr)); }
-      #tabEntrevistas .tabla-operaciones { min-width:1260px !important; }
-      #tabEntrevistas .tabla-operaciones th:nth-child(1) {width:14%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(2) {width:6%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(3) {width:7%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(4) {width:8%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(5) {width:7%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(6) {width:8%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(7) {width:5%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(8) {width:8%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(9) {width:11%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(10) {width:7%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(11) {width:7%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(12) {width:5%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(13) {width:7%}
-      #tabEntrevistas .tabla-operaciones td.col-fecha-realizada-ops {white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums}
-      #tabEntrevistas .tabla-operaciones td:nth-child(10) .estado-agenda {max-width:100%;box-sizing:border-box;font-size:10px;padding:5px 6px;white-space:normal;text-align:center}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="PENDIENTES"] { min-width:1180px !important; }
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="PENDIENTES"] th[data-columna-ops="candidato"] {width:17%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="PENDIENTES"] th[data-columna-ops="dni"] {width:7%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="PENDIENTES"] th[data-columna-ops="telefono"] {width:8%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="PENDIENTES"] th[data-columna-ops="cargo"] {width:9%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="PENDIENTES"] th[data-columna-ops="unidad"] {width:7%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="PENDIENTES"] th[data-columna-ops="fecha"] {width:8%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="PENDIENTES"] th[data-columna-ops="hora"] {width:7%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="PENDIENTES"] [data-columna-ops="registro"] {display:none !important;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="PENDIENTES"] th[data-columna-ops="entrevistador"] {width:12%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="PENDIENTES"] th[data-columna-ops="estado"] {width:9%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="PENDIENTES"] [data-columna-ops="motivo"] {display:none !important;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="PENDIENTES"] th[data-columna-ops="cv"] {width:6%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="PENDIENTES"] th[data-columna-ops="accion"] {width:10%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="REALIZADAS"] { min-width:1240px !important; }
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="REALIZADAS"] th[data-columna-ops="candidato"] {width:15%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="REALIZADAS"] th[data-columna-ops="dni"] {width:6%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="REALIZADAS"] th[data-columna-ops="telefono"] {width:7%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="REALIZADAS"] th[data-columna-ops="cargo"] {width:8%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="REALIZADAS"] th[data-columna-ops="unidad"] {width:7%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="REALIZADAS"] th[data-columna-ops="fecha"] {width:8%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="REALIZADAS"] th[data-columna-ops="hora"] {width:7%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="REALIZADAS"] th[data-columna-ops="registro"] {width:8%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="REALIZADAS"] th[data-columna-ops="entrevistador"] {width:11%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="REALIZADAS"] th[data-columna-ops="estado"] {width:7%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="REALIZADAS"] [data-columna-ops="motivo"] {display:none !important;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="REALIZADAS"] th[data-columna-ops="cv"] {width:6%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="REALIZADAS"] th[data-columna-ops="accion"] {width:10%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="OBSERVADOS"] { min-width:1240px !important; }
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="OBSERVADOS"] th[data-columna-ops="candidato"] {width:14%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="OBSERVADOS"] th[data-columna-ops="dni"] {width:6%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="OBSERVADOS"] th[data-columna-ops="telefono"] {width:7%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="OBSERVADOS"] th[data-columna-ops="cargo"] {width:8%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="OBSERVADOS"] th[data-columna-ops="unidad"] {width:7%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="OBSERVADOS"] th[data-columna-ops="fecha"] {width:8%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="OBSERVADOS"] th[data-columna-ops="hora"] {width:7%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="OBSERVADOS"] [data-columna-ops="registro"] {display:none !important;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="OBSERVADOS"] th[data-columna-ops="entrevistador"] {width:10%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="OBSERVADOS"] th[data-columna-ops="estado"] {width:9%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="OBSERVADOS"] th[data-columna-ops="motivo"] {width:9%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="OBSERVADOS"] th[data-columna-ops="cv"] {width:6%;}
+      #tabEntrevistas .tabla-operaciones[data-vista-entrevistas-ops="OBSERVADOS"] th[data-columna-ops="accion"] {width:9%;}
+      #tabEntrevistas .tabla-operaciones th {overflow-wrap:normal;word-break:normal;}
+      #tabEntrevistas .tabla-operaciones td[data-columna-ops="dni"],
+      #tabEntrevistas .tabla-operaciones td[data-columna-ops="telefono"],
+      #tabEntrevistas .tabla-operaciones td[data-columna-ops="fecha"],
+      #tabEntrevistas .tabla-operaciones td[data-columna-ops="hora"],
+      #tabEntrevistas .tabla-operaciones td[data-columna-ops="registro"] {white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums;}
+      #tabEntrevistas .tabla-operaciones .estado-agenda {max-width:100%;box-sizing:border-box;font-size:10px;padding:5px 6px;white-space:normal;overflow-wrap:normal;word-break:normal;text-align:center;}
+      #tabEntrevistas .tabla-operaciones .btn-reprogramar-observada {white-space:nowrap;overflow-wrap:normal;word-break:normal;}
       #tabEntrevistas .acciones-pendientes-ops {display:flex;flex-direction:column;gap:6px}
       #tabEntrevistas .btn-no-realizada-ops, #tabEntrevistas .btn-reprogramar-observada {
         display:block;box-sizing:border-box;width:100%;border-radius:7px;padding:7px 4px;
@@ -308,6 +342,39 @@ function agregarObservadosOps() {
   });
 }
 
+// Las columnas conservan sus datos y acciones; solo cambia su visibilidad por pestaña.
+function ajustarColumnasEntrevistasOps(tabla) {
+  if (!tabla) return;
+  const encabezado = tabla.querySelector('thead tr');
+  if (!encabezado) return;
+  const nombres = {
+    'Candidato':'candidato','DNI':'dni','Teléfono':'telefono','Cargo':'cargo',
+    'Unidad':'unidad','Fecha':'fecha','Fecha programada':'fecha',
+    'Hora':'hora','Hora programada':'hora','Fecha de registro':'registro',
+    'Entrevistador':'entrevistador','Estado':'estado','Motivo':'motivo','CV':'cv','Acción':'accion'
+  };
+  const vista = ['PENDIENTES','REALIZADAS','OBSERVADOS'].includes(vistaEntrevistasActual)
+    ? vistaEntrevistasActual : 'PENDIENTES';
+  tabla.dataset.vistaEntrevistasOps = vista;
+  const columnas = Array.from(encabezado.cells).map(celda => {
+    const clave = nombres[celda.textContent.trim()] || '';
+    celda.dataset.columnaOps = clave;
+    return clave;
+  });
+  const visible = clave => (clave !== 'registro' || vista === 'REALIZADAS')
+    && (clave !== 'motivo' || vista === 'OBSERVADOS');
+  const total = columnas.filter(visible).length;
+  tabla.querySelectorAll('tbody tr').forEach(fila => {
+    if (fila.cells.length === 1 && fila.cells[0].hasAttribute('colspan')) {
+      fila.cells[0].colSpan = total;
+      return;
+    }
+    Array.from(fila.cells).forEach((celda,i) => {
+      celda.dataset.columnaOps = columnas[i] || '';
+    });
+  });
+}
+
 function filtrarConObservadosOps() {
   filtroEntrevistadorSeleccionado = document.getElementById('filtroEntrevistador')?.value || '';
   const filas = [...document.querySelectorAll('#tabEntrevistas tbody tr[data-entrevistador]')];
@@ -329,7 +396,7 @@ function filtrarConObservadosOps() {
   const descripcion = document.getElementById('descripcionVistaEntrevistas');
   if (descripcion) descripcion.textContent = {
     PENDIENTES:'Candidatos sin entrevista realizada, incluidos los que todavía no tienen fecha programada.',
-    REALIZADAS:'Entrevistas completadas, independientemente del resultado de la evaluación.',
+    REALIZADAS:'Entrevistas completadas, ordenadas por fecha y hora de registro (más recientes primero), independientemente del resultado.',
     OBSERVADOS:'Entrevistas no realizadas: consulta el motivo registrado y reprograma cuando corresponda.'
   }[vistaEntrevistasActual] || '';
   [['PENDIENTES','subtabPendientes'],['REALIZADAS','subtabRealizadas'],['OBSERVADOS','subtabObservados']].forEach(([estado,id]) => {
@@ -362,6 +429,7 @@ function filtrarConObservadosOps() {
         (filtroEntrevistadorSeleccionado ? ' para este entrevistador.' : '.');
     }
   }
+  ajustarColumnasEntrevistasOps(document.querySelector('#tabEntrevistas table.tabla-operaciones'));
 }
 
 function marcarAgendaObservadosOps() {

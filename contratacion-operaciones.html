@@ -8,7 +8,7 @@
 
   <!-- Complemento visual: teléfono y CV en la pestaña Entrevistas. -->
   <style>
-    /* Tabla compacta: 11 columnas visibles en pantallas de escritorio. */
+    /* Tabla adaptable: columnas visibles según la pestaña de entrevistas. */
     #tabEntrevistas .tabla-responsive {
       max-width: 100%;
       overflow-x: auto;
@@ -32,38 +32,7 @@
       word-break: normal;
       line-height: 1.35;
     }
-    /* Posiciones: Candidato, DNI, Teléfono, Cargo, Unidad, Fecha,
-       Hora, Entrevistador, Estado, CV, Acción. Suman 100 %. */
-    #tabEntrevistas .tabla-operaciones th:nth-child(1) { width: 17%; }
-    #tabEntrevistas .tabla-operaciones th:nth-child(2) { width: 7%; }
-    #tabEntrevistas .tabla-operaciones th:nth-child(3) { width: 8%; }
-    #tabEntrevistas .tabla-operaciones th:nth-child(4) { width: 9%; } /* Cargo más corto. */
-    #tabEntrevistas .tabla-operaciones th:nth-child(5) { width: 7%; }
-    #tabEntrevistas .tabla-operaciones th:nth-child(6) { width: 8%; }
-    #tabEntrevistas .tabla-operaciones th:nth-child(7) { width: 5%; }
-    #tabEntrevistas .tabla-operaciones th:nth-child(8) { width: 14%; }
-    #tabEntrevistas .tabla-operaciones th:nth-child(9) { width: 9%; }
-    #tabEntrevistas .tabla-operaciones th:nth-child(10) { width: 7%; }
-    #tabEntrevistas .tabla-operaciones th:nth-child(11) { width: 9%; }
-    #tabEntrevistas .tabla-operaciones td:nth-child(2),
-    #tabEntrevistas .tabla-operaciones td:nth-child(3),
-    #tabEntrevistas .tabla-operaciones td:nth-child(6),
-    #tabEntrevistas .tabla-operaciones td:nth-child(7) {
-      white-space: nowrap;
-      overflow-wrap: normal;
-    }
-    #tabEntrevistas .tabla-operaciones td:nth-child(9) .estado-agenda {
-      max-width: 100%;
-      box-sizing: border-box;
-      font-size: 10px;
-      padding: 5px 6px;
-      white-space: normal;
-      text-align: center;
-    }
-    #tabEntrevistas .tabla-operaciones td:nth-child(4),
-    #tabEntrevistas .tabla-operaciones td:nth-child(8) {
-      overflow-wrap: break-word;
-    }
+    /* Los anchos se ajustan por pestaña en el complemento de entrevistas. */
     /* Los botones respetan su celda: no empujan la última columna. */
     #tabEntrevistas .btn-iniciar-entrevista,
     #tabEntrevistas .btn-ver-pdf,
@@ -224,7 +193,7 @@
 
   <!-- Archivos existentes: no se modifican. -->
   <script src="contratacion-guard.js"></script>
-  <script src="contratacion-operaciones.js"></script>
+  <script src="contratacion-operaciones.js?v=20261211-orden-registro"></script>
 
   <!-- Complemento: agrega las columnas sin alterar el JS original. -->
   <script>
@@ -335,6 +304,8 @@
         fila.insertBefore(celdaTelefono, celdasOriginales[indiceDni + 1] || null);
         fila.insertBefore(celdaCV, celdasOriginales[indiceAccion] || null);
       });
+      // Teléfono y CV se agregan después del render; resincronizar anchos y colspan.
+      if (typeof ajustarColumnasEntrevistasOps === 'function') ajustarColumnasEntrevistasOps(tabla);
     }
 
     function iniciarComplemento() {
@@ -352,6 +323,6 @@
     }
   })();
   </script>
-  <script src="contratacion-entrevistas-observados.js"></script>
+  <script src="contratacion-entrevistas-observados.js?v=20261211-columnas-vista"></script>
 </body>
 </html>
