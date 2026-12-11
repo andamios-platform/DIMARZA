@@ -163,7 +163,7 @@ async function guardarNoRealizadaOps(event) {
   }
 }
 
-// La fecha de la ficha es independiente de la fecha de la agenda.
+// La fecha de registro del sistema es independiente de la fecha de la agenda y de la ficha.
 function fechaRealizadaEntrevistaOps(valor) {
   const texto = String(valor ?? '').trim();
   if (!texto || texto === '-') return '';
@@ -187,8 +187,8 @@ function agregarFechaRealizadaOps(tabla) {
   hora.textContent = 'Hora programada';
   const th = document.createElement('th');
   th.className = 'col-fecha-realizada-ops';
-  th.textContent = 'Fecha realizada';
-  th.title = 'Fecha indicada en la ficha de entrevista guardada';
+  th.textContent = 'Fecha de registro';
+  th.title = 'Fecha en que se guardó la entrevista en el sistema, no la fecha programada ni la declarada en la ficha';
   encabezado.insertBefore(th, entrevistador);
   const porCandidato = new Map();
   for (const entrevista of entrevistasRealizadas) {
@@ -202,11 +202,13 @@ function agregarFechaRealizadaOps(tabla) {
     }
     const id = fila.querySelector('.dato-secundario')?.textContent.trim() || '';
     const realizada = fila.dataset.estadoEntrevista === 'REALIZADA';
-    const fechaGuardada = realizada ? fechaRealizadaEntrevistaOps(porCandidato.get(id)?.fechaEntrevista) : '';
+    const registro = realizada ? porCandidato.get(id)?.fechaRegistro : '';
+    const fechaGuardada = fechaRealizadaEntrevistaOps(registro);
     const td = document.createElement('td');
     td.className = 'col-fecha-realizada-ops';
     td.textContent = fechaGuardada || '—';
-    if (realizada && !fechaGuardada) td.title = 'No hay fecha de entrevista registrada en la ficha';
+    if (fechaGuardada) td.title = 'Registro en el sistema: ' + String(registro);
+    else if (realizada) td.title = 'No hay fecha de registro disponible';
     fila.insertBefore(td, fila.cells[indice] || null);
   });
 }
