@@ -26,19 +26,22 @@ function prepararVistaObservadosOps() {
     estilo.id = 'cssObservadosOperaciones';
     estilo.textContent = `
       #tabEntrevistas .subtabs-entrevistas { grid-template-columns:repeat(3,minmax(0,1fr)); }
-      #tabEntrevistas .tabla-operaciones { min-width:1200px !important; }
-      #tabEntrevistas .tabla-operaciones th:nth-child(1) {width:15%}
+      #tabEntrevistas .tabla-operaciones { min-width:1260px !important; }
+      #tabEntrevistas .tabla-operaciones th:nth-child(1) {width:14%}
       #tabEntrevistas .tabla-operaciones th:nth-child(2) {width:6%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(3) {width:8%}
+      #tabEntrevistas .tabla-operaciones th:nth-child(3) {width:7%}
       #tabEntrevistas .tabla-operaciones th:nth-child(4) {width:8%}
       #tabEntrevistas .tabla-operaciones th:nth-child(5) {width:7%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(6) {width:7%}
+      #tabEntrevistas .tabla-operaciones th:nth-child(6) {width:8%}
       #tabEntrevistas .tabla-operaciones th:nth-child(7) {width:5%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(8) {width:12%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(9) {width:8%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(10) {width:10%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(11) {width:6%}
-      #tabEntrevistas .tabla-operaciones th:nth-child(12) {width:8%}
+      #tabEntrevistas .tabla-operaciones th:nth-child(8) {width:8%}
+      #tabEntrevistas .tabla-operaciones th:nth-child(9) {width:11%}
+      #tabEntrevistas .tabla-operaciones th:nth-child(10) {width:7%}
+      #tabEntrevistas .tabla-operaciones th:nth-child(11) {width:7%}
+      #tabEntrevistas .tabla-operaciones th:nth-child(12) {width:5%}
+      #tabEntrevistas .tabla-operaciones th:nth-child(13) {width:7%}
+      #tabEntrevistas .tabla-operaciones td.col-fecha-realizada-ops {white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+      #tabEntrevistas .tabla-operaciones td:nth-child(10) .estado-agenda {max-width:100%;box-sizing:border-box;font-size:10px;padding:5px 6px;white-space:normal;text-align:center}
       #tabEntrevistas .acciones-pendientes-ops {display:flex;flex-direction:column;gap:6px}
       #tabEntrevistas .btn-no-realizada-ops, #tabEntrevistas .btn-reprogramar-observada {
         display:block;box-sizing:border-box;width:100%;border-radius:7px;padding:7px 4px;
@@ -160,6 +163,54 @@ async function guardarNoRealizadaOps(event) {
   }
 }
 
+// La fecha de la ficha es independiente de la fecha de la agenda.
+function fechaRealizadaEntrevistaOps(valor) {
+  const texto = String(valor ?? '').trim();
+  if (!texto || texto === '-') return '';
+  const iso = texto.match(/^(\d{4})-(\d{2})-(\d{2})(?:T.*|\s.*)?$/);
+  if (iso) return iso[3] + '/' + iso[2] + '/' + iso[1];
+  const local = texto.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s.*)?$/);
+  if (local) return local[1].padStart(2,'0') + '/' + local[2].padStart(2,'0') + '/' + local[3];
+  return '';
+}
+
+function agregarFechaRealizadaOps(tabla) {
+  const encabezado = tabla.querySelector('thead tr');
+  if (!encabezado || encabezado.querySelector('.col-fecha-realizada-ops')) return;
+  const columnas = Array.from(encabezado.cells);
+  const fecha = columnas.find(c => c.textContent.trim() === 'Fecha');
+  const hora = columnas.find(c => c.textContent.trim() === 'Hora');
+  const entrevistador = columnas.find(c => c.textContent.trim() === 'Entrevistador');
+  if (!fecha || !hora || !entrevistador) return;
+  const indice = columnas.indexOf(entrevistador);
+  fecha.textContent = 'Fecha programada';
+  hora.textContent = 'Hora programada';
+  const th = document.createElement('th');
+  th.className = 'col-fecha-realizada-ops';
+  th.textContent = 'Fecha realizada';
+  th.title = 'Fecha indicada en la ficha de entrevista guardada';
+  encabezado.insertBefore(th, entrevistador);
+  const porCandidato = new Map();
+  for (const entrevista of entrevistasRealizadas) {
+    const id = String(entrevista.idCandidato);
+    if (!porCandidato.has(id)) porCandidato.set(id, entrevista);
+  }
+  tabla.querySelectorAll('tbody tr').forEach(fila => {
+    if (fila.cells.length < 2) {
+      if (fila.cells[0]?.hasAttribute('colspan')) fila.cells[0].colSpan = encabezado.cells.length;
+      return;
+    }
+    const id = fila.querySelector('.dato-secundario')?.textContent.trim() || '';
+    const realizada = fila.dataset.estadoEntrevista === 'REALIZADA';
+    const fechaGuardada = realizada ? fechaRealizadaEntrevistaOps(porCandidato.get(id)?.fechaEntrevista) : '';
+    const td = document.createElement('td');
+    td.className = 'col-fecha-realizada-ops';
+    td.textContent = fechaGuardada || '—';
+    if (realizada && !fechaGuardada) td.title = 'No hay fecha de entrevista registrada en la ficha';
+    fila.insertBefore(td, fila.cells[indice] || null);
+  });
+}
+
 function agregarObservadosOps() {
   prepararVistaObservadosOps();
   const contenedor = document.getElementById('contenidoEntrevistas');
@@ -178,6 +229,7 @@ function agregarObservadosOps() {
   }
   const tabla = contenedor.querySelector('table.tabla-operaciones');
   if (!tabla) return;
+  agregarFechaRealizadaOps(tabla);
   const encabezado = tabla.querySelector('thead tr');
   if (encabezado && !encabezado.querySelector('.col-motivo-observado')) {
     const col = document.createElement('th');
@@ -188,7 +240,7 @@ function agregarObservadosOps() {
   tabla.querySelectorAll('tbody tr').forEach(fila => {
     if (fila.dataset.motivoAplicadoOps === '1') return;
     if (fila.cells.length < 2) {
-      if (fila.cells[0]?.hasAttribute('colspan')) fila.cells[0].colSpan += 1;
+      if (fila.cells[0]?.hasAttribute('colspan')) fila.cells[0].colSpan = encabezado?.cells.length || 11;
       return;
     }
     const id = fila.querySelector('.dato-secundario')?.textContent.trim() || '';
@@ -292,7 +344,7 @@ function filtrarConObservadosOps() {
       vacia = document.createElement('tr');
       vacia.id = 'sinEntrevistasFiltradas';
       const td = document.createElement('td');
-      td.colSpan = 12;
+      td.colSpan = document.querySelector('#tabEntrevistas table.tabla-operaciones thead tr')?.cells.length || 13;
       td.className = 'sin-registros';
       vacia.appendChild(td);
       tbody.appendChild(vacia);
@@ -302,6 +354,7 @@ function filtrarConObservadosOps() {
     vacia.style.display = visibles ? 'none' : '';
     const td = vacia.querySelector('td');
     if (td) {
+      td.colSpan = document.querySelector('#tabEntrevistas table.tabla-operaciones thead tr')?.cells.length || 13;
       td.textContent = 'No hay entrevistas ' +
         ({PENDIENTES:'pendientes',REALIZADAS:'realizadas',OBSERVADOS:'observadas'}[vistaEntrevistasActual]) +
         (filtroEntrevistadorSeleccionado ? ' para este entrevistador.' : '.');
