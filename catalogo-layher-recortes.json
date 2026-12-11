@@ -16,7 +16,8 @@
     "ESPECTACULOS_2019_USUARIO": "Catálogo Sistemas para espectáculos de Layher (2019), aportado por DIMARZA",
     "ALLROUND_2011_USUARIO": "Sistema-de-andamio-Layher-Allround-3.pdf, catálogo Allround 01/05/2011, 2ª edición, aportado por DIMARZA",
     "BOLSILLO_USUARIO": "Catalogo_General_de_Bolsillo-2.pdf, Manual de Piezas y Montajes Layher: Allround, Blitz y Torres de Acceso, aportado por DIMARZA",
-    "ACCESORIOS_2020_USUARIO": "F10-2020-SP-Catalogo-PIEZAS-Y-ACCESORIOS.pdf, catálogo Layher Piezas y Accesorios 2020, aportado por DIMARZA"
+    "ACCESORIOS_2020_USUARIO": "F10-2020-SP-Catalogo-PIEZAS-Y-ACCESORIOS.pdf, catálogo Layher Piezas y Accesorios 2020, aportado por DIMARZA",
+    "ALLROUND_2018_COMPRESS_USUARIO": "pdf-layher-sistema-de-andamio-multidireccional-allround_compress.pdf, Sistema Allround, edición 08.2018, aportado por DIMARZA; páginas del PDF"
   },
   "materiales": [
     {
@@ -40,11 +41,15 @@
       "grupo": "OTROS ACCESORIOS",
       "marca": "LAYHER",
       "peso_unitario_kg": 6.4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018_COMPRESS_USUARIO",
+      "pagina": 55,
+      "figura": "5",
+      "imagen": "img/materiales/layher/2602040.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 54,
+      "tipo_imagen": "Recorte de catálogo, coincidencia exacta de código",
+      "observacion": null,
+      "referencia_catalogo": "2602.040"
     },
     {
       "codigo": "2602000",
@@ -929,12 +934,15 @@
       "grupo": "HORIZONTALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 4.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION",
-      "observacion": "El inventario indica en U, pero el catálogo identifica estos códigos como horizontal tubo plataforma/plataforma. Requiere confirmar descripción antes de publicar."
+      "fuente": "ALLROUND_2018_COMPRESS_USUARIO",
+      "pagina": 13,
+      "figura": "7",
+      "imagen": "img/materiales/layher/2614070.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "observacion": "Coinciden código y peso (4.2 kg). Catálogo: horizontal tubo plataforma/plataforma de 0.64 m; inventario: en U de 0.70 m. Imagen referencial, pendiente confirmar perfil y longitud.",
+      "pagina_imagen": 12,
+      "tipo_imagen": "Ilustración referencial; verificar diferencias de inventario",
+      "referencia_catalogo": "2614.070"
     },
     {
       "codigo": "2614071",
@@ -942,12 +950,15 @@
       "grupo": "HORIZONTALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 5.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION",
-      "observacion": "El inventario indica en U, pero el catálogo identifica estos códigos como horizontal tubo plataforma/plataforma. Requiere confirmar descripción antes de publicar."
+      "fuente": "ALLROUND_2018_COMPRESS_USUARIO",
+      "pagina": 13,
+      "figura": "7",
+      "imagen": "img/materiales/layher/2614071.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "observacion": "Coinciden código y peso (5.2 kg). Catálogo: horizontal tubo plataforma/plataforma de 0.96 m; inventario: en U de 1.09 m. Imagen referencial, pendiente confirmar perfil y longitud.",
+      "pagina_imagen": 12,
+      "tipo_imagen": "Ilustración referencial; verificar diferencias de inventario",
+      "referencia_catalogo": "2614.071"
     },
     {
       "codigo": "2606001",
@@ -2424,11 +2435,15 @@
       "grupo": "OTROS ACCESORIOS",
       "marca": "LAYHER",
       "peso_unitario_kg": 0.8,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018_COMPRESS_USUARIO",
+      "pagina": 55,
+      "figura": "4",
+      "imagen": "img/materiales/layher/2602033.png",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 54,
+      "tipo_imagen": "Recorte de catálogo, coincidencia exacta de código",
+      "observacion": null,
+      "referencia_catalogo": "2602.033"
     },
     {
       "codigo": "2602100",
@@ -2526,11 +2541,15 @@
       "grupo": "TORNILLOS Y PASADORES",
       "marca": "LAYHER",
       "peso_unitario_kg": 0.05,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018_COMPRESS_USUARIO",
+      "pagina": 25,
+      "figura": "4b",
+      "imagen": "img/materiales/layher/103800012.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 24,
+      "tipo_imagen": "Ilustración referencial; verificar diferencias de inventario",
+      "observacion": "Referencia visual por equivalencia de código (prefijo 10 en inventario). El catálogo indica llave 22 mm y el inventario 19 mm. Cabeza azul, tornillo corto. Pendiente confirmar medida.",
+      "referencia_catalogo": "3800.012"
     },
     {
       "codigo": "104905061",
@@ -3138,11 +3157,15 @@
       "grupo": "HORIZONTALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 9.4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2018_COMPRESS_USUARIO",
+      "pagina": 13,
+      "figura": "1",
+      "imagen": "img/materiales/layher/2613157.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 12,
+      "tipo_imagen": "Ilustración referencial; verificar diferencias de inventario",
+      "observacion": "Referencia visual por familia: catálogo 2618.157, horizontal U reforzada LW T14 de 1.57 m y 9.4 kg; inventario 2613157. Coinciden descripción, longitud y peso, no el código.",
+      "referencia_catalogo": "2618.157"
     }
   ],
   "sin_codigo": [
