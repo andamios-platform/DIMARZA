@@ -18,7 +18,8 @@
     "BOLSILLO_USUARIO": "Catalogo_General_de_Bolsillo-2.pdf, Manual de Piezas y Montajes Layher: Allround, Blitz y Torres de Acceso, aportado por DIMARZA",
     "ACCESORIOS_2020_USUARIO": "F10-2020-SP-Catalogo-PIEZAS-Y-ACCESORIOS.pdf, catálogo Layher Piezas y Accesorios 2020, aportado por DIMARZA",
     "ALLROUND_2018_COMPRESS_USUARIO": "pdf-layher-sistema-de-andamio-multidireccional-allround_compress.pdf, Sistema Allround, edición 08.2018, aportado por DIMARZA; páginas del PDF",
-    "ALLROUND_2025_USUARIO": "Catálogo Allround ESP 2025, aportado por DIMARZA; páginas del PDF"
+    "ALLROUND_2025_USUARIO": "Catálogo Allround ESP 2025, aportado por DIMARZA; páginas del PDF",
+    "BLITZ_2025_USUARIO": "Catálogo Blitz ESP 2025, aportado por DIMARZA; páginas del PDF"
   },
   "materiales": [
     {
@@ -1429,11 +1430,15 @@
       "grupo": "MENSULAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 2.8,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "BLITZ_2025_USUARIO",
+      "pagina": 27,
+      "figura": "1",
+      "imagen": "img/materiales/layher/mensula-blitz-1744022.webp",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Recorte de catálogo oficial",
+      "referencia_catalogo": "1744.022",
+      "observacion": "Coinciden código, longitud, peso y llave de 22 mm; figura 1 compartida con la variante de llave de 19 mm."
     },
     {
       "codigo": "4005073",
@@ -1683,11 +1688,15 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 6.4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2025_USUARIO",
+      "pagina": 29,
+      "figura": "1",
+      "imagen": "img/materiales/layher/plataforma-lw-tubo-3890.webp",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 28,
+      "tipo_imagen": "Recorte de catálogo oficial",
+      "referencia_catalogo": "3890.073",
+      "observacion": "Coinciden código, longitud, ancho y peso; imagen oficial compartida de la familia 3890 para tubo redondo, no representa la longitud a escala."
     },
     {
       "codigo": "3890109",
@@ -1695,11 +1704,15 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 8.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2025_USUARIO",
+      "pagina": 29,
+      "figura": "1",
+      "imagen": "img/materiales/layher/plataforma-lw-tubo-3890.webp",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 28,
+      "tipo_imagen": "Recorte de catálogo oficial",
+      "referencia_catalogo": "3890.109",
+      "observacion": "Coinciden código, longitud, ancho y peso; imagen oficial compartida de la familia 3890 para tubo redondo, no representa la longitud a escala."
     },
     {
       "codigo": "3890157",
@@ -1707,11 +1720,15 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 11.3,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2025_USUARIO",
+      "pagina": 29,
+      "figura": "1",
+      "imagen": "img/materiales/layher/plataforma-lw-tubo-3890.webp",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 28,
+      "tipo_imagen": "Recorte de catálogo oficial",
+      "referencia_catalogo": "3890.157",
+      "observacion": "Coinciden código, longitud, ancho y peso; imagen oficial compartida de la familia 3890 para tubo redondo, no representa la longitud a escala."
     },
     {
       "codigo": "3890207",
@@ -1719,11 +1736,15 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 14.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2025_USUARIO",
+      "pagina": 29,
+      "figura": "1",
+      "imagen": "img/materiales/layher/plataforma-lw-tubo-3890.webp",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 28,
+      "tipo_imagen": "Recorte de catálogo oficial",
+      "referencia_catalogo": "3890.207",
+      "observacion": "Coinciden código, longitud, ancho y peso; imagen oficial compartida de la familia 3890 para tubo redondo, no representa la longitud a escala."
     },
     {
       "codigo": "3890257",
@@ -1731,11 +1752,15 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 17.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2025_USUARIO",
+      "pagina": 29,
+      "figura": "1",
+      "imagen": "img/materiales/layher/plataforma-lw-tubo-3890.webp",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 28,
+      "tipo_imagen": "Recorte de catálogo oficial",
+      "referencia_catalogo": "3890.257",
+      "observacion": "Coinciden código, longitud, ancho y peso; imagen oficial compartida de la familia 3890 para tubo redondo, no representa la longitud a escala."
     },
     {
       "codigo": "3890307",
@@ -1743,11 +1768,15 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 20.1,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2025_USUARIO",
+      "pagina": 29,
+      "figura": "1",
+      "imagen": "img/materiales/layher/plataforma-lw-tubo-3890.webp",
+      "estado": "RECORTE_CATALOGO",
+      "pagina_imagen": 28,
+      "tipo_imagen": "Recorte de catálogo oficial",
+      "referencia_catalogo": "3890.307",
+      "observacion": "Coinciden código, longitud, ancho y peso; imagen oficial compartida de la familia 3890 para tubo redondo, no representa la longitud a escala."
     },
     {
       "codigo": "3871100",
