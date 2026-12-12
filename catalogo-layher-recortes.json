@@ -17,7 +17,8 @@
     "ALLROUND_2011_USUARIO": "Sistema-de-andamio-Layher-Allround-3.pdf, catálogo Allround 01/05/2011, 2ª edición, aportado por DIMARZA",
     "BOLSILLO_USUARIO": "Catalogo_General_de_Bolsillo-2.pdf, Manual de Piezas y Montajes Layher: Allround, Blitz y Torres de Acceso, aportado por DIMARZA",
     "ACCESORIOS_2020_USUARIO": "F10-2020-SP-Catalogo-PIEZAS-Y-ACCESORIOS.pdf, catálogo Layher Piezas y Accesorios 2020, aportado por DIMARZA",
-    "ALLROUND_2018_COMPRESS_USUARIO": "pdf-layher-sistema-de-andamio-multidireccional-allround_compress.pdf, Sistema Allround, edición 08.2018, aportado por DIMARZA; páginas del PDF"
+    "ALLROUND_2018_COMPRESS_USUARIO": "pdf-layher-sistema-de-andamio-multidireccional-allround_compress.pdf, Sistema Allround, edición 08.2018, aportado por DIMARZA; páginas del PDF",
+    "ALLROUND_2025_USUARIO": "Catálogo Allround ESP 2025, aportado por DIMARZA; páginas del PDF"
   },
   "materiales": [
     {
@@ -177,11 +178,15 @@
       "grupo": "TORNILLOS Y PASADORES",
       "marca": "LAYHER",
       "peso_unitario_kg": 0.07,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 19,
+      "figura": "Bulón de 12 x 65 mm",
+      "imagen": "img/materiales/layher/bulon-pasador.webp",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 18,
+      "tipo_imagen": "Recorte de catálogo referencial autorizado por DIMARZA",
+      "observacion": "Recorte conjunto de bulón y pasador; el bulón es la pieza cilíndrica. Coinciden dimensiones y peso; código de inventario distinto. Uso visual autorizado por DIMARZA; no implica equivalencia técnica certificada.",
+      "referencia_catalogo": "4905.065"
     },
     {
       "codigo": "2660000",
@@ -895,11 +900,15 @@
       "grupo": "HORIZONTALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 19.2,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 53,
+      "figura": "Horizontal con chapa",
+      "imagen": "img/materiales/layher/horizontal-chapa.webp",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 52,
+      "tipo_imagen": "Recorte de catálogo referencial autorizado por DIMARZA",
+      "observacion": "Coincide familia y longitud 2,57 m; diferencia de código y peso. Uso visual autorizado por DIMARZA; no implica equivalencia técnica certificada.",
+      "referencia_catalogo": "2609.257"
     },
     {
       "codigo": "2609208",
@@ -907,11 +916,15 @@
       "grupo": "HORIZONTALES",
       "marca": "LAYHER",
       "peso_unitario_kg": 15,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 53,
+      "figura": "Horizontal con chapa",
+      "imagen": "img/materiales/layher/horizontal-chapa.webp",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 52,
+      "tipo_imagen": "Recorte de catálogo referencial autorizado por DIMARZA",
+      "observacion": "Coincide familia y longitud 2,07 m; diferencia de código y peso. Uso visual autorizado por DIMARZA; no implica equivalencia técnica certificada.",
+      "referencia_catalogo": "2609.207"
     },
     {
       "codigo": "2613073",
@@ -1458,11 +1471,15 @@
       "grupo": "TORNILLOS Y PASADORES",
       "marca": "LAYHER",
       "peso_unitario_kg": 0.01,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 19,
+      "figura": "Pasador de 2,8 mm",
+      "imagen": "img/materiales/layher/bulon-pasador.webp",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 18,
+      "tipo_imagen": "Recorte de catálogo referencial autorizado por DIMARZA",
+      "observacion": "Recorte conjunto de bulón y pasador; el pasador es la pieza de alambre con anilla. Coinciden diámetro y peso; código de inventario distinto. Uso visual autorizado por DIMARZA; no implica equivalencia técnica certificada.",
+      "referencia_catalogo": "4905.000"
     },
     {
       "codigo": "104000001",
@@ -1825,11 +1842,15 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 29.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2025_USUARIO",
+      "pagina": 27,
+      "figura": "16",
+      "imagen": "img/materiales/layher/robust-apertura-lateral.webp",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Recorte de catálogo referencial autorizado por DIMARZA",
+      "observacion": "Plataforma Robust con trampilla de apertura lateral y escalerilla para U; 3,07 x 0,61 m, 28,4 kg en catálogo frente a 29,5 kg en inventario. Código distinto. Uso visual autorizado por DIMARZA; no implica equivalencia técnica certificada.",
+      "referencia_catalogo": "3859.307"
     },
     {
       "codigo": "3872257",
@@ -1852,11 +1873,15 @@
       "grupo": "PLATAFORMAS",
       "marca": "LAYHER",
       "peso_unitario_kg": 26.6,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2025_USUARIO",
+      "pagina": 27,
+      "figura": "16",
+      "imagen": "img/materiales/layher/robust-apertura-lateral.webp",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Recorte de catálogo referencial autorizado por DIMARZA",
+      "observacion": "Plataforma Robust con trampilla de apertura lateral y escalerilla para U; 2,57 x 0,61 m, 25,2 kg en catálogo frente a 26,6 kg en inventario. Código distinto. Uso visual autorizado por DIMARZA; no implica equivalencia técnica certificada.",
+      "referencia_catalogo": "3859.257"
     },
     {
       "codigo": "3878100",
@@ -2360,11 +2385,15 @@
       "grupo": "RODAPIES",
       "marca": "LAYHER",
       "peso_unitario_kg": 0.5,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
+      "fuente": "ALLROUND_2011_USUARIO",
+      "pagina": 27,
+      "figura": "Rodapié madera para tubo",
+      "imagen": "img/materiales/layher/2642073.png",
+      "estado": "REFERENCIA_POR_FAMILIA",
+      "pagina_imagen": 26,
+      "tipo_imagen": "Recorte de catálogo referencial autorizado por DIMARZA",
+      "observacion": "Imagen de familia 2642 reutilizada del código 2642073; longitud de referencia 0,73 m frente a 0,39 m del inventario. Uso visual autorizado por DIMARZA; no implica equivalencia técnica certificada.",
+      "referencia_catalogo": "2642.073"
     },
     {
       "codigo": "1260200",
