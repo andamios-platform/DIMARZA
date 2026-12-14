@@ -20,6 +20,8 @@ let candidatosOperaciones = [];
 let todosCandidatos = [];
 let agendaEntrevistas = [];
 let entrevistasRealizadas = [];
+let ingresosOperaciones = new Map();
+let historialIngresosDisponible = false;
 
 let candidatoSeleccionado = null;
 let agendaSeleccionada = null;
@@ -351,7 +353,8 @@ async function cargarOperaciones() {
       respuestaCandidatos,
       respuestaTodosCandidatos,
       respuestaAgenda,
-      respuestaEntrevistas
+      respuestaEntrevistas,
+      datosSeguimiento
     ] = await Promise.all([
 
       fetch(
@@ -376,7 +379,11 @@ async function cargarOperaciones() {
         API_CONTRATACION +
         '?accion=listarEntrevistasOperaciones&t=' +
         Date.now()
-      )
+      ),
+      // El historial conserva el ingreso aunque cambie la etapa actual.
+      fetch(API_CONTRATACION + '?accion=listarSeguimientoPersonas&t=' + Date.now())
+        .then(r => { if (!r.ok) throw new Error('Historial no disponible'); return r.json(); })
+        .catch(() => null)
 
     ]);
 
@@ -445,6 +452,15 @@ async function cargarOperaciones() {
 
     entrevistasRealizadas =
       datosEntrevistas.entrevistas || [];
+
+    historialIngresosDisponible = datosSeguimiento?.ok === true && Array.isArray(datosSeguimiento.personas);
+    ingresosOperaciones = new Map();
+    if (historialIngresosDisponible) {
+      for (const persona of datosSeguimiento.personas) {
+        const fecha = fechaIngresoOperacionesHistorial(persona.historial);
+        if (fecha) ingresosOperaciones.set(String(persona.idCandidato), fecha);
+      }
+    }
 
 
     renderizarAgenda();
@@ -1370,6 +1386,47 @@ function cambiarTextoLugar() {
    TAB ENTREVISTAS
 ===================================================== */
 
+function fechaIngresoOperacionesHistorial(historial) {
+  const etapas = Array.isArray(historial) ? historial : [];
+  const normal = valor => String(valor || '').trim().toUpperCase();
+  // El inicio de ENTREVISTA TECNICA se registra al derivar desde LEGAL.
+  // Se toma el último ingreso si el candidato pasó más de una vez por el área.
+  for (let i = etapas.length - 1; i >= 0; i--) {
+    const e = etapas[i];
+    if (normal(e.area) === 'OPERACIONES' && normal(e.etapa) === 'ENTREVISTA TECNICA') {
+      if (Number.isFinite(convertirRegistroEntrevistaOrden(e.fechaInicio))) return e.fechaInicio;
+      const legal = etapas[i-1];
+      if (legal && normal(legal.area) === 'LEGAL' && normal(legal.estado) === 'CONFORME' &&
+          Number.isFinite(convertirRegistroEntrevistaOrden(legal.fechaCierre))) return legal.fechaCierre;
+      return '';
+    }
+  }
+  return '';
+}
+
+function obtenerIngresoOperaciones(candidato) {
+  const fecha = ingresosOperaciones.get(String(candidato.idCandidato));
+  if (fecha) return fecha;
+  // Solo la etapa actual de entrevista técnica permite recuperar el mismo instante
+  // desde CANDIDATOS. Nunca usar fecha de registro ATH ni fecha programada.
+  if (String(candidato.areaActual || '').trim().toUpperCase() === 'OPERACIONES' &&
+      String(candidato.etapaActual || '').trim().toUpperCase() === 'ENTREVISTA TECNICA' &&
+      Number.isFinite(convertirRegistroEntrevistaOrden(candidato.fechaInicioEtapa))) return candidato.fechaInicioEtapa;
+  return '';
+}
+
+function fechaIngresoVisibleOps(valor) {
+  const orden = convertirRegistroEntrevistaOrden(valor);
+  return Number.isFinite(orden)
+    ? new Intl.DateTimeFormat('es-PE', {timeZone:'America/Lima',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date(orden))
+    : '—';
+}
+
+function claveFechaOrdenOps(valor) {
+  const orden = convertirRegistroEntrevistaOrden(valor);
+  return Number.isFinite(orden) ? String(orden) : '';
+}
+
 function renderizarEntrevistas() {
 
   const contenedor =
@@ -1573,6 +1630,7 @@ function renderizarEntrevistas() {
                 <th>DNI</th>
                 <th>Cargo</th>
                 <th>Unidad</th>
+                <th>Ingreso a Operaciones</th>
                 <th>Fecha</th>
                 <th>Hora</th>
                 <th>Entrevistador</th>
@@ -1596,6 +1654,9 @@ function renderizarEntrevistas() {
                           String(x.agenda?.estadoCita || '').toUpperCase() === 'REALIZADA';
 
 
+                        const ingreso = obtenerIngresoOperaciones(x.candidato);
+                        const programada = x.agenda?.fechaProgramada
+                          ? String(x.agenda.fechaProgramada) + (x.agenda.horaProgramada ? ' ' + x.agenda.horaProgramada : '') : '';
                         const resultadoEntrevista =
                           String(x.entrevista?.resultado || '').trim().toUpperCase();
 
@@ -1625,6 +1686,9 @@ function renderizarEntrevistas() {
                                   x.agenda?.entrevistador || ''
                                 )}"
                                 data-estado-entrevista="${realizada ? 'REALIZADA' : 'PENDIENTE'}"
+                                data-orden-ingreso="${claveFechaOrdenOps(ingreso)}"
+                                data-orden-programada="${claveFechaOrdenOps(programada)}"
+                                data-orden-registro="${claveFechaOrdenOps(x.entrevista?.fechaRegistro)}"
                               >
 
                             <td>
@@ -1659,6 +1723,10 @@ function renderizarEntrevistas() {
                               ${escaparHTML(
                                 x.candidato.unidad || '-'
                               )}
+                            </td>
+
+                            <td class="col-ingreso-ops" title="${escaparHTML(ingreso || 'No hay fecha de derivación registrada')}">
+                              ${escaparHTML(fechaIngresoVisibleOps(ingreso))}
                             </td>
 
                             <td>
@@ -1751,7 +1819,7 @@ function renderizarEntrevistas() {
                       <tr>
 
                         <td
-                          colspan="9"
+                          colspan="10"
                           class="sin-registros"
                         >
                           No hay entrevistas registradas.
