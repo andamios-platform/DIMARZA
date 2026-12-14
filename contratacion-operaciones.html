@@ -8,6 +8,15 @@
 
   <!-- Complemento visual: teléfono y CV en la pestaña Entrevistas. -->
   <style>
+    /* Agenda: fechas ordenables y ancho adaptable sin perder columnas. */
+    #tabAgenda .tabla-responsive { max-width: 100%; overflow-x: auto; }
+    #tabAgenda .tabla-operaciones { min-width: 1080px; }
+    #tabAgenda .tabla-operaciones th, #tabAgenda .tabla-operaciones td { padding: 10px 6px; }
+    #tabAgenda .tabla-operaciones th { white-space: normal; }
+    #tabAgenda .orden-fecha-agenda-ops { display: block; width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 0; cursor: pointer; }
+    #tabAgenda .orden-fecha-agenda-ops span { color: #2563eb; }
+    #tabAgenda .orden-fecha-agenda-ops:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+    #tabAgenda .col-ingreso-agenda-ops { white-space: nowrap; font-variant-numeric: tabular-nums; }
     /* Tabla adaptable: columnas visibles según la pestaña de entrevistas. */
     #tabEntrevistas .tabla-responsive {
       max-width: 100%;
@@ -193,7 +202,7 @@
 
   <!-- Archivos existentes: no se modifican. -->
   <script src="contratacion-guard.js"></script>
-  <script src="contratacion-operaciones.js?v=20261214-ingreso-operaciones"></script>
+  <script src="contratacion-operaciones.js?v=20261214-ingreso-agenda"></script>
 
   <!-- Complemento: agrega las columnas sin alterar el JS original. -->
   <script>

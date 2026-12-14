@@ -489,6 +489,43 @@ async function cargarOperaciones() {
    AGENDA
 ===================================================== */
 
+// La agenda usa las mismas fechas reales de derivación que Entrevistas.
+const ordenAgendaOps = { clave: 'ingreso', direccion: 'desc' };
+
+function fechaOrdenAgendaOps(registro, clave) {
+  const { candidato, agenda } = registro;
+  if (clave === 'ingreso') return convertirRegistroEntrevistaOrden(obtenerIngresoOperaciones(candidato));
+  if (clave === 'objetivo') return convertirRegistroEntrevistaOrden(candidato.fechaObjetivo);
+  if (clave === 'entrevista') {
+    const fecha = agenda?.fechaProgramada;
+    return convertirRegistroEntrevistaOrden(fecha ? String(fecha) + (agenda.horaProgramada ? ' ' + agenda.horaProgramada : '') : '');
+  }
+  return -Infinity;
+}
+
+function compararAgendaOps(a, b) {
+  const va = fechaOrdenAgendaOps(a, ordenAgendaOps.clave);
+  const vb = fechaOrdenAgendaOps(b, ordenAgendaOps.clave);
+  const validoA = Number.isFinite(va), validoB = Number.isFinite(vb);
+  if (!validoA || !validoB) return validoA ? -1 : validoB ? 1 : 0;
+  return ordenAgendaOps.direccion === 'asc' ? va - vb : vb - va;
+}
+
+function cambiarOrdenAgendaOps(clave) {
+  if (!['ingreso', 'objetivo', 'entrevista'].includes(clave)) return;
+  ordenAgendaOps.direccion = ordenAgendaOps.clave === clave && ordenAgendaOps.direccion === 'desc' ? 'asc' : 'desc';
+  ordenAgendaOps.clave = clave;
+  renderizarAgenda();
+  document.querySelector('#contenidoAgenda button[data-orden-agenda="' + clave + '"]')?.focus();
+}
+
+function encabezadoFechaAgendaOps(clave, etiqueta) {
+  const activa = ordenAgendaOps.clave === clave;
+  const aria = activa ? (ordenAgendaOps.direccion === 'asc' ? 'ascending' : 'descending') : 'none';
+  const flecha = activa ? (ordenAgendaOps.direccion === 'asc' ? '↑' : '↓') : '↕';
+  return `<th aria-sort="${aria}"><button type="button" class="orden-fecha-agenda-ops" data-orden-agenda="${clave}" onclick="cambiarOrdenAgendaOps('${clave}')" title="Ordenar por ${etiqueta}">${etiqueta} <span aria-hidden="true">${flecha}</span></button></th>`;
+}
+
 function renderizarAgenda() {
 
   const contenedor =
@@ -514,7 +551,7 @@ function renderizarAgenda() {
         };
 
       }
-    );
+    ).sort(compararAgendaOps);
 
 
   const pendientes =
@@ -615,8 +652,9 @@ function renderizarAgenda() {
                 <th>Cargo</th>
                 <th>Unidad</th>
                 <th>Tipo contrato</th>
-                <th>Fecha objetivo</th>
-                <th>Entrevista</th>
+                ${encabezadoFechaAgendaOps('ingreso', 'Ingreso a Operaciones')}
+                ${encabezadoFechaAgendaOps('objetivo', 'Fecha objetivo')}
+                ${encabezadoFechaAgendaOps('entrevista', 'Entrevista')}
                 <th>Modalidad</th>
                 <th>Estado</th>
                 <th>Acción</th>
@@ -642,7 +680,7 @@ function renderizarAgenda() {
                     `
                       <tr>
                         <td
-                          colspan="10"
+                          colspan="11"
                           class="sin-registros"
                         >
                           No hay candidatos pendientes en Operaciones.
@@ -675,6 +713,7 @@ function crearFilaAgenda(
 
   const tieneAgenda =
     !!agenda;
+  const ingreso = obtenerIngresoOperaciones(candidato);
 
 
   const fechaHora =
@@ -755,6 +794,10 @@ function crearFilaAgenda(
         ${escaparHTML(
           candidato.tipoContrato || '-'
         )}
+      </td>
+
+      <td class="col-ingreso-agenda-ops" title="${escaparHTML(ingreso || 'No hay fecha de derivación registrada')}">
+        ${escaparHTML(fechaIngresoVisibleOps(ingreso))}
       </td>
 
       <td>
