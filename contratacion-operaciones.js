@@ -849,6 +849,12 @@ function crearFilaAgenda(
               : 'Programar'
           }
         </button>
+        ${['EN PROCESO','OBSERVADO'].includes(String(candidato.estadoGeneral || '').trim().toUpperCase()) && !entrevistasRealizadas.some(e => String(e.idCandidato) === String(candidato.idCandidato)) && (!agenda || ['PROGRAMADA','REPROGRAMADA','NO REALIZADA'].includes(estado)) ? `<button type="button" class="btn-agenda secundario"
+          style="display:block;margin-top:6px"
+          data-candidato-reasignar="${escaparHTML(candidato.idCandidato)}"
+          onclick="abrirReasignacionOps(this.dataset.candidatoReasignar)">
+          Reasignar
+        </button>` : ''}
 
       </td>
 
@@ -4876,4 +4882,65 @@ function escaparJS(
     .replace(/\\/g, '\\\\')
     .replace(/'/g, "\\'");
 
+}
+
+
+/* Reasignación: conserva el código y requiere confirmación del servidor. */
+async function abrirReasignacionOps(idCandidato) {
+  const c = candidatosOperaciones.find(x => String(x.idCandidato) === String(idCandidato));
+  if (!c) return alert('El candidato ya no está disponible en Operaciones.');
+  if (document.getElementById('dialogReasignarOps')) return;
+  const d = document.createElement('dialog');
+  d.id = 'dialogReasignarOps';
+  d.style.cssText = 'width:min(540px,92vw);max-height:90vh;overflow:auto;border:1px solid #cbd5e1;border-radius:12px;padding:24px;color:#172033';
+  d.innerHTML = `<form id="formReasignarOps" style="display:grid;gap:12px">
+    <h2 style="margin:0">Reasignar requerimiento</h2>
+    <strong id="nombreReasignarOps"></strong>
+    <div id="origenReasignarOps"></div>
+    <label>Nuevo requerimiento<select required id="destinoReasignarOps" style="display:block;width:100%;padding:9px" disabled><option value="">Cargando requerimientos...</option></select></label>
+    <label>Motivo de reasignación<textarea required maxlength="500" id="motivoReasignarOps" style="display:block;width:100%;box-sizing:border-box;padding:9px" rows="3"></textarea></label>
+    <label>Responsable<input required maxlength="100" id="responsableReasignarOps" style="display:block;width:100%;box-sizing:border-box;padding:9px"></label>
+    <label>Clave de acceso de Operaciones<input required type="password" autocomplete="off" id="claveReasignarOps" style="display:block;width:100%;box-sizing:border-box;padding:9px"></label>
+    <small>La agenda anterior se archivará y el nuevo requerimiento quedará pendiente de programar. El código del candidato no cambia.</small>
+    <div id="mensajeReasignarOps" role="status"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="cancelarReasignarOps" class="btn-agenda secundario">Cancelar</button><button type="submit" id="guardarReasignarOps" class="btn-agenda" disabled>Reasignar candidato</button></div>
+    </form>`;
+  document.body.appendChild(d);
+  const el = id => d.querySelector('#' + id);
+  const select = el('destinoReasignarOps'), guardar = el('guardarReasignarOps'), mensaje = el('mensajeReasignarOps');
+  let ocupado = false;
+  d.addEventListener('close', () => d.remove(), {once:true});
+  d.addEventListener('cancel', e => { if (ocupado) e.preventDefault(); });
+  el('cancelarReasignarOps').onclick = () => { if (!ocupado) d.close(); };
+  el('nombreReasignarOps').textContent = c.nombres + ' · ' + c.idCandidato;
+  el('origenReasignarOps').textContent = 'Actual: ' + [c.unidad,c.cargo,c.tipoContrato,c.fechaObjetivo].filter(Boolean).join(' · ');
+  d.showModal();
+  try {
+    const r = await fetch(API_CONTRATACION + '?accion=listarRequerimientos&t=' + Date.now());
+    const j = await r.json();
+    if (!r.ok || !j.ok || !Array.isArray(j.requerimientos)) throw Error(j.mensaje || 'No se pudieron cargar los requerimientos.');
+    const norm = v => String(v || '').trim().toUpperCase();
+    const opciones = j.requerimientos.filter(x => x.idRequerimiento && String(x.idRequerimiento) !== String(c.idRequerimiento) && norm(x.estado) === 'ABIERTO' && norm(x.cargo) === norm(c.cargo));
+    select.replaceChildren(new Option(opciones.length ? 'Seleccione un requerimiento' : 'No hay requerimientos abiertos para este cargo', ''));
+    for (const x of opciones) select.add(new Option([x.unidad,x.cargo,x.tipoContrato,x.fechaObjetivo,x.idRequerimiento].filter(Boolean).join(' · '), x.idRequerimiento));
+    select.disabled = !opciones.length;
+    select.onchange = () => { guardar.disabled = !select.value; };
+  } catch(e) { mensaje.textContent = e.message; }
+  el('formReasignarOps').onsubmit = async e => {
+    e.preventDefault();
+    if (ocupado || !select.value) return;
+    ocupado = true; guardar.disabled = true;
+    el('cancelarReasignarOps').disabled = true;
+    mensaje.textContent = 'Guardando reasignación...';
+    try {
+      const payload = {accion:'reasignarRequerimiento',idCandidato:c.idCandidato,idRequerimientoOrigen:c.idRequerimiento,idRequerimientoDestino:select.value,motivo:el('motivoReasignarOps').value.trim(),responsable:el('responsableReasignarOps').value.trim(),clave:el('claveReasignarOps').value};
+      const r = await fetch(API_CONTRATACION,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+      const j = await r.json();
+      if (!r.ok || j.ok !== true || String(j.idRequerimiento) !== String(payload.idRequerimientoDestino)) throw Error(j.mensaje || 'El servidor no confirmó la reasignación.');
+      d.close();
+      await cargarOperaciones();
+      alert(j.mensaje || 'Reasignación completada.');
+    } catch(e) { mensaje.textContent = e.message; }
+    finally { ocupado = false; el('claveReasignarOps').value = ''; guardar.disabled = !select.value; el('cancelarReasignarOps').disabled = false; }
+  };
 }
