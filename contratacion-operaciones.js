@@ -849,12 +849,12 @@ function crearFilaAgenda(
               : 'Programar'
           }
         </button>
-        <button type="button" class="btn-agenda secundario"
+        ${['EN PROCESO','OBSERVADO'].includes(String(candidato.estadoGeneral || '').trim().toUpperCase()) && !entrevistasRealizadas.some(e => String(e.idCandidato) === String(candidato.idCandidato)) && (!agenda || ['PROGRAMADA','REPROGRAMADA','NO REALIZADA'].includes(estado)) ? `<button type="button" class="btn-agenda secundario"
           style="display:block;margin-top:6px"
           data-candidato-reasignar="${escaparHTML(candidato.idCandidato)}"
           onclick="abrirReasignacionOps(this.dataset.candidatoReasignar)">
           Reasignar
-        </button>
+        </button>` : ''}
 
       </td>
 
