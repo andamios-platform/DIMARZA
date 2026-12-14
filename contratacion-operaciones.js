@@ -4890,6 +4890,13 @@ async function abrirReasignacionOps(idCandidato) {
   const c = candidatosOperaciones.find(x => String(x.idCandidato) === String(idCandidato));
   if (!c) return alert('El candidato ya no está disponible en Operaciones.');
   if (document.getElementById('dialogReasignarOps')) return;
+  const tokenSesion = sessionStorage.getItem('dimarzaSesionContratacionOps');
+  if (!tokenSesion) {
+    alert('Para reasignar, ingrese nuevamente a Contratación. Solo será necesario una vez por sesión.');
+    sessionStorage.removeItem('dimarzaRolContratacion');
+    location.href = 'contratacion.html';
+    return;
+  }
   const d = document.createElement('dialog');
   d.id = 'dialogReasignarOps';
   d.style.cssText = 'width:min(540px,92vw);max-height:90vh;overflow:auto;border:1px solid #cbd5e1;border-radius:12px;padding:24px;color:#172033';
@@ -4899,8 +4906,7 @@ async function abrirReasignacionOps(idCandidato) {
     <div id="origenReasignarOps"></div>
     <label>Nuevo requerimiento<select required id="destinoReasignarOps" style="display:block;width:100%;padding:9px" disabled><option value="">Cargando requerimientos...</option></select></label>
     <label>Motivo de reasignación<textarea required maxlength="500" id="motivoReasignarOps" style="display:block;width:100%;box-sizing:border-box;padding:9px" rows="3"></textarea></label>
-    <label>Responsable<input required maxlength="100" id="responsableReasignarOps" style="display:block;width:100%;box-sizing:border-box;padding:9px"></label>
-    <label>Clave de acceso de Operaciones<input required type="password" autocomplete="off" id="claveReasignarOps" style="display:block;width:100%;box-sizing:border-box;padding:9px"></label>
+    <label>Responsable<select required id="responsableReasignarOps" style="display:block;width:100%;box-sizing:border-box;padding:9px" disabled><option value="">Cargando responsables...</option></select></label>
     <small>La agenda anterior se archivará y el nuevo requerimiento quedará pendiente de programar. El código del candidato no cambia.</small>
     <div id="mensajeReasignarOps" role="status"></div>
     <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="cancelarReasignarOps" class="btn-agenda secundario">Cancelar</button><button type="submit" id="guardarReasignarOps" class="btn-agenda" disabled>Reasignar candidato</button></div>
@@ -4908,6 +4914,8 @@ async function abrirReasignacionOps(idCandidato) {
   document.body.appendChild(d);
   const el = id => d.querySelector('#' + id);
   const select = el('destinoReasignarOps'), guardar = el('guardarReasignarOps'), mensaje = el('mensajeReasignarOps');
+  const responsable = el('responsableReasignarOps');
+  const actualizarBoton = () => { guardar.disabled = ocupado || !select.value || !responsable.value; };
   let ocupado = false;
   d.addEventListener('close', () => d.remove(), {once:true});
   d.addEventListener('cancel', e => { if (ocupado) e.preventDefault(); });
@@ -4916,24 +4924,34 @@ async function abrirReasignacionOps(idCandidato) {
   el('origenReasignarOps').textContent = 'Actual: ' + [c.unidad,c.cargo,c.tipoContrato,c.fechaObjetivo].filter(Boolean).join(' · ');
   d.showModal();
   try {
-    const r = await fetch(API_CONTRATACION + '?accion=listarRequerimientos&t=' + Date.now());
-    const j = await r.json();
+    const [r, rr] = await Promise.all([
+      fetch(API_CONTRATACION + '?accion=listarRequerimientos&t=' + Date.now()),
+      fetch(API_CONTRATACION + '?accion=listarResponsables&proceso=OPERACIONES&t=' + Date.now())
+    ]);
+    const [j, jr] = await Promise.all([r.json(), rr.json()]);
+    if (!rr.ok || !jr.ok || !Array.isArray(jr.responsables)) throw Error(jr.mensaje || 'No se pudieron cargar los responsables.');
+    const nombres = [...new Set(jr.responsables.map(n=>String(n || '').trim()).filter(Boolean))];
+    responsable.replaceChildren(new Option(nombres.length ? 'Seleccione un responsable' : 'No hay responsables registrados para Operaciones', ''));
+    for (const nombre of nombres) responsable.add(new Option(nombre,nombre));
+    responsable.disabled = !nombres.length;
+    responsable.onchange = actualizarBoton;
     if (!r.ok || !j.ok || !Array.isArray(j.requerimientos)) throw Error(j.mensaje || 'No se pudieron cargar los requerimientos.');
     const norm = v => String(v || '').trim().toUpperCase();
     const opciones = j.requerimientos.filter(x => x.idRequerimiento && String(x.idRequerimiento) !== String(c.idRequerimiento) && norm(x.estado) === 'ABIERTO' && norm(x.cargo) === norm(c.cargo));
     select.replaceChildren(new Option(opciones.length ? 'Seleccione un requerimiento' : 'No hay requerimientos abiertos para este cargo', ''));
     for (const x of opciones) select.add(new Option([x.unidad,x.cargo,x.tipoContrato,x.fechaObjetivo,x.idRequerimiento].filter(Boolean).join(' · '), x.idRequerimiento));
     select.disabled = !opciones.length;
-    select.onchange = () => { guardar.disabled = !select.value; };
+    select.onchange = actualizarBoton;
+    actualizarBoton();
   } catch(e) { mensaje.textContent = e.message; }
   el('formReasignarOps').onsubmit = async e => {
     e.preventDefault();
-    if (ocupado || !select.value) return;
+    if (ocupado || !select.value || !responsable.value) return;
     ocupado = true; guardar.disabled = true;
     el('cancelarReasignarOps').disabled = true;
     mensaje.textContent = 'Guardando reasignación...';
     try {
-      const payload = {accion:'reasignarRequerimiento',idCandidato:c.idCandidato,idRequerimientoOrigen:c.idRequerimiento,idRequerimientoDestino:select.value,motivo:el('motivoReasignarOps').value.trim(),responsable:el('responsableReasignarOps').value.trim(),clave:el('claveReasignarOps').value};
+      const payload = {accion:'reasignarRequerimiento',idCandidato:c.idCandidato,idRequerimientoOrigen:c.idRequerimiento,idRequerimientoDestino:select.value,motivo:el('motivoReasignarOps').value.trim(),responsable:responsable.value,tokenSesion};
       const r = await fetch(API_CONTRATACION,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
       const j = await r.json();
       if (!r.ok || j.ok !== true || String(j.idRequerimiento) !== String(payload.idRequerimientoDestino)) throw Error(j.mensaje || 'El servidor no confirmó la reasignación.');
@@ -4941,6 +4959,6 @@ async function abrirReasignacionOps(idCandidato) {
       await cargarOperaciones();
       alert(j.mensaje || 'Reasignación completada.');
     } catch(e) { mensaje.textContent = e.message; }
-    finally { ocupado = false; el('claveReasignarOps').value = ''; guardar.disabled = !select.value; el('cancelarReasignarOps').disabled = false; }
+    finally { ocupado = false; actualizarBoton(); el('cancelarReasignarOps').disabled = false; }
   };
 }
