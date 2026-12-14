@@ -577,6 +577,7 @@
 
     const CLAVE_ROL =
       'dimarzaRolContratacion';
+    const CLAVE_SESION_OPS = 'dimarzaSesionContratacionOps';
 
 
     document.addEventListener(
@@ -588,7 +589,9 @@
             CLAVE_ROL
           );
 
-        if (rol) {
+        if (rol === 'OPERACIONES' && !sessionStorage.getItem(CLAVE_SESION_OPS)) {
+          sessionStorage.removeItem(CLAVE_ROL);
+        } else if (rol) {
           mostrarPanel(rol);
         }
 
@@ -657,17 +660,10 @@
 
       try {
 
-        const url =
-          API_CONTRATACION +
-          '?accion=validarAccesoContratacion' +
-          '&clave=' +
-          encodeURIComponent(clave) +
-          '&t=' +
-          Date.now();
-
-
-        const respuesta =
-          await fetch(url);
+        const respuesta = await fetch(API_CONTRATACION, {
+          method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+          body:JSON.stringify({accion:'iniciarSesionContratacion',clave})
+        });
 
 
         const datos =
@@ -712,10 +708,13 @@
         }
 
 
-        sessionStorage.setItem(
-          CLAVE_ROL,
-          rol
-        );
+        if (rol === 'OPERACIONES') {
+          if (!datos.tokenSesion) throw new Error('El servidor no emitió una sesión de Operaciones. Verifique la implementación de Apps Script.');
+          sessionStorage.setItem(CLAVE_SESION_OPS, datos.tokenSesion);
+        } else {
+          sessionStorage.removeItem(CLAVE_SESION_OPS);
+        }
+        sessionStorage.setItem(CLAVE_ROL, rol);
 
 
         input.value = '';
@@ -857,6 +856,9 @@
 
 
     function cerrarSesion() {
+      const tokenSesion = sessionStorage.getItem(CLAVE_SESION_OPS);
+      sessionStorage.removeItem(CLAVE_SESION_OPS);
+      if (tokenSesion) fetch(API_CONTRATACION,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion:'cerrarSesionContratacion',tokenSesion})}).catch(()=>{});
 
       sessionStorage.removeItem(
         CLAVE_ROL
