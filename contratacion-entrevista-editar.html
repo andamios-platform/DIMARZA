@@ -58,10 +58,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <main>
 <div class="message" id="estado">Verificando la sesión de Visualización…</div>
 <section id="editor" hidden>
+<form id="editorForm">
 <div class="card">
 <h2>1. Datos generales y postulación</h2>
 <div id="encabezado" class="sub"></div>
-<form id="editorForm">
 <div class="grid" id="datosGenerales"></div>
 </div>
 
@@ -107,8 +107,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <button type="submit" id="btnGuardar">Guardar entrevista, actualizar flujo y generar PDF</button>
 <a href="#" id="pdfAnterior" target="_blank" rel="noopener noreferrer" hidden>Ver PDF actual</a>
 </div>
-</form>
 </div>
+</form>
 </section>
 </main>
 <script>
@@ -263,8 +263,14 @@ function payload(){
  FIELDS.forEach(([id])=>obj[id]=valor(id));
  obj.experiencia={};EXP.forEach(([id])=>obj.experiencia[id]=valor('exp_'+id));
  obj.unidades=[...$('unidades').children].map(item=>Object.fromEntries([...item.querySelectorAll('[data-campo]')].map(el=>[el.dataset.campo,el.value.trim()])));
- obj.respuestas=[...$('preguntas').children].map(item=>{
-  const x=item.querySelector('textarea');return {codigoPregunta:x.dataset.codigoPregunta,respuesta:x.value.trim()};
+ // Ambas secciones se renderizan por separado; conservar el orden original.
+ const items=[...$('preguntasSeguridad').children,...$('preguntasTecnica').children]
+   .sort((a,b)=>Number(a.dataset.pregunta)-Number(b.dataset.pregunta));
+ if(items.length!==(activo.respuestas||[]).length)throw new Error('No se cargaron todas las preguntas. Recarga la entrevista antes de guardar.');
+ obj.respuestas=items.map(item=>{
+  const x=item.querySelector('textarea[data-codigo-pregunta]');
+  if(!x)throw new Error('No se pudo leer una respuesta. Recarga la entrevista antes de guardar.');
+  return {codigoPregunta:x.dataset.codigoPregunta,respuesta:x.value.trim()};
  });
  return obj;
 }
