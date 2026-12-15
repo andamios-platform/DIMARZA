@@ -955,6 +955,12 @@ tbody tr:hover {
     Candidatos registrados
   </div>
 
+  <div id="especialidadListaATH" role="group" aria-label="Especialidad de candidatos" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+    <button type="button" class="btn-secundario" data-esp="" aria-pressed="true">Todos</button>
+    <button type="button" class="btn-secundario" data-esp="ANDAMIOS" aria-pressed="false">Andamios</button>
+    <button type="button" class="btn-secundario" data-esp="SOLDADURA" aria-pressed="false">Soldadura</button>
+  </div>
+  <style>#especialidadListaATH button[aria-pressed="true"]{background:#2563eb;color:white;border-color:#2563eb}</style>
   <div id="pestanasCandidatosATH" class="subtabs-ath" role="tablist" aria-label="Candidatos según estado">
     <button type="button" class="subtab-ath activa" id="tabEnProcesoATH" role="tab"
       data-filtro-ath="PROCESO" aria-selected="true" aria-controls="panelCandidatosATH">
@@ -1076,6 +1082,13 @@ let candidatos = [];
 
 // Sólo organiza visualmente la lista: no cambia datos, estados ni API.
 let filtroCandidatosATH = 'PROCESO';
+let especialidadListaATH = '';
+document.getElementById('especialidadListaATH').addEventListener('click', e => {
+  const b=e.target.closest('button[data-esp]'); if(!b)return;
+  especialidadListaATH=b.dataset.esp;
+  document.querySelectorAll('#especialidadListaATH button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  renderizarCandidatosATH();
+});
 
 // ATH usa la MISMA fuente de Observados que Operaciones:
 // agenda de entrevista técnica y entrevistas efectivamente realizadas.
@@ -1173,7 +1186,7 @@ function grupoCandidatoATH(candidato) {
 function renderizarCandidatosATH() {
   const tbody = document.getElementById('tablaCandidatos');
   const grupos = {PROCESO: [], NO_APTO: [], OBSERVADOS: []};
-  candidatos.slice().reverse().forEach(c => grupos[grupoCandidatoATH(c)].push(c));
+  candidatos.filter(c => !especialidadListaATH || DimarzaSoldadura.especialidadCargo(c.cargo) === especialidadListaATH).slice().reverse().forEach(c => grupos[grupoCandidatoATH(c)].push(c));
   document.getElementById('totalEnProcesoATH').textContent = grupos.PROCESO.length;
   document.getElementById('totalNoAptoATH').textContent = grupos.NO_APTO.length;
   document.getElementById('totalObservadosATH').textContent =
