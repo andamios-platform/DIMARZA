@@ -172,7 +172,7 @@ async function guardarNoRealizadaOps(event) {
   boton.disabled = true;
   boton.textContent = 'Guardando...';
   try {
-    const respuesta = await fetch(API_CONTRATACION, {
+    const respuesta = await CN.fetch(API_CONTRATACION, {
       method:'POST',
       headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify({
@@ -548,3 +548,4 @@ function activarObservadosOperaciones() {
 }
 
 activarObservadosOperaciones();
+
