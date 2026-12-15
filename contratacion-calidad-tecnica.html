@@ -12,7 +12,7 @@
 <div class="status" role="alert" id="status"></div><div class="tabla"><table><thead><tr><th>POSTULANTE</th><th>CARGO / UNIDAD</th><th>FECHA / MODALIDAD</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody id="tabla"></tbody></table></div></section>
 </main>
 <dialog id="agendaDialog"><form id="agendaForm"><h2>Programar entrevista</h2><div id="agendaNombre"></div><div class="formgrid"><label>Fecha<input type="date" name="fechaProgramada" required></label><label>Hora<input type="time" name="horaProgramada" required></label><label>Modalidad<select name="modalidad" required><option>PRESENCIAL</option><option>VIRTUAL</option></select></label><label>Entrevistador<select name="entrevistador" required></select></label><label class="full">Lugar o enlace<input name="lugarEnlace" required></label><label class="full">Observación<textarea name="observacion" rows="2" maxlength="1000"></textarea></label></div><div class="acciones"><button type="submit">Guardar agenda</button><button type="button" class="secondary" id="cancelarAgenda">Cancelar</button></div><p id="agendaStatus" role="alert" class="status"></p></form></dialog>
-<script src="contratacion-api.js?v=20261215-fase4"></script><script src="contratacion-soldadura-config.js?v=20261215-cargos"></script>
+<script src="contratacion-api.js?v=20261215-fase4"></script><script src="contratacion-soldadura-config.js?v=20261215-rigger"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), demo=!CN.configured;
@@ -42,7 +42,7 @@ function cargarDemo(){
  candidatos=[
  {idCandidato:'DEMO-01',idRequerimiento:'DEMO-R1',nombres:'Postulante de ejemplo A',cargo:'SOLDADOR',unidad:'ANTAPACCAY',telefono:'',residencia:'Arequipa'},
  {idCandidato:'DEMO-02',idRequerimiento:'DEMO-R2',nombres:'Postulante de ejemplo B',cargo:'TECNICO MECANICO SOLDADOR',unidad:'SMCV',telefono:'',residencia:'Arequipa'},
- {idCandidato:'DEMO-03',idRequerimiento:'DEMO-R3',nombres:'Postulante de ejemplo C',cargo:'RIGUER SOLDADOR',unidad:'SOUTHERN'}];
+ {idCandidato:'DEMO-03',idRequerimiento:'DEMO-R3',nombres:'Postulante de ejemplo C',cargo:'RIGGER SOLDADOR',unidad:'SOUTHERN'}];
  pendientes=candidatos.slice(0,2);agenda=[{idCandidato:'DEMO-02',fechaProgramada:'2026-12-16',horaProgramada:'10:00',modalidad:'VIRTUAL',entrevistador:'Entrevistador de ejemplo',lugarEnlace:'Videollamada',estadoCita:'PROGRAMADA'}];
  realizadas=[{idCandidato:'DEMO-03',fechaEntrevista:'2026-12-15',modalidadEntrevista:'PRESENCIAL',resultado:'APTO',criterio:'CUMPLE'}];responsables=['Entrevistador de ejemplo'];
 }
