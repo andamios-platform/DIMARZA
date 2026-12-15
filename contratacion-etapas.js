@@ -113,7 +113,32 @@ const PROCESO_RESPONSABLE = {
     'DOTACION - ACREDITACION'
 
 };
+let especialidadVista = '';
+function coincideEspecialidadVista(c){
+  const cargo=String(c.cargo||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase().replace(/\s+/g,' ');
+  const soldadura=['SOLDADOR','TECNICO MECANICO SOLDADOR','MECANICO SOLDADOR','RIGGER SOLDADOR'];
+  const andamios=['OFICIAL ANDAMIERO','OPERARIO ANDAMIERO','LIDER ANDAMIERO','MECANICO ANDAMIERO','SUPERVISOR JUNIOR ANDAMIERO','SUPERVISOR ANDAMIERO'];
+  return !especialidadVista || (especialidadVista==='SOLDADURA'?soldadura:andamios).includes(cargo);
+}
+function renderEspecialidadVista(){
+  if(AREA==='GTH'){aplicarFiltrosGTH();return;}
+  const lista=candidatos.filter(coincideEspecialidadVista);
+  document.getElementById('tablaCandidatos').innerHTML=lista.length?lista.map(crearFila).join(''):'<tr><td colspan="11" class="vacio">No existen candidatos para esta especialidad.</td></tr>';
+}
+function instalarEspecialidadVista(){
+  if(!['ATH','LEGAL','GTH','DOTACION'].includes(AREA))return;
+  const cabecera=document.querySelector('.cabecera-tabla');
+  if(!cabecera)return;
+  const grupo=document.createElement('div');
+  grupo.setAttribute('role','group');grupo.setAttribute('aria-label','Especialidad de candidatos');
+  grupo.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:12px 0';
+  grupo.innerHTML='<button type="button" data-esp="" aria-pressed="true">Todos</button><button type="button" data-esp="ANDAMIOS" aria-pressed="false">Andamios</button><button type="button" data-esp="SOLDADURA" aria-pressed="false">Soldadura</button>';
+  function pintar(){grupo.querySelectorAll('button').forEach(b=>{const activo=b.dataset.esp===especialidadVista;b.setAttribute('aria-pressed',String(activo));b.style.cssText='padding:8px 16px;border:1px solid #cbd5e1;border-radius:6px;cursor:pointer;font-weight:600;background:'+(activo?'#2563eb':'#fff')+';color:'+(activo?'#fff':'#334155');});}
+  pintar();grupo.addEventListener('click',e=>{const b=e.target.closest('button[data-esp]');if(!b)return;especialidadVista=b.dataset.esp;pintar();renderEspecialidadVista();});
+  cabecera.after(grupo);
+}
 async function iniciar(){
+  instalarEspecialidadVista();
 
   const config =
     CONFIG[AREA];
@@ -588,10 +613,7 @@ if(AREA === 'GTH'){
     }
 
 
-    tbody.innerHTML =
-      candidatos
-        .map(crearFila)
-        .join('');
+    renderEspecialidadVista();
 
 
   }catch(error){
@@ -892,7 +914,7 @@ function aplicarFiltrosGTH(){
 
 
   const filtrados =
-    candidatos.filter(
+    candidatos.filter(coincideEspecialidadVista).filter(
       c => {
 
         const coincideNombre =
