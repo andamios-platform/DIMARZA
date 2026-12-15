@@ -1,10 +1,10 @@
 /* DIMARZA — transporte de Contratación, versión segura (fase 4).
- * Antes de publicar: desplegar backend fase 3 y configurar exclusivamente su /exec.
+ * Desarrollo: conectado al nuevo backend de Contratación fase 5; no publicar sin pruebas.
  * Sin endpoint no se envían claves, tokens ni datos. No hay fallback al API anterior.
  */
 (function (root) {
   'use strict';
-  const ENDPOINT_SEGURO = '';
+  const ENDPOINT_SEGURO = 'https://script.google.com/macros/s/AKfycbyQBW_oE8s_e4xNLuX38VqC3fFKHOSKMeV5SDGWmFZeNhK8dpbWrxCiPj4JaCCQ6S5D/exec';
   const configured = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(ENDPOINT_SEGURO);
   const endpoint = configured ? ENDPOINT_SEGURO : new URL('__contratacion_no_configurada__', root.location.href).href;
   const TOKEN='dimarzaSesionContratacion', ROL='dimarzaRolContratacion';
