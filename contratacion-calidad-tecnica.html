@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIMARZA | Calidad Técnica — Soldadura</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#24334a;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}header{background:#173657;color:white;padding:22px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px}header h1{font-size:23px;margin:0 0 6px}header p{margin:0;font-size:14px;color:#d6e3f1}a{color:inherit}header a{background:#ffffff18;padding:10px 14px;border-radius:7px;text-decoration:none;white-space:nowrap}main{max-width:1200px;margin:26px auto;padding:0 18px}.aviso{border:1px solid #e3c67a;background:#fff8e9;padding:13px 16px;border-radius:8px;color:#735019;margin-bottom:18px;font-size:14px}.resumen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:20px}.kpi,.panel{background:#fff;border:1px solid #dce4ee;border-radius:10px;box-shadow:0 2px 8px #172e4910;padding:18px}.kpi span{display:block;color:#566b80;font-size:13px}.kpi strong{font-size:28px;display:block;margin-top:6px;color:#153b61}.panel{padding:0;overflow:hidden}.barra{padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #e0e7ef}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{background:#eff4f9;color:#1d466b;border:0}.tab.activo{background:#173e66;color:white}button,a.accion{font:inherit;background:#1769aa;color:white;border:0;border-radius:6px;padding:9px 12px;cursor:pointer;text-decoration:none;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}button.secondary,a.secondary{background:#e9f1f8;color:#23577e}button:disabled{opacity:.5;cursor:not-allowed}input,select,textarea{width:100%;font:inherit;color:#24334a;border:1px solid #bfcddd;border-radius:6px;background:#fff;padding:9px 10px}.buscar{max-width:290px}.tabla{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;min-width:750px}th{background:#eaf0f6;color:#35516f;text-align:left;font-size:12px}td,th{padding:13px 12px;border-bottom:1px solid #e5eaf0;vertical-align:middle}td strong{display:block}small{color:#63768b;display:block;margin-top:4px}.acciones{display:flex;gap:7px;flex-wrap:wrap}.estado{display:inline-flex;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;color:#84611d;background:#fff3d8}.estado.si{color:#1a6842;background:#e2f4e9}.estado.no{color:#9b3030;background:#fce8e8}.vacio{padding:30px;text-align:center;color:#607288}dialog{border:0;border-radius:12px;padding:23px;max-width:min(580px,94vw);width:100%;box-shadow:0 8px 30px #0002;color:inherit}dialog::backdrop{background:#152c4b66}dialog h2{margin:0 0 12px;font-size:19px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}label{display:block;font-size:13px;font-weight:600}label input,label select,label textarea{margin-top:6px}.full{grid-column:1/-1}.status{padding:0 16px;color:#932f2f;font-size:13px;margin:12px 0}.status:empty{display:none}@media(max-width:650px){header{align-items:flex-start}header h1{font-size:19px}.resumen{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.barra{align-items:stretch}.buscar{max-width:none}}
+</style></head><body data-permitidos="CALIDAD TECNICA,ADMINISTRADOR">
+<header><div><h1>Calidad Técnica — Soldadura</h1><p>Agenda y entrevistas técnicas de postulantes</p></div><a href="contratacion.html">← Volver</a></header>
+<main>
+<div id="aviso" class="aviso" hidden></div>
+<section class="resumen" aria-label="Resumen de entrevistas"><div class="kpi"><span>Pendientes por entrevistar</span><strong id="nPend">0</strong></div><div class="kpi"><span>Entrevistas programadas</span><strong id="nAgenda">0</strong></div><div class="kpi"><span>Entrevistas realizadas</span><strong id="nRealizadas">0</strong></div></section>
+<section class="panel"><div class="barra"><div class="tabs" role="group" aria-label="Vistas"><button class="tab activo" data-tab="PENDIENTES" aria-pressed="true">Faltantes por entrevistar</button><button class="tab" data-tab="AGENDA" aria-pressed="false">Agenda</button><button class="tab" data-tab="REALIZADAS" aria-pressed="false">Entrevistas realizadas</button></div><input type="search" class="buscar" id="buscar" placeholder="Buscar por nombre, cargo o unidad" aria-label="Buscar candidato"></div>
+<div class="status" role="alert" id="status"></div><div class="tabla"><table><thead><tr><th>POSTULANTE</th><th>CARGO / UNIDAD</th><th>FECHA / MODALIDAD</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody id="tabla"></tbody></table></div></section>
+</main>
+<dialog id="agendaDialog"><form id="agendaForm"><h2>Programar entrevista</h2><div id="agendaNombre"></div><div class="formgrid"><label>Fecha<input type="date" name="fechaProgramada" required></label><label>Hora<input type="time" name="horaProgramada" required></label><label>Modalidad<select name="modalidad" required><option>PRESENCIAL</option><option>VIRTUAL</option></select></label><label>Entrevistador<select name="entrevistador" required></select></label><label class="full">Lugar o enlace<input name="lugarEnlace" required></label><label class="full">Observación<textarea name="observacion" rows="2" maxlength="1000"></textarea></label></div><div class="acciones"><button type="submit">Guardar agenda</button><button type="button" class="secondary" id="cancelarAgenda">Cancelar</button></div><p id="agendaStatus" role="alert" class="status"></p></form></dialog>
+<script src="contratacion-api.js?v=20261215-fase4"></script><script src="contratacion-soldadura-config.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), demo=!CN.configured;
+let candidatos=[],pendientes=[],agenda=[],realizadas=[],responsables=[],tab='PENDIENTES',actual=null;
+const esSoldadura=c=>DimarzaSoldadura.especialidadCargo(c.cargo)==='SOLDADURA';
+const id=c=>String(c.idCandidato);
+function node(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x;}
+const MARCA_NO_REALIZADA='[[DIMARZA_ENTREVISTA_NO_REALIZADA_V1]]';
+function cita(c){return agenda.find(a=>id(a)===id(c));}function entrevista(c){return realizadas.find(a=>id(a)===id(c));}
+function noRealizada(a){return a&&(CN.norm(a.estadoCita)==='NO REALIZADA'||String(a.observacion||'').startsWith(MARCA_NO_REALIZADA));}
+function observacionNormal(a){const t=String(a?.observacion||'');return t.startsWith(MARCA_NO_REALIZADA)?t.split('\n').slice(1).join('\n'):t;}
+async function marcarNoRealizada(c,a){
+  const motivo=prompt('Indique por qué no se realizó la entrevista:');
+  if(motivo===null)return;
+  if(!motivo.trim()){alert('Indique un motivo.');return;}
+  const obs=MARCA_NO_REALIZADA+JSON.stringify({motivo:motivo.trim().slice(0,500),fecha:new Date().toISOString()})+'\n'+observacionNormal(a);
+  try{
+    if(demo){a.estadoCita='NO REALIZADA';a.observacion=obs;render();}
+    else{await CN.call('guardarAgendaEntrevista',{idCandidato:id(c),idRequerimiento:c.idRequerimiento,fechaProgramada:fechaInput(a.fechaProgramada),horaProgramada:horaInput(a.horaProgramada),modalidad:a.modalidad,lugarEnlace:a.lugarEnlace,entrevistador:a.entrevistador,observacion:obs,estadoCita:'NO REALIZADA'});await cargar();}
+  }catch(e){$('status').textContent=e.message;}
+}
+function fechaInput(d){const v=String(d||'');const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v);return m?m[3]+'-'+m[2]+'-'+m[1]:v.slice(0,10);}
+function horaInput(d){return String(d||'').slice(0,5);}
+function action(text,fn,cl=''){let b=node('button',text,cl);b.type='button';b.onclick=fn;return b;}
+function seguroDrive(u){try{let p=new URL(u);return p.protocol==='https:'&&['drive.google.com','docs.google.com'].includes(p.hostname)?p.href:'';}catch(e){return '';}}
+function cargarDemo(){
+ candidatos=[
+ {idCandidato:'DEMO-01',idRequerimiento:'DEMO-R1',nombres:'Postulante de ejemplo A',cargo:'SOLDADOR',unidad:'ANTAPACCAY',telefono:'',residencia:'Arequipa'},
+ {idCandidato:'DEMO-02',idRequerimiento:'DEMO-R2',nombres:'Postulante de ejemplo B',cargo:'LIDER SOLDADOR',unidad:'SMCV',telefono:'',residencia:'Arequipa'},
+ {idCandidato:'DEMO-03',idRequerimiento:'DEMO-R3',nombres:'Postulante de ejemplo C',cargo:'RIGGER SOLDADOR',unidad:'SOUTHERN'}];
+ pendientes=candidatos.slice(0,2);agenda=[{idCandidato:'DEMO-02',fechaProgramada:'2026-12-16',horaProgramada:'10:00',modalidad:'VIRTUAL',entrevistador:'Entrevistador de ejemplo',lugarEnlace:'Videollamada',estadoCita:'PROGRAMADA'}];
+ realizadas=[{idCandidato:'DEMO-03',fechaEntrevista:'2026-12-15',modalidadEntrevista:'PRESENCIAL',resultado:'APTO',criterio:'CUMPLE'}];responsables=['Entrevistador de ejemplo'];
+}
+async function cargar(){
+ $('status').textContent='';
+ if(demo){$('aviso').hidden=false;$('aviso').textContent='Vista de desarrollo con datos ficticios. No conecta a Contratación ni guarda información real.';cargarDemo();render();return;}
+ try{
+ await CN.requerir(['CALIDAD TECNICA','ADMINISTRADOR']);
+ const [p,c,a,e,r]=await Promise.all([CN.call('listarPendientesArea',{area:'OPERACIONES'}),CN.call('listarCandidatos'),CN.call('listarAgendaEntrevistas'),CN.call('listarEntrevistasOperaciones'),CN.call('listarResponsables',{proceso:'CALIDAD TECNICA'})]);
+ candidatos=c.candidatos.filter(esSoldadura);
+ const ids=new Set(candidatos.map(id));
+ pendientes=p.candidatos.filter(esSoldadura);agenda=a.agenda.filter(x=>ids.has(id(x)));realizadas=e.entrevistas.filter(x=>ids.has(id(x)));responsables=r.responsables||[];
+ render();
+ }catch(e){$('status').textContent=e.message;render();}
+}
+function render(){
+ const faltantes=pendientes.filter(c=>!entrevista(c)),programados=faltantes.filter(c=>cita(c)&&!noRealizada(cita(c))&&['PROGRAMADA','REPROGRAMADA'].includes(CN.norm(cita(c).estadoCita)));
+ $('nPend').textContent=faltantes.length;$('nAgenda').textContent=programados.length;$('nRealizadas').textContent=realizadas.length;
+ let rows=tab==='PENDIENTES'?faltantes:tab==='AGENDA'?faltantes.filter(c=>cita(c)):candidatos.filter(c=>entrevista(c));
+ const q=CN.norm($('buscar').value);rows=rows.filter(c=>CN.norm([c.nombres,c.cargo,c.unidad,c.idCandidato].join(' ')).includes(q));
+ $('tabla').replaceChildren();
+ if(!rows.length){const tr=node('tr'),td=node('td','No hay registros en esta vista.','vacio');td.colSpan=5;tr.append(td);$('tabla').append(tr);return;}
+ for(const c of rows){
+  const a=cita(c),e=entrevista(c),tr=node('tr');
+  const nom=node('td');nom.append(node('strong',c.nombres),node('small',c.idCandidato));
+  const cargo=node('td');cargo.append(node('strong',c.cargo),node('small',c.unidad||'Sin unidad'));
+  const f=node('td');f.append(node('strong',e?.fechaEntrevista||a?.fechaProgramada||'Sin programar'),node('small',e?.modalidadEntrevista||[a?.horaProgramada,a?.modalidad].filter(Boolean).join(' · ')));
+  const st=node('td'),v=e?e.resultado:noRealizada(a)?'NO REALIZADA':a?.estadoCita||'PENDIENTE';st.append(node('span',v,'estado '+(v==='APTO'?'si':v==='NO APTO'||v==='NO REALIZADA'?'no':'')));
+  const ac=node('td'),wrap=node('div',undefined,'acciones');
+  if(e){const u=seguroDrive(e.urlPdf);if(u){const link=node('a','Ver PDF','accion');link.href=u;link.target='_blank';link.rel='noopener noreferrer';wrap.append(link);}else wrap.append(node('small',demo?'PDF no incluido en la demostración':'PDF no disponible'));}
+  else{
+   wrap.append(action(a?'Reprogramar':'Programar',()=>abrirAgenda(c),'secondary'));
+   if(a&&!noRealizada(a))wrap.append(action('No se realizó',()=>marcarNoRealizada(c,a),'secondary'));
+   const link=node('a','Entrevistar','accion');link.href='contratacion-entrevista-soldadura.html?'+new URLSearchParams(demo?{demo:'1',idCandidato:id(c)}:{idCandidato:id(c)});wrap.append(link);
+  }
+  ac.append(wrap);tr.append(nom,cargo,f,st,ac);$('tabla').append(tr);
+ }
+}
+function abrirAgenda(c){
+ actual=c;const f=$('agendaForm'),a=cita(c);f.reset();$('agendaNombre').textContent=c.nombres+' · '+c.cargo;
+ f.elements.entrevistador.replaceChildren(new Option('Seleccione',''),...responsables.map(r=>new Option(r,r)));
+ if(a){for(const k of ['modalidad','lugarEnlace','entrevistador','observacion'])f.elements[k].value=k==='observacion'?observacionNormal(a):a[k]||'';f.elements.fechaProgramada.value=fechaInput(a.fechaProgramada);f.elements.horaProgramada.value=horaInput(a.horaProgramada);}
+ $('agendaStatus').textContent=demo?'Prueba local: no se guardará ninguna cita real.':'';
+ $('agendaDialog').showModal();
+}
+$('cancelarAgenda').onclick=()=>$('agendaDialog').close();
+$('agendaForm').onsubmit=async e=>{e.preventDefault();if(!actual)return;const f=e.currentTarget,btn=f.querySelector('button[type=submit]');btn.disabled=true;
+ try{
+ const d={...Object.fromEntries(new FormData(f)),idCandidato:id(actual),idRequerimiento:actual.idRequerimiento};
+ if(demo){const idx=agenda.findIndex(a=>id(a)===id(actual));const x={...d,estadoCita:idx>=0?'REPROGRAMADA':'PROGRAMADA'};if(idx>=0)agenda[idx]=x;else agenda.push(x);}
+ else await CN.call('guardarAgendaEntrevista',d);
+ $('agendaDialog').close();if(demo)render();else await cargar();
+ }catch(err){$('agendaStatus').textContent=err.message;}finally{btn.disabled=false;}
+};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('activo',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});render();});
+$('buscar').oninput=render;cargar();
+</script></body></html>

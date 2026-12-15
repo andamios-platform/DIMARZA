@@ -172,7 +172,7 @@
   </style>
 </head>
 
-<body data-area="OPERACIONES" data-permitidos="OPERACIONES">
+<body data-area="OPERACIONES" data-permitidos="OPERACIONES,ADMINISTRADOR,RESIDENTE">
   <header class="header">
     <div>
       <h1>Operaciones - Entrevistas</h1>
@@ -201,7 +201,9 @@
   </main>
 
   <!-- Archivos existentes: no se modifican. -->
-  <script src="contratacion-guard.js"></script>
+  <script src="contratacion-api.js?v=20261215-fase4"></script>
+<script src="contratacion-soldadura-config.js"></script>
+<script src="contratacion-guard.js"></script>
   <script src="contratacion-operaciones.js?v=20261214-reasignacion-sesion"></script>
 
   <!-- Complemento: agrega las columnas sin alterar el JS original. -->
@@ -335,3 +337,4 @@
   <script src="contratacion-entrevistas-observados.js?v=20261214-orden-fechas"></script>
 </body>
 </html>
+

@@ -53,7 +53,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <header>
 <a class="back" href="contratacion-andamios.html">← Volver al seguimiento de Contratación</a>
 <h1>Modificar entrevista técnica</h1>
-<p>Acceso exclusivo del Residente · Corrección integral de la entrevista, con historial, PDF y flujo controlado</p>
+<p>Acceso del Residente y administrador autorizado · Corrección integral de la entrevista, con historial, PDF y flujo controlado</p>
 </header>
 <main>
 <div class="message" id="estado">Verificando la sesión de Visualización…</div>
@@ -111,9 +111,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </form>
 </section>
 </main>
+<script src="contratacion-api.js?v=20261215-fase4"></script>
 <script>
 'use strict';
-const API='https://script.google.com/macros/s/AKfycbzex_3Lnbvymek_tx_IVkm4S6EA1ShGGbdhQzCJdNTBW3lJjHlt76yF5meToB6Ng64V/exec';
+const API=CN.endpoint;
 const CARGOS=['OPERARIO ANDAMIERO','OFICIAL ANDAMIERO','MECANICO ANDAMIERO','SUPERVISOR ANDAMIERO','LIDER ANDAMIERO','SUPERVISOR JUNIOR ANDAMIERO'];
 const EXP=[
 ['tiempoExperiencia','Tiempo de experiencia','text'],
@@ -153,7 +154,8 @@ const FIELDS=[...DATOS_FIELDS,...SEG_FIELDS,...EXP_FIELDS,...TEC_FIELDS,...RESUL
 const $=id=>document.getElementById(id);
 let activo=null;
 let supervisoresEdicion=[];
-const sesion=localStorage.getItem('dimarzaTokenVisualizacion')||'';
+const sesion=CN.sesion().token;
+if(CN.modoActual()==='contratacion')document.querySelectorAll('a[href="contratacion-andamios.html"]').forEach(a=>a.href='contratacion-andamios.html?origen=contratacion');
 const residente=sessionStorage.getItem('dimarzaRolVisualizacion')==='RESIDENTE';
 const idCandidato=new URLSearchParams(location.search).get('idCandidato')||'';
 function mensaje(t,estilo){$('estado').textContent=t;$('estado').className='message '+(estilo||'');}
@@ -181,7 +183,7 @@ function campo(parent,id,label,value,type,choices){
  div.appendChild(el);parent.appendChild(div);return el;
 }
 async function api(accion,extra){
- const rsp=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+ const rsp=await CN.fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
  body:JSON.stringify(Object.assign({accion,tokenSesion:sesion,idCandidato},extra||{}))});
  const data=await rsp.json();
  if(!rsp.ok||!data.ok)throw new Error(data.mensaje||'Operación no disponible. Verifica la publicación del Apps Script de Contrataciones.');

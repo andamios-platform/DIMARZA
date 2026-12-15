@@ -1,5 +1,5 @@
 const API =
-'https://script.google.com/macros/s/AKfycbzex_3Lnbvymek_tx_IVkm4S6EA1ShGGbdhQzCJdNTBW3lJjHlt76yF5meToB6Ng64V/exec';
+CN.endpoint;
 
  
 const AREA =
@@ -347,7 +347,7 @@ async function cargarCandidatos(){
     ===================================================== */
 
     const respuestaPendientes =
-      await fetch(
+      await CN.fetch(
         API +
         '?accion=listarPendientesArea&area=' +
         encodeURIComponent(AREA) +
@@ -386,7 +386,7 @@ async function cargarCandidatos(){
     if(AREA === 'ATH'){
 
       const respuestaGestionados =
-        await fetch(
+        await CN.fetch(
           API +
           '?accion=listarGestionadosATH' +
           '&t=' +
@@ -466,7 +466,7 @@ async function cargarCandidatos(){
 if(AREA === 'GTH'){
 
   const respuestaGestionadosGTH =
-    await fetch(
+    await CN.fetch(
       API +
       '?accion=listarGestionadosGTH' +
       '&t=' +
@@ -1278,7 +1278,7 @@ async function cargarKPIsArea(){
   try{
 
     const respuesta =
-      await fetch(
+      await CN.fetch(
         API +
         '?accion=obtenerKPIsArea' +
         '&area=' +
@@ -1530,7 +1530,7 @@ async function cargarResponsablesArea(
   try{
 
     const respuesta =
-      await fetch(
+      await CN.fetch(
         API +
         '?accion=listarResponsables' +
         '&proceso=' +
@@ -1870,7 +1870,7 @@ async function cargarDatosContratoATH(){
   try{
 
     const respuesta =
-      await fetch(
+      await CN.fetch(
         API +
         '?accion=obtenerDatosContrato&idCandidato=' +
         encodeURIComponent(
@@ -3389,7 +3389,7 @@ boton.textContent =
 
 
       const respuestaContrato =
-        await fetch(
+        await CN.fetch(
           API,
           {
             method:
@@ -3462,7 +3462,7 @@ boton.textContent =
 if(esEdicionGTH){
 
   const respuestaEdicionGTH =
-    await fetch(
+    await CN.fetch(
       API,
       {
         method:
@@ -3534,7 +3534,7 @@ if(esEdicionGTH){
     ===================================================== */
 
     const respuesta =
-      await fetch(
+      await CN.fetch(
         API,
         {
           method:
@@ -3732,7 +3732,7 @@ async function exportarExcelGTH(){
 
 
     const respuesta =
-      await fetch(
+      await CN.fetch(
         API +
         '?accion=exportarDatosContrato&t=' +
         Date.now()
@@ -4014,3 +4014,4 @@ hoja['!autofilter'] = {
   }
 
 }
+

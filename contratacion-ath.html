@@ -590,7 +590,7 @@ tbody tr:hover {
 </head>
 
 
-<body data-permitidos="ATH">
+<body data-permitidos="ATH,ADMINISTRADOR">
 
 
 <header class="header">
@@ -717,6 +717,10 @@ tbody tr:hover {
           REQUERIMIENTO *
         </label>
 
+        <select id="especialidadCaptacion" aria-label="Filtrar requerimientos por especialidad">
+          <option value="">Todas las especialidades</option><option value="ANDAMIOS">Andamios</option>
+          <option value="SOLDADURA">Soldadura</option><option value="HISTORICO">Otros cargos</option>
+        </select>
         <select
           id="idRequerimiento"
           required
@@ -1058,10 +1062,12 @@ tbody tr:hover {
 </footer>
 
 
+<script src="contratacion-api.js?v=20261215-fase4"></script>
+<script src="contratacion-soldadura-config.js"></script>
 <script>
 
 const API =
-'https://script.google.com/macros/s/AKfycbzex_3Lnbvymek_tx_IVkm4S6EA1ShGGbdhQzCJdNTBW3lJjHlt76yF5meToB6Ng64V/exec';
+CN.endpoint;
 
 
 let requerimientos = [];
@@ -1113,8 +1119,8 @@ async function sincronizarObservadosOperacionesATH() {
   // Los mismos endpoints y campos que usa contratacion-operaciones.js.
   try {
     const [respuestaAgenda, respuestaEntrevistas] = await Promise.all([
-      fetch(API + '?accion=listarAgendaEntrevistas&t=' + Date.now()),
-      fetch(API + '?accion=listarEntrevistasOperaciones&t=' + Date.now())
+      CN.fetch(API + '?accion=listarAgendaEntrevistas&t=' + Date.now()),
+      CN.fetch(API + '?accion=listarEntrevistasOperaciones&t=' + Date.now())
     ]);
     if (!respuestaAgenda.ok || !respuestaEntrevistas.ok) {
       throw new Error('La API no respondió correctamente.');
@@ -1250,7 +1256,7 @@ async function cargarRequerimientos() {
   try {
 
     const respuesta =
-      await fetch(
+      await CN.fetch(
         API +
         '?accion=listarRequerimientos' +
         '&t=' +
@@ -1309,7 +1315,7 @@ async function cargarResponsables() {
   try {
 
     const respuesta =
-      await fetch(
+      await CN.fetch(
         API +
         '?accion=listarResponsables' +
         '&proceso=' +
@@ -1389,6 +1395,7 @@ async function cargarResponsables() {
   }
 }
 
+document.getElementById('especialidadCaptacion').addEventListener('change',()=>{llenarRequerimientos();actualizarDatosRequerimiento();});
 function llenarRequerimientos() {
 
   const select =
@@ -1397,7 +1404,9 @@ function llenarRequerimientos() {
     );
 
 
-  if (!requerimientos.length) {
+  const filtro=document.getElementById('especialidadCaptacion').value;
+  const visibles=requerimientos.filter(r=>!filtro||(DimarzaSoldadura.especialidadCargo(r.cargo)||'HISTORICO')===filtro);
+  if (!visibles.length) {
 
     select.innerHTML = `
       <option value="">
@@ -1416,7 +1425,7 @@ function llenarRequerimientos() {
   `;
 
 
-  requerimientos.forEach(r => {
+  visibles.forEach(r => {
 
     const option =
       document.createElement(
@@ -1654,7 +1663,7 @@ async function registrarCandidato(
 
 
     const respuesta =
-      await fetch(
+      await CN.fetch(
         API,
         {
           method: 'POST',
@@ -1849,7 +1858,7 @@ async function cargarCandidatos() {
   try {
 
     const respuesta =
-      await fetch(
+      await CN.fetch(
         API +
         '?accion=listarCandidatos' +
         '&t=' +
@@ -2134,7 +2143,7 @@ async function guardarCulPosterior(evento) {
       claveATH: clave,
       archivoCul: await archivoAObjeto(archivo)
     };
-    const respuesta = await fetch(API, {
+    const respuesta = await CN.fetch(API, {
       method: 'POST',
       body: JSON.stringify(datos)
     });
@@ -2307,3 +2316,4 @@ function escapar(valor) {
 </body>
 
 </html>
+

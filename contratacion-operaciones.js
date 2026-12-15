@@ -3,7 +3,7 @@
 ===================================================== */
 
 const API_CONTRATACION =
-  'https://script.google.com/macros/s/AKfycbzex_3Lnbvymek_tx_IVkm4S6EA1ShGGbdhQzCJdNTBW3lJjHlt76yF5meToB6Ng64V/exec';
+  CN.endpoint;
 
 const API_PERSONAL =
   'https://script.google.com/macros/s/AKfycbwvueeUnXA1khv-qj-xxZnPi8jq_MzBygE__2TI3w7GMK3-4ev5pMNQ5KIam8mMMlQb/exec';
@@ -119,100 +119,8 @@ async function cargarEntrevistadores() {
 
   try {
 
-    const [
-      respuestaResidente,
-      respuestaSupervisores
-    ] = await Promise.all([
-
-      fetch(
-        API_PERSONAL +
-        '?action=personalContratacion&t=' +
-        Date.now()
-      ),
-
-      fetch(
-        API_CONTRATACION +
-        '?accion=listarSupervisoresEntrevista&t=' +
-        Date.now()
-      )
-
-    ]);
-
-
-    const datosResidente =
-      await respuestaResidente.json();
-
-    const datosSupervisores =
-      await respuestaSupervisores.json();
-
-
-    const nombres = [];
-
-
-    /* RESIDENTE */
-
-    if (
-      datosResidente.ok &&
-      datosResidente.residente
-    ) {
-
-      nombres.push(
-        String(
-          datosResidente.residente
-        ).trim()
-      );
-
-    }
-
-
-    /* SUPERVISORES */
-
-    const supervisores =
-      Array.isArray(
-        datosSupervisores.supervisores
-      )
-        ? datosSupervisores.supervisores
-        : [];
-
-
-    supervisores.forEach(item => {
-
-      const nombre =
-        typeof item === 'string'
-          ? item
-          : (
-              item.nombre ||
-              item.nombres ||
-              ''
-            );
-
-
-      if (nombre) {
-
-        nombres.push(
-          String(nombre).trim()
-        );
-
-      }
-
-    });
-
-
-    entrevistadoresOperaciones =
-      [
-        ...new Set(
-          nombres.filter(Boolean)
-        )
-      ]
-      .sort(
-        (a, b) =>
-          a.localeCompare(
-            b,
-            'es'
-          )
-      );
-
-
+    const resultado = await CN.call('listarResponsables',{proceso:'OPERACIONES'});
+    entrevistadoresOperaciones=[...new Set(resultado.responsables||[])].sort((a,b)=>a.localeCompare(b,'es'));
     actualizarSelectEntrevistadores();
 
   } catch (error) {
@@ -357,31 +265,31 @@ async function cargarOperaciones() {
       datosSeguimiento
     ] = await Promise.all([
 
-      fetch(
+      CN.fetch(
         API_CONTRATACION +
         '?accion=listarPendientesArea&area=OPERACIONES&t=' +
         Date.now()
       ),
 
-      fetch(
+      CN.fetch(
         API_CONTRATACION +
         '?accion=listarCandidatos&t=' +
         Date.now()
       ),
 
-      fetch(
+      CN.fetch(
         API_CONTRATACION +
         '?accion=listarAgendaEntrevistas&t=' +
         Date.now()
       ),
 
-      fetch(
+      CN.fetch(
         API_CONTRATACION +
         '?accion=listarEntrevistasOperaciones&t=' +
         Date.now()
       ),
       // El historial conserva el ingreso aunque cambie la etapa actual.
-      fetch(API_CONTRATACION + '?accion=listarSeguimientoPersonas&t=' + Date.now())
+      CN.fetch(API_CONTRATACION + '?accion=listarSeguimientoPersonas&t=' + Date.now())
         .then(r => { if (!r.ok) throw new Error('Historial no disponible'); return r.json(); })
         .catch(() => null)
 
@@ -441,22 +349,21 @@ async function cargarOperaciones() {
     }
 
 
-    candidatosOperaciones =
-      datosCandidatos.candidatos || [];
+    candidatosOperaciones = (datosCandidatos.candidatos || []).filter(c=>DimarzaSoldadura.especialidadCargo(c.cargo)==='ANDAMIOS');
 
-    todosCandidatos =
-      datosTodosCandidatos.candidatos || [];
+    todosCandidatos = (datosTodosCandidatos.candidatos || []).filter(c=>DimarzaSoldadura.especialidadCargo(c.cargo)==='ANDAMIOS');
+    const idsAndamios=new Set(todosCandidatos.map(c=>String(c.idCandidato)));
 
     agendaEntrevistas =
-      datosAgenda.agenda || [];
+      (datosAgenda.agenda || []).filter(c=>idsAndamios.has(String(c.idCandidato)));
 
     entrevistasRealizadas =
-      datosEntrevistas.entrevistas || [];
+      (datosEntrevistas.entrevistas || []).filter(c=>idsAndamios.has(String(c.idCandidato)));
 
     historialIngresosDisponible = datosSeguimiento?.ok === true && Array.isArray(datosSeguimiento.personas);
     ingresosOperaciones = new Map();
     if (historialIngresosDisponible) {
-      for (const persona of datosSeguimiento.personas) {
+      for (const persona of datosSeguimiento.personas.filter(p=>idsAndamios.has(String(p.idCandidato)))) {
         const fecha = fechaIngresoOperacionesHistorial(persona.historial);
         if (fecha) ingresosOperaciones.set(String(persona.idCandidato), fecha);
       }
@@ -1311,7 +1218,7 @@ async function guardarAgenda(
 
 
     const respuesta =
-      await fetch(
+      await CN.fetch(
         API_CONTRATACION,
         {
           method: 'POST',
@@ -4599,7 +4506,7 @@ const idCandidatoGuardado =
 
 
 const respuesta =
-  await fetch(
+  await CN.fetch(
     API_CONTRATACION,
     {
 
@@ -4890,7 +4797,7 @@ async function abrirReasignacionOps(idCandidato) {
   const c = candidatosOperaciones.find(x => String(x.idCandidato) === String(idCandidato));
   if (!c) return alert('El candidato ya no está disponible en Operaciones.');
   if (document.getElementById('dialogReasignarOps')) return;
-  const tokenSesion = sessionStorage.getItem('dimarzaSesionContratacionOps');
+  const tokenSesion = sessionStorage.getItem('dimarzaSesionContratacion');
   if (!tokenSesion) {
     alert('Para reasignar, ingrese nuevamente a Contratación. Solo será necesario una vez por sesión.');
     sessionStorage.removeItem('dimarzaRolContratacion');
@@ -4925,8 +4832,8 @@ async function abrirReasignacionOps(idCandidato) {
   d.showModal();
   try {
     const [r, rr] = await Promise.all([
-      fetch(API_CONTRATACION + '?accion=listarRequerimientos&t=' + Date.now()),
-      fetch(API_CONTRATACION + '?accion=listarResponsables&proceso=OPERACIONES&t=' + Date.now())
+      CN.fetch(API_CONTRATACION + '?accion=listarRequerimientos&t=' + Date.now()),
+      CN.fetch(API_CONTRATACION + '?accion=listarResponsables&proceso=OPERACIONES&t=' + Date.now())
     ]);
     const [j, jr] = await Promise.all([r.json(), rr.json()]);
     if (!rr.ok || !jr.ok || !Array.isArray(jr.responsables)) throw Error(jr.mensaje || 'No se pudieron cargar los responsables.');
@@ -4952,7 +4859,7 @@ async function abrirReasignacionOps(idCandidato) {
     mensaje.textContent = 'Guardando reasignación...';
     try {
       const payload = {accion:'reasignarRequerimiento',idCandidato:c.idCandidato,idRequerimientoOrigen:c.idRequerimiento,idRequerimientoDestino:select.value,motivo:el('motivoReasignarOps').value.trim(),responsable:responsable.value,tokenSesion};
-      const r = await fetch(API_CONTRATACION,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+      const r = await CN.fetch(API_CONTRATACION,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
       const j = await r.json();
       if (!r.ok || j.ok !== true || String(j.idRequerimiento) !== String(payload.idRequerimientoDestino)) throw Error(j.mensaje || 'El servidor no confirmó la reasignación.');
       d.close();
@@ -4962,3 +4869,4 @@ async function abrirReasignacionOps(idCandidato) {
     finally { ocupado = false; actualizarBoton(); el('cancelarReasignarOps').disabled = false; }
   };
 }
+

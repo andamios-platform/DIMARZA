@@ -1352,7 +1352,7 @@ tbody tr:last-child td {
 
     <div>
       <h1>
-        Seguimiento de Contratación de Andamieros
+        Seguimiento de Contratación
       </h1>
 
       <p>
@@ -2130,6 +2130,8 @@ tbody tr:last-child td {
 
 </div>
 <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="contratacion-api.js?v=20261215-fase4"></script>
+<script src="contratacion-soldadura-config.js"></script>
 <script>
 
 
@@ -2139,7 +2141,7 @@ tbody tr:last-child td {
 
 
 const API =
-  'https://script.google.com/macros/s/AKfycbzex_3Lnbvymek_tx_IVkm4S6EA1ShGGbdhQzCJdNTBW3lJjHlt76yF5meToB6Ng64V/exec';
+  CN.endpoint;
 
 
 const API_PERSONAL =
@@ -2158,8 +2160,7 @@ let todosLosRequerimientos = [];
 let cierreRequerimientoSeleccionado = null;
 
 function esResidenteContratacion() {
-  return sessionStorage.getItem('dimarzaRolVisualizacion') === 'RESIDENTE' &&
-    !!localStorage.getItem('dimarzaTokenVisualizacion');
+  return ['RESIDENTE','CALIDAD TECNICA','ADMINISTRADOR'].includes(CN.sesion().rol)&&!!CN.sesion().token;
 }
 
 function cambiarFiltroRequerimientos(filtro) {
@@ -2170,7 +2171,7 @@ function cambiarFiltroRequerimientos(filtro) {
 
 function abrirCierreRequerimiento(id, tipo) {
   if (!esResidenteContratacion()) {
-    alert('Solo el residente con sesión vigente puede finalizar o cancelar requerimientos.');
+    alert('Solo un gestor autorizado con sesión vigente puede finalizar o cancelar requerimientos.');
     return;
   }
   if (!['FINALIZAR', 'CANCELAR'].includes(tipo)) return;
@@ -2206,7 +2207,7 @@ async function registrarCierreRequerimiento(evento) {
   evento.preventDefault();
   const seleccion = cierreRequerimientoSeleccionado;
   if (!seleccion) return;
-  const tokenSesion = localStorage.getItem('dimarzaTokenVisualizacion');
+  const tokenSesion = CN.sesion().token;
   const motivo = document.getElementById('motivoCierreRequerimiento').value.trim();
   const finalizar = seleccion.tipo === 'FINALIZAR';
   const confirmacion = document.getElementById('confirmarServicioTerminado').checked;
@@ -2236,7 +2237,7 @@ async function registrarCierreRequerimiento(evento) {
   boton.textContent = 'Guardando...';
   aviso.style.display = 'none';
   try {
-    const respuesta = await fetch(API, {
+    const respuesta = await CN.fetch(API, {
       method: 'POST',
       body: JSON.stringify(datos)
     });
@@ -2273,6 +2274,12 @@ document.addEventListener(
   'DOMContentLoaded',
   async () => {
 
+    try {
+      const acceso = await CN.requerir(['RESIDENTE','CALIDAD TECNICA','ADMINISTRADOR']);
+      const nombre = acceso.rol === 'CALIDAD TECNICA' ? 'Soldadura' : acceso.rol === 'RESIDENTE' ? 'Andamios' : 'Todas las especialidades';
+      document.querySelector('.header h1').textContent='Seguimiento de Contratación — '+nombre;
+      if(CN.modoActual()==='contratacion')document.querySelector('.btn-volver').href='contratacion.html';
+    } catch(error) { mostrarMensaje(error.message,'error'); document.querySelectorAll('form button, form input, form select, form textarea').forEach(x=>x.disabled=true); return; }
     await cargarPersonal();
 
     await cargarRequerimientos();
@@ -2332,113 +2339,18 @@ async function cargarPersonal() {
     );
 
 
-  try {
-
-
-    const respuesta =
-      await fetch(
-
-        API_PERSONAL +
-
-        '?action=personalContratacion' +
-
-        '&t=' +
-
-        Date.now()
-
-      );
-
-
-    const resultado =
-      await respuesta.json();
-
-
-    if (!resultado.ok) {
-
-      throw new Error(
-
-        resultado.mensaje ||
-
-        'No se pudo cargar DATA PERSONAL'
-
-      );
-
-    }
-
-
-
-    const cargos =
-      resultado.cargos || [];
-
-
-
-    selectCargo.innerHTML =
-
-      `
-        <option value="">
-          Seleccione...
-        </option>
-      `
-
-      +
-
-      cargos
-
-        .map(
-
-          cargo => `
-
-            <option value="${escapar(cargo)}">
-
-              ${escapar(cargo)}
-
-            </option>
-
-          `
-
-        )
-
-        .join('');
-
-
-
-    solicitante.value =
-      resultado.residente || '';
-
-
-
-    if (!resultado.residente) {
-
-      solicitante.placeholder =
-        'No se encontró RESIDENTE en DATA PERSONAL';
-
-    }
-
-
-  } catch (error) {
-
-
-    console.error(
-      'Error cargando personal:',
-      error
-    );
-
-
-    selectCargo.innerHTML = `
-
-      <option value="">
-        No se pudieron cargar los cargos
-      </option>
-
-    `;
-
-
-    solicitante.value = '';
-
-
-    solicitante.placeholder =
-      'No se pudo cargar el residente';
-
+  const r=CN.sesion().rol;
+  const lista=r==='CALIDAD TECNICA'?DimarzaSoldadura.CARGOS.SOLDADURA:r==='RESIDENTE'?DimarzaSoldadura.CARGOS.ANDAMIOS:[...DimarzaSoldadura.CARGOS.ANDAMIOS,...DimarzaSoldadura.CARGOS.SOLDADURA];
+  selectCargo.replaceChildren(new Option('Seleccione...',''),...lista.map(c=>new Option(c,c)));
+  // La identidad del solicitante no se presume para un perfil compartido.
+  solicitante.readOnly=false;
+  solicitante.placeholder='Nombre del solicitante';
+  if(r==='RESIDENTE') {
+    try{
+      const respuesta=await CN.fetch(API_PERSONAL+'?action=personalContratacion&t='+Date.now());
+      const datos=await respuesta.json();
+      if(datos.ok&&datos.residente){solicitante.value=datos.residente;solicitante.readOnly=true;}
+    }catch(error){console.warn('No se pudo precargar el nombre del residente');}
   }
 
 }
@@ -2564,7 +2476,7 @@ async function registrarRequerimiento(
 
 
     const respuesta =
-      await fetch(
+      await CN.fetch(
 
         API,
 
@@ -2754,7 +2666,7 @@ async function cargarRequerimientos() {
 
 
     const respuesta =
-      await fetch(
+      await CN.fetch(
 
         API +
 
@@ -3757,7 +3669,7 @@ async function cargarSeguimientoPersonas() {
 
 
     const respuesta =
-      await fetch(
+      await CN.fetch(
 
         API +
 
@@ -3792,14 +3704,13 @@ async function cargarSeguimientoPersonas() {
       seguimientoPersonas = personas;
       // Mostrar edición solo al Residente y si existe entrevista activa.
       entrevistasEditables = new Set();
-      if (sessionStorage.getItem('dimarzaRolVisualizacion') === 'RESIDENTE' &&
-          localStorage.getItem('dimarzaTokenVisualizacion')) {
+      if (['RESIDENTE','ADMINISTRADOR'].includes(CN.sesion().rol)) {
         try {
-          const respEntrevistas = await fetch(API + '?accion=listarEntrevistasOperaciones&t=' + Date.now());
+          const respEntrevistas = await CN.fetch(API + '?accion=listarEntrevistasOperaciones&t=' + Date.now());
           const dataEntrevistas = await respEntrevistas.json();
           if (dataEntrevistas.ok) {
             entrevistasEditables = new Set((dataEntrevistas.entrevistas || [])
-              .map(x => String(x.idCandidato)));
+              .filter(x=>x.especialidad==='ANDAMIOS').map(x => String(x.idCandidato)));
           }
         } catch (err) { console.warn('No se pudo cargar entrevistas para edición', err); }
       }
@@ -3893,7 +3804,7 @@ async function cargarSeguimientoPersonas() {
         </button>
         ${entrevistasEditables.has(String(p.idCandidato)) ? `
           <a class="btn-detalle-persona enlace-editar-entrevista"
-            href="contratacion-entrevista-editar.html?idCandidato=${encodeURIComponent(p.idCandidato)}">
+            href="contratacion-entrevista-editar.html?idCandidato=${encodeURIComponent(p.idCandidato)}&origen=${CN.modoActual()}">
             Editar entrevista
           </a>` : ''}
 
@@ -3949,7 +3860,7 @@ async function cargarTiemposPromedioProceso() {
   try {
 
     const respuesta =
-      await fetch(
+      await CN.fetch(
 
         API +
 
@@ -4073,7 +3984,7 @@ async function exportarDataPersonal() {
 
 
     const respuesta =
-      await fetch(
+      await CN.fetch(
 
         API +
 
@@ -4429,3 +4340,4 @@ function escapar(
 </body>
 
 </html>
+
