@@ -8,7 +8,7 @@
 <main>
 <div id="aviso" class="aviso" hidden></div>
 <section class="resumen" aria-label="Resumen de entrevistas"><div class="kpi"><span>Pendientes por entrevistar</span><strong id="nPend">0</strong></div><div class="kpi"><span>Entrevistas programadas</span><strong id="nAgenda">0</strong></div><div class="kpi"><span>Entrevistas realizadas</span><strong id="nRealizadas">0</strong></div><div class="kpi"><span>Observados</span><strong id="nObs">0</strong></div></section>
-<section class="panel"><div class="barra"><div class="tabs" role="group" aria-label="Vistas"><button class="tab activo" data-tab="PENDIENTES" aria-pressed="true">Faltantes por entrevistar</button><button class="tab" data-tab="AGENDA" aria-pressed="false">Agenda</button><button class="tab" data-tab="REALIZADAS" aria-pressed="false">Entrevistas realizadas</button><button class="tab" data-tab="OBSERVADOS" aria-pressed="false">Observados</button></div><input type="search" class="buscar" id="buscar" placeholder="Buscar por nombre, cargo o unidad" aria-label="Buscar candidato"></div>
+<section class="panel"><div class="barra"><div class="tabs" role="group" aria-label="Vistas"><button class="tab activo" data-tab="AGENDA" aria-pressed="true">Agenda de entrevistas</button><button class="tab" data-tab="PENDIENTES" aria-pressed="false">Faltantes por entrevistar</button><button class="tab" data-tab="REALIZADAS" aria-pressed="false">Entrevistas realizadas</button><button class="tab" data-tab="OBSERVADOS" aria-pressed="false">Observados</button></div><input type="search" class="buscar" id="buscar" placeholder="Buscar por nombre, DNI, cargo o unidad" aria-label="Buscar candidato"></div>
 <div class="status" role="alert" id="status"></div><div class="tabla"><table><thead><tr id="encabezados"></tr></thead><tbody id="tabla"></tbody></table></div></section>
 </main>
 <dialog id="agendaDialog"><form id="agendaForm"><h2>Programar entrevista</h2><div id="agendaNombre"></div><div class="formgrid"><label>Fecha<input type="date" name="fechaProgramada" required></label><label>Hora<input type="time" name="horaProgramada" required></label><label>Modalidad<select name="modalidad" required><option>PRESENCIAL</option><option>VIRTUAL</option></select></label><label>Entrevistador<select name="entrevistador" required></select></label><label class="full">Lugar o enlace<input name="lugarEnlace" required></label><label class="full">Observación<textarea name="observacion" rows="2" maxlength="1000"></textarea></label></div><div class="acciones"><button type="submit">Guardar agenda</button><button type="button" class="secondary" id="cancelarAgenda">Cancelar</button></div><p id="agendaStatus" role="alert" class="status"></p></form></dialog>
@@ -16,7 +16,7 @@
 <script>
 'use strict';
 const $=id=>document.getElementById(id), demo=!CN.configured;
-let candidatos=[],pendientes=[],agenda=[],realizadas=[],responsables=[],tab='PENDIENTES',actual=null,ingresos=new Map();
+let candidatos=[],pendientes=[],agenda=[],realizadas=[],responsables=[],tab='AGENDA',actual=null,ingresos=new Map();
 const esSoldadura=c=>DimarzaSoldadura.especialidadCargo(c.cargo)==='SOLDADURA';
 const id=c=>String(c.idCandidato);
 function node(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x;}
@@ -62,8 +62,8 @@ async function cargar(){
 function render(){
  const observados=pendientes.filter(c=>!entrevista(c)&&noRealizada(cita(c)));const faltantes=pendientes.filter(c=>!entrevista(c)&&!noRealizada(cita(c))),programados=faltantes.filter(c=>cita(c)&&!noRealizada(cita(c))&&['PROGRAMADA','REPROGRAMADA'].includes(CN.norm(cita(c).estadoCita)));
  $('nPend').textContent=faltantes.length;$('nAgenda').textContent=programados.length;$('nRealizadas').textContent=realizadas.length;$('nObs').textContent=observados.length;
- const esAgenda=tab==='AGENDA';const columnas=esAgenda?['Candidato','DNI','Cargo','Unidad','Tipo contrato','Ingreso a Calidad Técnica','Fecha objetivo','Entrevista','Modalidad','Estado','Acción']:['Candidato','DNI','Cargo','Unidad','Ingreso a Calidad Técnica','Fecha','Hora','Entrevistador','Estado','Acción'];$('encabezados').replaceChildren(...columnas.map(x=>node('th',x)));
- let rows=tab==='PENDIENTES'?faltantes:esAgenda?faltantes:tab==='OBSERVADOS'?observados:candidatos.filter(c=>entrevista(c));
+ const esAgenda=tab==='AGENDA';const columnas=esAgenda?['Candidato','DNI','Cargo','Unidad','Tipo contrato','Ingreso a Calidad Técnica','Fecha objetivo','Entrevista','Modalidad','Estado','CV','Acción']:['Candidato','DNI','Cargo','Unidad','Ingreso a Calidad Técnica','Fecha','Hora','Entrevistador','Estado','CV','Acción'];$('encabezados').replaceChildren(...columnas.map(x=>node('th',x)));
+ let rows=tab==='PENDIENTES'?faltantes:esAgenda?pendientes.filter(c=>!entrevista(c)):tab==='OBSERVADOS'?observados:candidatos.filter(c=>entrevista(c));
  const q=CN.norm($('buscar').value);rows=rows.filter(c=>CN.norm([c.nombres,c.dni,c.cargo,c.unidad,c.idCandidato].join(' ')).includes(q));
  $('tabla').replaceChildren();
  if(!rows.length){const tr=node('tr'),td=node('td','No hay registros en esta vista.','vacio');td.colSpan=columnas.length;tr.append(td);$('tabla').append(tr);return;}
@@ -75,7 +75,7 @@ function render(){
   const fecha=e?.fechaEntrevista||a?.fechaProgramada;
   const hora=e?.horaEntrevista||a?.horaProgramada;
   const comunes=[nom,celda(c.dni),celda(c.cargo),celda(c.unidad)];
-  const detalle=esAgenda?[celda(c.tipoContrato),celda(ingreso),celda(c.fechaObjetivo),celda([fecha,hora].filter(Boolean).join(' ')),celda(e?.modalidadEntrevista||a?.modalidad)]:[celda(ingreso),celda(fecha),celda(hora),celda(e?.entrevistador||a?.entrevistador)];
+  const detalle=esAgenda?[celda(c.tipoContrato),celda(ingreso),celda(c.fechaObjetivo),(()=>{const td=node('td');td.append(node('strong',fecha||'Sin programar'));if(hora)td.append(node('small',hora));return td;})(),celda(e?.modalidadEntrevista||a?.modalidad)]:[celda(ingreso),celda(fecha),celda(hora),celda(e?.entrevistador||a?.entrevistador)];
   const st=node('td'),v=e?e.resultado:noRealizada(a)?'NO REALIZADA':a?.estadoCita||'PENDIENTE';st.append(node('span',v,'estado '+(v==='APTO'?'si':v==='NO APTO'||v==='NO REALIZADA'?'no':'')));
   const ac=node('td'),wrap=node('div',undefined,'acciones');
   if(e){const u=seguroDrive(e.urlPdf);if(u){const link=node('a','Ver PDF','accion');link.href=u;link.target='_blank';link.rel='noopener noreferrer';wrap.append(link);}else wrap.append(node('small',demo?'PDF no incluido en la demostración':'PDF no disponible'));}
@@ -84,7 +84,7 @@ function render(){
    if(a&&!noRealizada(a))wrap.append(action('No se realizó',()=>marcarNoRealizada(c,a),'secondary'));
    const link=node('a','Entrevistar','accion');link.href='contratacion-entrevista-soldadura.html?'+new URLSearchParams(demo?{demo:'1',idCandidato:id(c)}:{idCandidato:id(c)});wrap.append(link);
   }
-  ac.append(wrap);tr.append(...comunes,...detalle,st,ac);$('tabla').append(tr);
+  const cv=node('td');const url=seguroDrive(c.cv);if(url){const link=node('a','Ver CV','accion secondary');link.href=url;link.target='_blank';link.rel='noopener noreferrer';cv.append(link);}else cv.append(node('small','No disponible'));ac.append(wrap);tr.append(...comunes,...detalle,st,cv,ac);$('tabla').append(tr);
  }
 }
 function abrirAgenda(c){
