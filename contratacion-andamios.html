@@ -2156,6 +2156,22 @@ let entrevistasEditables = new Set();
    No oculta ni borra historial: solo filtra la vista.
 ===================================================== */
 let filtroActualRequerimientos = 'ACTIVOS';
+let especialidadAdminVista = '';
+function coincideEspecialidadAdmin(c){
+  return !especialidadAdminVista || DimarzaSoldadura.especialidadCargo(c.cargo)===especialidadAdminVista;
+}
+function instalarEspecialidadAdmin(){
+  if(CN.sesion().rol!=='ADMINISTRADOR')return;
+  const header=document.querySelector('.header');
+  const grupo=document.createElement('div');
+  grupo.setAttribute('role','group');grupo.setAttribute('aria-label','Especialidad de seguimiento');
+  grupo.style.cssText='display:flex;gap:8px;flex-wrap:wrap;padding:12px 24px;background:#fff';
+  grupo.innerHTML='<button type="button" data-esp="">Todos</button><button type="button" data-esp="ANDAMIOS">Andamios</button><button type="button" data-esp="SOLDADURA">Soldadura</button>';
+  function pintar(){grupo.querySelectorAll('button').forEach(b=>{const activo=b.dataset.esp===especialidadAdminVista;b.setAttribute('aria-pressed',String(activo));b.style.cssText='padding:8px 16px;border:1px solid #cbd5e1;border-radius:6px;cursor:pointer;font-weight:600;background:'+(activo?'#2563eb':'#fff')+';color:'+(activo?'#fff':'#334155');});}
+  pintar();grupo.addEventListener('click',async e=>{const b=e.target.closest('button[data-esp]');if(!b)return;especialidadAdminVista=b.dataset.esp;pintar();await cargarRequerimientos();await cargarSeguimientoPersonas();});
+  header.after(grupo);
+}
+
 let todosLosRequerimientos = [];
 let cierreRequerimientoSeleccionado = null;
 
@@ -2278,6 +2294,7 @@ document.addEventListener(
       const acceso = await CN.requerir(['RESIDENTE','CALIDAD TECNICA','ADMINISTRADOR']);
       const nombre = acceso.rol === 'CALIDAD TECNICA' ? 'Soldadura' : acceso.rol === 'RESIDENTE' ? 'Andamios' : 'Todas las especialidades';
       document.querySelector('.header h1').textContent='Seguimiento de Contratación — '+nombre;
+      instalarEspecialidadAdmin();
       if(CN.modoActual()==='contratacion')document.querySelector('.btn-volver').href='contratacion.html';
     } catch(error) { mostrarMensaje(error.message,'error'); document.querySelectorAll('form button, form input, form select, form textarea').forEach(x=>x.disabled=true); return; }
     await cargarPersonal();
@@ -2700,12 +2717,12 @@ async function cargarRequerimientos() {
 
 
     todosLosRequerimientos = resultado.requerimientos || [];
-    const lista = todosLosRequerimientos.filter(r => {
+    const lista = todosLosRequerimientos.filter(coincideEspecialidadAdmin).filter(r => {
       const abierto = String(r.estado || '').trim().toUpperCase() === 'ABIERTO';
       return filtroActualRequerimientos === 'ACTIVOS' ? abierto :
         filtroActualRequerimientos === 'HISTORIAL' ? !abierto : true;
     });
-    actualizarKPIs(todosLosRequerimientos.filter(r =>
+    actualizarKPIs(todosLosRequerimientos.filter(coincideEspecialidadAdmin).filter(r =>
       String(r.estado || '').trim().toUpperCase() === 'ABIERTO'
     ));
 
@@ -3700,7 +3717,7 @@ async function cargarSeguimientoPersonas() {
 
 
     const personas =
-      resultado.personas || [];
+      (resultado.personas || []).filter(coincideEspecialidadAdmin);
       seguimientoPersonas = personas;
       // Mostrar edición solo al Residente y si existe entrevista activa.
       entrevistasEditables = new Set();
