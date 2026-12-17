@@ -59,7 +59,7 @@ let candidato=null,guardadoConfirmado=false;
 const query=new URLSearchParams(location.search), idSolicitado=query.get('idCandidato');
 const modoDemo=Boolean(window.CN&&!CN.configured), submit=$('f').querySelector('button[type=submit]');
 $('btnReintentar').onclick=()=>preparar();
-const ENTRADA_F12='dimarzaEntradaF12TemporalV1';
+const ENTRADA_F12='dimarzaEntradaF12TemporalV2';
 function consumirEntradaF12(){
  let raw=null;
  try{raw=sessionStorage.getItem(ENTRADA_F12);sessionStorage.removeItem(ENTRADA_F12);}catch(e){return null;}
@@ -78,7 +78,7 @@ function completarCita(cita){
  $('modalidadEntrevista').value=cita.modalidad||'';$('lugarEntrevista').value=cita.lugarEnlace||'';
 }
 function mostrarFicha(){
- $('aviso').textContent='Datos del candidato cargados desde ATH. Complete únicamente los datos adicionales y la evaluación de la entrevista.';
+ $('aviso').textContent=candidato?.datosAthSoldadura?'Datos generales cargados desde ATH. Complete la evaluación de la entrevista.':'Datos del candidato cargados desde ATH. En registros anteriores aún puede completar los datos generales, o pedir a ATH que los registre.';
  $('f').hidden=false;submit.textContent='Validar y guardar entrevista';submit.disabled=false;
 }
 async function preparar(){
@@ -125,6 +125,8 @@ function completarCandidato(c){
  const cargo=M.CARGOS.SOLDADURA.find(k=>CN.norm(k)===CN.norm(c.cargo));
  if(!cargo)throw Error('El cargo de ATH no coincide con el catálogo de Soldadura.');
  $('cargo').value=cargo;$('cargo').disabled=true;
+ const perfil=c.datosAthSoldadura;
+ for(const k of ['departamento','provincia','edad','gradoAcademico','estudios']){const x=$(k);x.value=String(perfil?.[k]??'');x.defaultValue=x.value;if(k==='gradoAcademico')x.disabled=!!perfil;else x.readOnly=!!perfil;}
  if(!modoDemo&&['nombres','dni','telefono','residencia','cargo'].some(k=>!$(k).value.trim()))throw Error('El registro de ATH está incompleto. Revise los datos del candidato antes de entrevistarlo.');
 }
 $('f').addEventListener('reset',e=>{if(candidato){e.preventDefault();if(confirm('¿Limpiar respuestas y mantener los datos del postulante?'))location.reload();}});
