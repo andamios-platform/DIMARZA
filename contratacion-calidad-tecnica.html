@@ -98,7 +98,7 @@ function render(){
   else{
    wrap.append(action(a?'Reprogramar':'Programar',()=>abrirAgenda(c),'secondary'));
    if(a&&!noRealizada(a))wrap.append(action('No se realizó',()=>marcarNoRealizada(c,a),'secondary'));
-   const link=node('a','Entrevistar','accion');link.href='contratacion-entrevista-soldadura.html?'+new URLSearchParams(demo?{demo:'1',idCandidato:id(c),v:'20261217-carga-rapida'}:{idCandidato:id(c),v:'20261217-carga-rapida'});link.addEventListener('click',ev=>prepararEntradaF12(ev,c,a));wrap.append(link);
+   const link=node('a','Entrevistar','accion');link.href='contratacion-entrevista-soldadura.html?'+new URLSearchParams(demo?{demo:'1',idCandidato:id(c),v:'20261217-datos-generales'}:{idCandidato:id(c),v:'20261217-datos-generales'});link.addEventListener('click',ev=>prepararEntradaF12(ev,c,a));wrap.append(link);
   }
   const cv=node('td');const url=seguroDrive(c.cv);if(url){const link=node('a','Ver CV','accion secondary');link.href=url;link.target='_blank';link.rel='noopener noreferrer';cv.append(link);}else cv.append(node('small','No disponible'));ac.append(wrap);tr.append(...comunes,...detalle,st,cv,ac);$('tabla').append(tr);
  }
