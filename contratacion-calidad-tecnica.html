@@ -17,7 +17,7 @@
 'use strict';
 const $=id=>document.getElementById(id), demo=!CN.configured;
 let candidatos=[],pendientes=[],agenda=[],realizadas=[],entrevistadorFijo='',tab='AGENDA',actual=null,ingresos=new Map(),datosPanelCargadosEn=0;
-const ENTRADA_F12='dimarzaEntradaF12TemporalV2';
+const ENTRADA_F12='dimarzaEntradaF12TemporalV3';
 function limpiarEntradaF12(){try{sessionStorage.removeItem(ENTRADA_F12);}catch(e){/* El formulario puede cargar desde el servidor. */}}
 limpiarEntradaF12();
 const esSoldadura=c=>DimarzaSoldadura.especialidadCargo(c.cargo)==='SOLDADURA';
@@ -72,7 +72,7 @@ function prepararEntradaF12(ev,c,a){
  const s=CN.sesion();
  if(!s.token||!['CALIDAD TECNICA','ADMINISTRADOR'].includes(s.rol)||!entrevistadorFijo||!datosPanelCargadosEn||Date.now()-datosPanelCargadosEn>300000)return;
  const candidato=Object.fromEntries(['idCandidato','idRequerimiento','nombres','dni','telefono','residencia','cargo'].map(k=>[k,String(c[k]??'')]));
- if(c.datosAthSoldadura)candidato.datosAthSoldadura=Object.fromEntries(['departamento','provincia','edad','gradoAcademico','estudios'].map(k=>[k,String(c.datosAthSoldadura[k]??'')]));
+ if(c.datosAthSoldadura)candidato.datosAthSoldadura=Object.fromEntries(['departamento','provincia','edad'].map(k=>[k,String(c.datosAthSoldadura[k]??'')]));
  const agenda=a?Object.fromEntries(['idCandidato','idRequerimiento','fechaProgramada','modalidad','lugarEnlace'].map(k=>[k,String(a[k]??'')])):null;
  try{sessionStorage.setItem(ENTRADA_F12,JSON.stringify({creado:Date.now(),panel:datosPanelCargadosEn,rol:s.rol,candidato,agenda,entrevistador:entrevistadorFijo}));}catch(e){/* Si no se puede transferir, la ficha consulta el servidor. */}
 }
@@ -99,7 +99,7 @@ function render(){
   else{
    wrap.append(action(a?'Reprogramar':'Programar',()=>abrirAgenda(c),'secondary'));
    if(a&&!noRealizada(a))wrap.append(action('No se realizó',()=>marcarNoRealizada(c,a),'secondary'));
-   const link=node('a','Entrevistar','accion');link.href='contratacion-entrevista-soldadura.html?'+new URLSearchParams(demo?{demo:'1',idCandidato:id(c),v:'20261217-datos-ath-soldadura'}:{idCandidato:id(c),v:'20261217-datos-ath-soldadura'});link.addEventListener('click',ev=>prepararEntradaF12(ev,c,a));wrap.append(link);
+   const link=node('a','Entrevistar','accion');link.href='contratacion-entrevista-soldadura.html?'+new URLSearchParams(demo?{demo:'1',idCandidato:id(c),v:'20261217-grado-operaciones'}:{idCandidato:id(c),v:'20261217-grado-operaciones'});link.addEventListener('click',ev=>prepararEntradaF12(ev,c,a));wrap.append(link);
   }
   const cv=node('td');const url=seguroDrive(c.cv);if(url){const link=node('a','Ver CV','accion secondary');link.href=url;link.target='_blank';link.rel='noopener noreferrer';cv.append(link);}else cv.append(node('small','No disponible'));ac.append(wrap);tr.append(...comunes,...detalle,st,cv,ac);$('tabla').append(tr);
  }
