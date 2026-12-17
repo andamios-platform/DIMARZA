@@ -1,10 +1,10 @@
 'use strict';
 const $=id=>document.getElementById(id),cfg=window.ASC_CONFIG;
 const vistaParam=new URLSearchParams(location.search).get('vista');
-const vista=['solicitudes','evaluacion','ath'].includes(vistaParam)?vistaParam:'evaluacion';
-const modo=vista==='ath'?'contratacion':'visualizacion';
-const roles=vista==='solicitudes'?['RESIDENTE']:vista==='ath'?['ATH','ADMINISTRADOR']:['RESIDENTE','SUPERVISOR'];
-const titulos={solicitudes:['Requerimientos de ascenso — Andamios','Solicitar y dar seguimiento a los ascensos internos'],evaluacion:['Evaluación de ascenso — Andamios','Agenda, evaluación técnica y aprobación del residente'],ath:['ATH — Ascensos de Andamios','Gestión de ascensos aprobados por el residente']};
+const vista=['solicitudes','evaluacion'].includes(vistaParam)?vistaParam:'evaluacion';
+const modo='visualizacion';
+const roles=vista==='solicitudes'?['RESIDENTE']:['RESIDENTE','SUPERVISOR'];
+const titulos={solicitudes:['Requerimientos de ascenso — Andamios','Solicitar y dar seguimiento a los ascensos internos'],evaluacion:['Evaluación de ascenso — Andamios','Agenda y evaluación técnica del trabajador']};
 const estadoEval=['PENDIENTE DE EVALUACION','PROGRAMADA','NO SE REALIZO'];
 let rol='',solicitudes=[],personal=[],supervisores=[],seleccion=null,actual=null,decisionAccion='',filtro='todos',cargando=false;
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -15,19 +15,19 @@ function msg(t,clase=''){const el=$('message');el.textContent=t;el.className='me
 function setStatus(el,t){el.textContent=t;el.hidden=!t;}
 async function api(a,d={}){return CN.call(a,d,modo);}
 function btn(t,act,id,clase=''){return '<button type="button" class="'+clase+'" data-act="'+esc(act)+'" data-id="'+esc(id)+'">'+esc(t)+'</button>';}
-const labelEstado={'PENDIENTE DE EVALUACION':'PENDIENTE DE EVALUACIÓN','NO SE REALIZO':'NO SE REALIZÓ','PENDIENTE DE APROBACION':'PENDIENTE DE APROBACIÓN','PENDIENTE ATH':'APROBADO · PENDIENTE ATH'};
-const estadoClass=e=>['PENDIENTE ATH','GESTIONADO ATH'].includes(e)?'good':['NO APTO','RECHAZADO POR RESIDENTE'].includes(e)?'bad':['PROGRAMADA','PENDIENTE DE APROBACION','NO SE REALIZO'].includes(e)?'warn':'';
+const labelEstado={'PENDIENTE DE EVALUACION':'PENDIENTE DE EVALUACIÓN','NO SE REALIZO':'NO SE REALIZÓ','APTO':'APTO','NO APTO':'NO APTO'};
+const estadoClass=e=>e==='APTO'?'good':e==='NO APTO'?'bad':['PROGRAMADA','NO SE REALIZO'].includes(e)?'warn':'';
 function pdfLink(url){return /^https:\/\/drive\.google\.com\//.test(url||'')?'<a class="button" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">Ver PDF</a>':'';}
 function kpis(){
   const cnt=fn=>solicitudes.filter(fn).length;
-  const entries=vista==='ath'?[['Pendientes ATH',cnt(x=>x.estado==='PENDIENTE ATH')],['Gestionados',cnt(x=>x.estado==='GESTIONADO ATH')]]:[['Pendientes de evaluación',cnt(x=>estadoEval.includes(x.estado))],['Programadas',cnt(x=>x.estado==='PROGRAMADA')],['Por aprobar',cnt(x=>x.estado==='PENDIENTE DE APROBACION')],['Aprobados por residente',cnt(x=>['PENDIENTE ATH','GESTIONADO ATH'].includes(x.estado))]];
+  const entries=[['Pendientes de evaluación',cnt(x=>estadoEval.includes(x.estado))],['Programadas',cnt(x=>x.estado==='PROGRAMADA')],['APTOS',cnt(x=>x.estado==='APTO')],['NO APTOS',cnt(x=>x.estado==='NO APTO')]];
   $('stats').innerHTML=entries.map(([t,n])=>'<div class="stat"><span>'+esc(t)+'</span><strong>'+n+'</strong></div>').join('');
 }
-const filtros=()=>vista==='ath'?[['pendientes','Pendientes ATH'],['gestionados','Gestionados'],['todos','Todos']]:[['todos','Todas'],['evaluacion','Por evaluar'],['aprobacion','Por aprobar'],['final','Resultados']];
+const filtros=()=>[['todos','Todas'],['evaluacion','Por evaluar'],['final','Evaluaciones realizadas']];
 function render(){
   kpis();$('filters').innerHTML=filtros().map(([k,l])=>'<button type="button" data-filter="'+k+'" class="'+(filtro===k?'active':'')+'">'+l+'</button>').join('');
   const q=norm($('search').value);
-  const rows=solicitudes.filter(r=>norm([r.nombres,r.dni,r.id,r.cargoActual].join(' ')).includes(q)).filter(r=>filtro==='todos'||(filtro==='evaluacion'&&estadoEval.includes(r.estado))||(filtro==='aprobacion'&&r.estado==='PENDIENTE DE APROBACION')||(filtro==='final'&&!estadoEval.includes(r.estado)&&r.estado!=='PENDIENTE DE APROBACION')||(filtro==='pendientes'&&r.estado==='PENDIENTE ATH')||(filtro==='gestionados'&&r.estado==='GESTIONADO ATH'));
+  const rows=solicitudes.filter(r=>norm([r.nombres,r.dni,r.id,r.cargoActual].join(' ')).includes(q)).filter(r=>filtro==='todos'||(filtro==='evaluacion'&&estadoEval.includes(r.estado))||(filtro==='final'&&!estadoEval.includes(r.estado)));
   $('thead').innerHTML='<tr>'+['Trabajador','Cargo actual','Solicitud','Agenda / Evaluación','Resultado','Estado','Acción'].map(s=>'<th>'+s+'</th>').join('')+'</tr>';
   $('tbody').innerHTML=rows.length?rows.map(r=>{
     let actions=pdfLink(r.pdf);
@@ -35,9 +35,7 @@ function render(){
       actions+=btn(r.estado==='PROGRAMADA'?'Reprogramar':'Programar','agenda',r.id);
       if(r.estado==='PROGRAMADA')actions+=btn('Evaluar','evaluar',r.id,'primary')+btn('No se realizó','noRealizada',r.id);
     }
-    if(vista!=='ath'&&rol==='RESIDENTE'&&r.estado==='PENDIENTE DE APROBACION')actions+=btn('Aprobar','aprobar',r.id,'good')+btn('Rechazar','rechazar',r.id,'danger');
-    if(vista==='ath'&&r.estado==='PENDIENTE ATH')actions+=btn('Marcar gestionado','gestionar',r.id,'primary');
-    return '<tr><td class="name">'+esc(r.nombres)+'<div class="subtle">'+esc(r.dni)+' · '+esc(r.empresa)+'</div></td><td>'+esc(r.cargoActual)+'</td><td>'+esc(r.fechaSolicitud)+'<div class="subtle">'+esc(r.id)+'</div>'+(r.motivo?'<div style="margin-top:4px">'+esc(r.motivo)+'</div>':'')+'</td><td>'+esc(r.fechaAgenda||'—')+' '+esc(r.horaAgenda)+'<div class="subtle">'+esc(r.entrevistador)+'</div>'+(r.fechaDecision?'<div class="subtle">Decisión: '+esc(r.fechaDecision)+'</div>':'')+'</td><td>'+esc(r.resultado||'—')+(r.promedio?'<div class="subtle">Promedio '+esc(r.promedio)+'</div>':'')+'</td><td><span class="badge '+estadoClass(r.estado)+'">'+esc(labelEstado[r.estado]||r.estado)+'</span>'+(r.observacionResidente?'<div class="subtle">'+esc(r.observacionResidente)+'</div>':'')+'</td><td class="actions">'+(actions||'—')+'</td></tr>';
+    return '<tr><td class="name">'+esc(r.nombres)+'<div class="subtle">'+esc(r.dni)+' · '+esc(r.empresa)+'</div></td><td>'+esc(r.cargoActual)+'</td><td>'+esc(r.fechaSolicitud)+'<div class="subtle">'+esc(r.id)+'</div>'+(r.motivo?'<div style="margin-top:4px">'+esc(r.motivo)+'</div>':'')+'</td><td>'+esc(r.fechaAgenda||'—')+' '+esc(r.horaAgenda)+'<div class="subtle">'+esc(r.entrevistador)+'</div>'+'</td><td>'+esc(r.resultado||'—')+(r.promedio?'<div class="subtle">Promedio '+esc(r.promedio)+'</div>':'')+'</td><td><span class="badge '+estadoClass(r.estado)+'">'+esc(labelEstado[r.estado]||r.estado)+'</span>'+'</td><td class="actions">'+(actions||'—')+'</td></tr>';
   }).join(''):'<tr><td colspan="7" style="padding:28px;text-align:center;color:#607184">No hay solicitudes en esta vista.</td></tr>';
 }
 async function load(quiet=false){if(cargando)return;cargando=true;try{if(!quiet)msg('Cargando solicitudes…');const r=await api('ascListar');if(r.rol!==rol)throw Error('La sesión cambió. Vuelva a ingresar.');solicitudes=r.solicitudes;render();if(!quiet)msg('');return true;}catch(e){$('app').hidden=true;msg(e.message,'error');return false;}finally{cargando=false;}}
@@ -55,7 +53,7 @@ function openAgenda(r){
   $('agendaEntrevistador').innerHTML='<option value="">Seleccione</option>'+supervisores.map(x=>'<option>'+esc(x)+'</option>').join('');$('agendaEntrevistador').value=r.entrevistador||'';setStatus($('agendaError'),'');$('agenda').showModal();
 }
 function openDecision(r,action){
-  actual=r;decisionAccion=action;const configs={aprobar:['Aprobar ascenso','La solicitud pasará a ATH. Esta acción no cambia el cargo ni la remuneración.','Observación (opcional)',false],rechazar:['Rechazar ascenso','La solicitud no pasará a ATH.','Motivo del rechazo *',true],noRealizada:['Entrevista no realizada','Podrá reprogramar la evaluación.','Motivo *',true],gestionar:['Marcar ascenso gestionado','Confirma que ATH ha gestionado el ascenso por el procedimiento interno.','Observación (opcional)',false]};
+  actual=r;decisionAccion=action;const configs={noRealizada:['Entrevista no realizada','Podrá reprogramar la evaluación.','Motivo *',true]};
   const c=configs[action];$('decisionTitle').textContent=c[0];$('decisionPerson').textContent=r.nombres+' — '+c[1];$('decisionLabel').textContent=c[2];$('decisionObs').value='';$('decisionObs').required=c[3];$('decisionSubmit').textContent=c[0];setStatus($('decisionError'),'');$('decision').showModal();
 }
 function field(label,id,options={}){return '<div class="field '+(options.wide?'wide':'')+'"><label for="'+id+'">'+esc(label)+(options.required?' *':'')+'</label>'+(options.select?'<select id="'+id+'" '+(options.required?'required':'')+'><option value="">Seleccione</option>'+options.select.map(x=>typeof x==='string'?'<option>'+esc(x)+'</option>':'<option value="'+esc(x[0])+'">'+esc(x[1])+'</option>').join('')+'</select>':options.area?'<textarea rows="'+(options.rows||2)+'" id="'+id+'" maxlength="'+(options.max||1800)+'" '+(options.required?'required':'')+'></textarea>':'<input id="'+id+'" type="'+(options.type||'text')+'" maxlength="'+(options.max||150)+'" '+(options.required?'required':'')+' '+(options.readonly?'readonly':'')+'>')+'</div>';}
@@ -98,8 +96,8 @@ async function mutate(form,action,payload,dialog,error,success){
 }
 $('requestForm').addEventListener('submit',async e=>{e.preventDefault();if(!seleccion)return;const saved=await mutate(e.currentTarget,'ascCrear',{dni:seleccion.dni,motivo:$('motivo').value},null,null,'Solicitud registrada. El supervisor ya puede programar la evaluación.');if(saved){$('requestForm').reset();clearPersonal();}});
 $('agendaForm').addEventListener('submit',e=>{e.preventDefault();mutate(e.currentTarget,'ascProgramar',{id:actual.id,estadoEsperado:actual.estado,fecha:$('agendaFecha').value,hora:$('agendaHora').value,modalidad:$('agendaModalidad').value,entrevistador:$('agendaEntrevistador').value,lugar:$('agendaLugar').value,observacion:$('agendaObs').value},$('agenda'),$('agendaError'),'Agenda guardada.');});
-$('decisionForm').addEventListener('submit',e=>{e.preventDefault();const action={aprobar:'ascDecidir',rechazar:'ascDecidir',noRealizada:'ascNoRealizada',gestionar:'ascGestionATH'}[decisionAccion];mutate(e.currentTarget,action,{id:actual.id,estadoEsperado:actual.estado,decision:decisionAccion==='aprobar'?'APROBAR':'RECHAZAR',observacion:$('decisionObs').value},$('decision'),$('decisionError'),decisionAccion==='aprobar'?'Ascenso aprobado. La solicitud está disponible en ATH.':'Estado actualizado.');});
-$('evalForm').addEventListener('submit',e=>{e.preventDefault();if(!calcular())return;const data=collectEval();if(!confirm(data.resultado==='APTO'?'¿Guardar evaluación APTO y enviar al residente para su aprobación?':'¿Guardar evaluación NO APTO y cerrar la solicitud?'))return;mutate(e.currentTarget,'ascEvaluar',{id:actual.id,estadoEsperado:actual.estado,evaluacion:data},$('evaluation'),$('evalError'),data.resultado==='APTO'?'Evaluación guardada. Pendiente de aprobación del residente.':'Evaluación NO APTO guardada.');});
+$('decisionForm').addEventListener('submit',e=>{e.preventDefault();if(decisionAccion!=='noRealizada')return;mutate(e.currentTarget,'ascNoRealizada',{id:actual.id,estadoEsperado:actual.estado,observacion:$('decisionObs').value},$('decision'),$('decisionError'),'Entrevista no realizada registrada.');});
+$('evalForm').addEventListener('submit',e=>{e.preventDefault();if(!calcular())return;const data=collectEval();if(!confirm(data.resultado==='APTO'?'¿Guardar evaluación APTO?':'¿Guardar evaluación NO APTO y cerrar la solicitud?'))return;mutate(e.currentTarget,'ascEvaluar',{id:actual.id,estadoEsperado:actual.estado,evaluacion:data},$('evaluation'),$('evalError'),data.resultado==='APTO'?'Evaluación APTO guardada. PDF disponible.':'Evaluación NO APTO guardada.');});
 $('employeeSearch').addEventListener('input',()=>{clearPersonal();renderPersonal();});
 $('employeeResults').addEventListener('click',e=>{const b=e.target.closest('[data-dni]');if(b)selectPersonal(b.dataset.dni);});
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b){filtro=b.dataset.filter;render();}});
@@ -110,12 +108,14 @@ function closeEval(){if(!$('evaluation').dataset.saving&&confirm('¿Cerrar la ev
 $('closeEval').addEventListener('click',closeEval);
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{const d=$(b.dataset.close);if(!d.dataset.saving)d.close();}));document.querySelectorAll('dialog').forEach(d=>d.addEventListener('cancel',e=>{e.preventDefault();if(d.dataset.saving)return;if(d.id==='evaluation')closeEval();else d.close();}));
 (async()=>{
-  const t=titulos[vista];$('title').textContent=t[0];$('subtitle').textContent=t[1];$('back').href=vista==='ath'?'contratacion-ath.html':'visualizacion.html';
+  const t=titulos[vista];$('title').textContent=t[0];$('subtitle').textContent=t[1];$('back').href='visualizacion.html';
   try{
-    const s=CN.sesion(modo);if(!s.token||!roles.includes(s.rol))throw Error('Ingrese con el perfil autorizado desde '+(vista==='ath'?'Contratación.':'Visualización.'));
+    if(vistaParam==='ath')throw Error('La gestión de ascensos por ATH todavía no está habilitada.');
+    const s=CN.sesion(modo);if(!s.token||!roles.includes(s.rol))throw Error('Ingrese con el perfil autorizado desde '+'Visualización.');
     const r=await api('ascValidar');
-    if(r.version!==1||r.rol!==s.rol||!roles.includes(r.rol))throw Error('Perfil o versión del servidor no autorizados.');
-    rol=r.rol;filtro=vista==='ath'?'pendientes':vista==='evaluacion'?(rol==='RESIDENTE'?'aprobacion':'evaluacion'):'todos';
+    if(r.version!==2)throw Error('Actualice el Apps Script a la versión de ascensos sin derivación.');
+    if(r.rol!==s.rol||!roles.includes(r.rol))throw Error('Perfil no autorizado.');
+    rol=r.rol;filtro=vista==='evaluacion'&&rol==='SUPERVISOR'?'evaluacion':'todos';
     if(vista==='solicitudes'){const p=await api('ascPersonal');personal=p.personal;$('request').hidden=false;}
     if(vista==='evaluacion'&&rol==='SUPERVISOR'){const q=await api('ascEntrevistadores');supervisores=q.entrevistadores;}
     if(await load())$('app').hidden=false;
