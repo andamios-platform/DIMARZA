@@ -55,6 +55,28 @@ let candidato=null,guardadoConfirmado=false;
 const query=new URLSearchParams(location.search), idSolicitado=query.get('idCandidato');
 const modoDemo=Boolean(window.CN&&!CN.configured), submit=$('f').querySelector('button[type=submit]');
 $('btnReintentar').onclick=()=>preparar();
+const ENTRADA_F12='dimarzaEntradaF12TemporalV1';
+function consumirEntradaF12(){
+ let raw=null;
+ try{raw=sessionStorage.getItem(ENTRADA_F12);sessionStorage.removeItem(ENTRADA_F12);}catch(e){return null;}
+ if(!raw||!window.CN)return null;
+ try{
+  const x=JSON.parse(raw),s=CN.sesion(),now=Date.now(),c=x.candidato;
+  if(!s.token||!['CALIDAD TECNICA','ADMINISTRADOR'].includes(s.rol)||x.rol!==s.rol||!Number.isFinite(x.creado)||!Number.isFinite(x.panel)||now<x.creado||x.panel>x.creado||now-x.creado>30000||now-x.panel>330000||!c||String(c.idCandidato)!==idSolicitado||!c.idRequerimiento||M.especialidadCargo(c.cargo)!=='SOLDADURA'||!String(x.entrevistador||'').trim())return null;
+  if(x.agenda&&(String(x.agenda.idCandidato)!==idSolicitado||(x.agenda.idRequerimiento&&String(x.agenda.idRequerimiento)!==String(c.idRequerimiento))))return null;
+  return x;
+ }catch(e){return null;}
+}
+function completarCita(cita){
+ if(!cita)return;
+ const f=String(cita.fechaProgramada||'');const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(f);
+ $('fechaEntrevista').value=m?m[3]+'-'+m[2]+'-'+m[1]:f.slice(0,10);
+ $('modalidadEntrevista').value=cita.modalidad||'';$('lugarEntrevista').value=cita.lugarEnlace||'';
+}
+function mostrarFicha(){
+ $('aviso').textContent='Datos del candidato cargados desde ATH. Complete únicamente los datos adicionales y la evaluación de la entrevista.';
+ $('f').hidden=false;submit.textContent='Validar y guardar entrevista';submit.disabled=false;
+}
 async function preparar(){
  $('f').hidden=true;submit.disabled=true;$('accionesCarga').hidden=true;
  $('aviso').textContent='Cargando datos del candidato registrados por ATH y de la agenda de entrevista…';
@@ -70,8 +92,18 @@ async function preparar(){
  }
  try{
   if(!window.CN)throw Error('No se pudo iniciar la conexión con Contratación.');
-  await CN.requerir(['CALIDAD TECNICA','ADMINISTRADOR']);
   if(!idSolicitado)throw Error('Abra una entrevista desde el panel de Calidad Técnica.');
+  const entrada=consumirEntradaF12();
+  if(entrada){
+   let lista=false;
+   try{candidato=entrada.candidato;completarCandidato(candidato);asignarEntrevistador(entrada.entrevistador);completarCita(entrada.agenda);lista=true;}catch(e){candidato=null;}
+   if(lista){
+    $('f').hidden=false;$('aviso').textContent='Datos cargados desde el panel de Calidad Técnica. Verificando sesión…';
+    await CN.requerir(['CALIDAD TECNICA','ADMINISTRADOR']);
+    mostrarFicha();return;
+   }
+  }
+  await CN.requerir(['CALIDAD TECNICA','ADMINISTRADOR']);
   const [p,r,a]=await Promise.all([CN.call('listarPendientesArea',{area:'OPERACIONES'}),CN.call('listarResponsables',{proceso:'CALIDAD TECNICA'}),CN.call('listarAgendaEntrevistas')]);
   candidato=p.candidatos.find(c=>String(c.idCandidato)===idSolicitado&&M.especialidadCargo(c.cargo)==='SOLDADURA');
   if(!candidato)throw Error('El candidato no está disponible para su entrevista de Soldadura.');
@@ -80,15 +112,8 @@ async function preparar(){
    if(responsables.length!==1||!String(responsables[0]||'').trim())throw Error('Debe configurarse un único entrevistador de Calidad Técnica.');
    asignarEntrevistador(responsables[0]);
   const cita=a.agenda.find(x=>String(x.idCandidato)===idSolicitado);
-  if(cita){
-   const f=String(cita.fechaProgramada||'');const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(f);
-   $('fechaEntrevista').value=m?m[3]+'-'+m[2]+'-'+m[1]:f.slice(0,10);
-   $('modalidadEntrevista').value=cita.modalidad||'';$('lugarEntrevista').value=cita.lugarEnlace||'';
-  }
-  $('aviso').textContent='Datos del candidato cargados desde ATH. Complete únicamente los datos adicionales y la evaluación de la entrevista.';
-  $('f').hidden=false;
-  submit.textContent='Validar y guardar entrevista';
-  submit.disabled=false;
+  completarCita(cita);
+  mostrarFicha();
  }catch(e){$('status').className='error';$('status').textContent=e.message;$('aviso').textContent='No se pudieron cargar los datos de la entrevista: '+e.message;$('accionesCarga').hidden=false;$('f').hidden=true;submit.disabled=true;}
 }
 function completarCandidato(c){
