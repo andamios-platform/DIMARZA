@@ -532,6 +532,15 @@ tbody tr:hover {
 .dialogo-cul .error-cul { color: #991b1b; font-size: 12px; margin-top: 10px; }
 .dialogo-cul button:disabled { opacity: .6; cursor: wait; }
 
+#datosAthSoldadura[hidden],#avisoDatosAthSoldadura[hidden]{display:none!important}
+#datosAthSoldadura{grid-column:1/-1;margin:0;border:1px solid #dbe4ef;border-radius:8px;padding:14px;min-width:0}
+#datosAthSoldadura legend{font-weight:700;color:#334155;font-size:13px;padding:0 6px}
+#datosAthSoldadura .grid-form{margin:0}
+#avisoDatosAthSoldadura{grid-column:1/-1;color:#92400e;font-size:13px}
+#dlgDatosAthSoldadura{width:min(670px,94vw)}
+#dlgDatosAthSoldadura .grid-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#dlgDatosAthSoldadura select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:7px;background:white}
+@media(max-width:540px){#dlgDatosAthSoldadura .grid-form{grid-template-columns:1fr}}
 /* Fecha de creación del candidato. */
 .celda-fecha-registro { white-space: nowrap; }
 .fecha-registro-ath { display: inline-flex; flex-direction: column; gap: 3px; font-weight: 600; }
@@ -819,6 +828,15 @@ tbody tr:hover {
       </div>
 
 
+      <fieldset id="datosAthSoldadura" hidden disabled><legend>Datos generales de Soldadura</legend><div class="grid-form">
+  <div class="campo"><label for="regAth_departamento">DEPARTAMENTO DE RESIDENCIA</label><select id="regAth_departamento"><option value="">Seleccione...</option></select></div>
+  <div class="campo"><label for="regAth_provincia">PROVINCIA</label><select id="regAth_provincia" disabled><option value="">Seleccione departamento...</option></select></div>
+  <div class="campo"><label for="regAth_edad">EDAD (AÑOS)</label><input type="number" id="regAth_edad" min="1" max="120" step="1" placeholder="Opcional"></div>
+  <div class="campo"><label for="regAth_gradoAcademico">GRADO ACADÉMICO</label><select id="regAth_gradoAcademico"><option value="">Seleccione...</option><option>SECUNDARIA COMPLETA</option><option>TÉCNICO</option><option>EGRESADO</option><option>BACHILLER</option><option>TITULADO</option><option>COLEGIADO</option><option>OTRO</option></select></div>
+  <div class="campo"><label for="regAth_estudios">PROFESIÓN / CARRERA TÉCNICA</label><input type="text" id="regAth_estudios" maxlength="500" placeholder="Opcional"></div>
+</div></fieldset>
+<p id="avisoDatosAthSoldadura" hidden>El servidor aún no tiene habilitados los nuevos datos de Soldadura. Podrá completarlos cuando esté actualizado.</p>
+
       <div class="campo">
 
         <label>
@@ -1043,6 +1061,25 @@ tbody tr:hover {
 
 
 
+<dialog id="dlgDatosAthSoldadura" class="dialogo-cul">
+ <form id="formDatosAthSoldadura">
+  <h3>Datos generales de Soldadura</h3>
+  <p id="nombreDatosAthSoldadura"></p>
+  <div class="grid-form">
+  <div class="campo"><label for="editAth_departamento">DEPARTAMENTO DE RESIDENCIA</label><select id="editAth_departamento"><option value="">Seleccione...</option></select></div>
+  <div class="campo"><label for="editAth_provincia">PROVINCIA</label><select id="editAth_provincia" disabled><option value="">Seleccione departamento...</option></select></div>
+  <div class="campo"><label for="editAth_edad">EDAD (AÑOS)</label><input type="number" id="editAth_edad" min="1" max="120" step="1" placeholder="Opcional"></div>
+  <div class="campo"><label for="editAth_gradoAcademico">GRADO ACADÉMICO</label><select id="editAth_gradoAcademico"><option value="">Seleccione...</option><option>SECUNDARIA COMPLETA</option><option>TÉCNICO</option><option>EGRESADO</option><option>BACHILLER</option><option>TITULADO</option><option>COLEGIADO</option><option>OTRO</option></select></div>
+  <div class="campo"><label for="editAth_estudios">PROFESIÓN / CARRERA TÉCNICA</label><input type="text" id="editAth_estudios" maxlength="500" placeholder="Opcional"></div>
+</div>
+  <p id="errorDatosAthSoldadura" class="error-cul" role="alert" hidden></p>
+  <div class="acciones-dialogo">
+   <button type="button" id="cerrarDatosAthSoldadura" class="btn-secundario">Cancelar</button>
+   <button type="submit" class="btn-principal" id="guardarDatosAthSoldadura">Guardar datos</button>
+  </div>
+ </form>
+</dialog>
+
 <dialog id="dlgAdjuntarCul" class="dialogo-cul">
   <form id="formAdjuntarCul">
     <h3>Adjuntar CUL</h3>
@@ -1079,6 +1116,67 @@ CN.endpoint;
 let requerimientos = [];
 
 let candidatos = [];
+
+const ATH_UBIGEO = Object.freeze({"AMAZONAS":["BAGUA","BONGARÁ","CHACHAPOYAS","CONDORCANQUI","LUYA","RODRÍGUEZ DE MENDOZA","UTCUBAMBA"],"ÁNCASH":["AIJA","ANTONIO RAYMONDI","ASUNCIÓN","BOLOGNESI","CARHUAZ","CARLOS FERMÍN FITZCARRALD","CASMA","CORONGO","HUARAZ","HUARI","HUARMEY","HUAYLAS","MARISCAL LUZURIAGA","OCROS","PALLASCA","POMABAMBA","RECUAY","SANTA","SIHUAS","YUNGAY"],"APURÍMAC":["ABANCAY","ANDAHUAYLAS","ANTABAMBA","AYMARAES","CHINCHEROS","COTABAMBAS","GRAU"],"AREQUIPA":["AREQUIPA","CAMANÁ","CARAVELÍ","CASTILLA","CAYLLOMA","CONDESUYOS","ISLAY","LA UNIÓN"],"AYACUCHO":["CANGALLO","HUAMANGA","HUANCA SANCOS","HUANTA","LA MAR","LUCANAS","PARINACOCHAS","PÁUCAR DEL SARA SARA","SUCRE","VÍCTOR FAJARDO","VILCASHUAMÁN"],"CAJAMARCA":["CAJABAMBA","CAJAMARCA","CELENDÍN","CHOTA","CONTUMAZÁ","CUTERVO","HUALGAYOC","JAÉN","SAN IGNACIO","SAN MARCOS","SAN MIGUEL","SAN PABLO","SANTA CRUZ"],"CALLAO":["CALLAO"],"CUSCO":["ACOMAYO","ANTA","CALCA","CANAS","CANCHIS","CHUMBIVILCAS","CUSCO","ESPINAR","LA CONVENCIÓN","PARURO","PAUCARTAMBO","QUISPICANCHI","URUBAMBA"],"HUANCAVELICA":["ACOBAMBA","ANGARAES","CASTROVIRREYNA","CHURCAMPA","HUANCAVELICA","HUAYTARÁ","TAYACAJA"],"HUÁNUCO":["AMBO","DOS DE MAYO","HUACAYBAMBA","HUAMALÍES","HUÁNUCO","LAURICOCHA","LEONCIO PRADO","MARAÑÓN","PACHITEA","PUERTO INCA","YAROWILCA"],"ICA":["CHINCHA","ICA","NASCA","PALPA","PISCO"],"JUNÍN":["CHANCHAMAYO","CHUPACA","CONCEPCIÓN","HUANCAYO","JAUJA","JUNÍN","SATIPO","TARMA","YAULI"],"LA LIBERTAD":["ASCOPE","BOLÍVAR","CHEPÉN","GRAN CHIMÚ","JULCÁN","OTUZCO","PACASMAYO","PATAZ","SÁNCHEZ CARRIÓN","SANTIAGO DE CHUCO","TRUJILLO","VIRÚ"],"LAMBAYEQUE":["CHICLAYO","FERREÑAFE","LAMBAYEQUE"],"LIMA":["BARRANCA","CAJATAMBO","CANTA","CAÑETE","HUARAL","HUAROCHIRÍ","HUAURA","LIMA","OYÓN","YAUYOS"],"LORETO":["ALTO AMAZONAS","DATEM DEL MARAÑÓN","LORETO","MARISCAL RAMÓN CASTILLA","MAYNAS","PUTUMAYO","REQUENA","UCAYALI"],"MADRE DE DIOS":["MANU","TAHUAMANU","TAMBOPATA"],"MOQUEGUA":["GENERAL SÁNCHEZ CERRO","ILO","MARISCAL NIETO"],"PASCO":["DANIEL ALCIDES CARRIÓN","OXAPAMPA","PASCO"],"PIURA":["AYABACA","HUANCABAMBA","MORROPÓN","PAITA","PIURA","SECHURA","SULLANA","TALARA"],"PUNO":["AZÁNGARO","CARABAYA","CHUCUITO","EL COLLAO","HUANCANÉ","LAMPA","MELGAR","MOHO","PUNO","SAN ANTONIO DE PUTINA","SAN ROMÁN","SANDIA","YUNGUYO"],"SAN MARTÍN":["BELLAVISTA","EL DORADO","HUALLAGA","LAMAS","MARISCAL CÁCERES","MOYOBAMBA","PICOTA","RIOJA","SAN MARTÍN","TOCACHE"],"TACNA":["CANDARAVE","JORGE BASADRE","TACNA","TARATA"],"TUMBES":["CONTRALMIRANTE VILLAR","TUMBES","ZARUMILLA"],"UCAYALI":["ATALAYA","CORONEL PORTILLO","PADRE ABAD","PURÚS"]});
+const ATH_CAMPOS_SOLDADURA=['departamento','provincia','edad','gradoAcademico','estudios'];
+let datosAthSoldaduraDisponible=false,candidatoDatosAth=null;
+const athDato=(pref,k)=>document.getElementById(pref+k);
+function athOpciones(select,opciones,placeholder){
+  select.replaceChildren(new Option(placeholder,''));
+  for(const v of opciones)select.append(new Option(v,v));
+}
+function athActualizarProvincia(pref,valor=''){
+  const d=athDato(pref,'departamento').value,p=athDato(pref,'provincia');
+  const lista=Object.prototype.hasOwnProperty.call(ATH_UBIGEO,d)?ATH_UBIGEO[d]:[];
+  athOpciones(p,lista,lista.length?'Seleccione...':'Seleccione departamento...');
+  p.disabled=!lista.length;p.value=lista.includes(valor)?valor:'';
+}
+for(const pref of ['regAth_','editAth_']){
+  athOpciones(athDato(pref,'departamento'),Object.keys(ATH_UBIGEO),'Seleccione...');
+  athDato(pref,'departamento').addEventListener('change',()=>athActualizarProvincia(pref));
+}
+function athCapturarPerfil(pref){
+  const d=Object.fromEntries(ATH_CAMPOS_SOLDADURA.map(k=>[k,athDato(pref,k).value.trim()]));
+  if(d.departamento||d.provincia){if(!ATH_UBIGEO[d.departamento]?.includes(d.provincia))throw Error('Seleccione una provincia del departamento elegido.');}
+  if(d.edad&&(!/^\d+$/.test(d.edad)||Number(d.edad)<1||Number(d.edad)>120))throw Error('Ingrese una edad válida.');
+  return d;
+}
+function athMostrarDatosSoldadura(cargo){
+  const es=DimarzaSoldadura.especialidadCargo(cargo)==='SOLDADURA';
+  const datos=document.getElementById('datosAthSoldadura'),activo=es&&datosAthSoldaduraDisponible;
+  datos.hidden=!activo;datos.disabled=!activo;
+  document.getElementById('avisoDatosAthSoldadura').hidden=!(es&&!datosAthSoldaduraDisponible);
+  if(!activo){for(const k of ATH_CAMPOS_SOLDADURA)athDato('regAth_',k).value='';athActualizarProvincia('regAth_');}
+}
+function athPuedeEditarDatos(c){
+  return datosAthSoldaduraDisponible&&DimarzaSoldadura.especialidadCargo(c.cargo)==='SOLDADURA'&&
+    ['LEGAL','OPERACIONES'].includes(normalizarEstadoATH(c.areaActual))&&['EN PROCESO','OBSERVADO'].includes(normalizarEstadoATH(c.estadoGeneral));
+}
+document.getElementById('tablaCandidatos').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-datos-ath-soldadura]');if(!b)return;
+  const c=candidatos.find(x=>String(x.idCandidato)===b.dataset.datosAthSoldadura);
+  if(!c||!athPuedeEditarDatos(c))return;
+  candidatoDatosAth=c.idCandidato;document.getElementById('nombreDatosAthSoldadura').textContent=c.nombres+' · '+c.cargo;
+  const d=c.datosAthSoldadura||{};
+  for(const k of ATH_CAMPOS_SOLDADURA.filter(k=>k!=='provincia'))athDato('editAth_',k).value=String(d[k]??'');
+  athActualizarProvincia('editAth_',String(d.provincia??''));
+  document.getElementById('errorDatosAthSoldadura').hidden=true;
+  document.getElementById('dlgDatosAthSoldadura').showModal();
+});
+document.getElementById('cerrarDatosAthSoldadura').addEventListener('click',()=>document.getElementById('dlgDatosAthSoldadura').close());
+document.getElementById('formDatosAthSoldadura').addEventListener('submit',async e=>{
+  e.preventDefault();const boton=document.getElementById('guardarDatosAthSoldadura'),err=document.getElementById('errorDatosAthSoldadura');
+  boton.disabled=true;err.hidden=true;
+  try{
+    if(!candidatoDatosAth)throw Error('Seleccione un candidato.');
+    const r=await CN.call('actualizarDatosAthSoldadura',{idCandidato:candidatoDatosAth,datosAthSoldadura:athCapturarPerfil('editAth_')});
+    const c=candidatos.find(x=>String(x.idCandidato)===String(candidatoDatosAth));
+    if(c)c.datosAthSoldadura=r.datosAthSoldadura;
+    document.getElementById('dlgDatosAthSoldadura').close();renderizarCandidatosATH();mostrarMensaje(r.mensaje,'ok');
+  }catch(error){err.textContent=error.message;err.hidden=false;}
+  finally{boton.disabled=false;}
+});
+
 
 // Sólo organiza visualmente la lista: no cambia datos, estados ni API.
 let filtroCandidatosATH = 'PROCESO';
@@ -1289,6 +1387,7 @@ async function cargarRequerimientos() {
     }
 
 
+    datosAthSoldaduraDisponible=resultado.datosAthSoldaduraDisponible===true;
     requerimientos =
       (
         resultado.requerimientos
@@ -1497,6 +1596,7 @@ function actualizarDatosRequerimiento() {
     );
 
 
+  athMostrarDatosSoldadura(req?.cargo||'');
   if (!req) {
 
     cargo.value = '';
@@ -1675,6 +1775,7 @@ async function registrarCandidato(
     };
 
 
+    if(datosAthSoldaduraDisponible&&DimarzaSoldadura.especialidadCargo(datos.cargo)==='SOLDADURA')datos.datosAthSoldadura=athCapturarPerfil('regAth_');
     const respuesta =
       await CN.fetch(
         API,
@@ -1713,7 +1814,7 @@ async function registrarCandidato(
         'formCandidato'
       )
       .reset();
-
+    athMostrarDatosSoldadura('');
 
     document
       .getElementById(
@@ -2015,6 +2116,7 @@ function crearFilaCandidato(c) {
 
       <td>
         ${escapar(c.residencia)}
+        ${athPuedeEditarDatos(c)?`<br><button type="button" class="btn-adjuntar-cul" data-datos-ath-soldadura="${escapar(c.idCandidato)}">${c.datosAthSoldadura?'Editar datos ATH':'Completar datos ATH'}</button>`:''}
       </td>
 
 
