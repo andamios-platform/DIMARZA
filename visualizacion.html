@@ -471,6 +471,8 @@ font-weight:bold;
   margin-bottom:10px;
   flex-shrink:0;
 }
+.control-ascensos{background:linear-gradient(135deg,#047857,#065f46);}
+.control-ascensos-eval{background:linear-gradient(135deg,#2563eb,#1e40af);}
 .control-contratacion{
   background:linear-gradient(135deg,#be123c,#881337);
 }
@@ -795,6 +797,17 @@ Centro de consultas y visualización
   </span>
 
 </a>
+  <a class="btn control-ascensos modulo-protegido" data-permiso="RESIDENTE" href="ascensos.html?vista=solicitudes">
+    <div class="etiqueta-bloqueo">🔒 Solo residente</div>
+    <img src="img/contratacion_visual.png" class="icono" alt="">
+    <span>Requerimientos de Ascenso</span>
+  </a>
+  <a class="btn control-ascensos-eval modulo-protegido" data-permiso="AMBOS" href="ascensos.html?vista=evaluacion">
+    <div class="etiqueta-bloqueo">🔒 Acceso restringido</div>
+    <img src="img/contratacion_visual.png" class="icono" alt="">
+    <span>Evaluación de Ascenso</span>
+  </a>
+
   <a
     class="btn inventario modulo-protegido"
     data-permiso="RESIDENTE"
@@ -1346,3 +1359,4 @@ function normalizarRol(valor){
 </body>
 
 </html>
+
