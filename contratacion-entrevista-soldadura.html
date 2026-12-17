@@ -20,6 +20,7 @@
 .accidente-detalle .accidente-opciones{max-width:none}
 .accidente-detalle textarea{min-height:85px;background:#fff}
 @media(max-width:740px){.accidente-panel{padding:14px}.accidente-detalle{grid-template-columns:1fr;gap:14px}.accidente-opciones{max-width:none}}
+#final{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:740px){#final{grid-template-columns:1fr}}
 </style></head><body>
 <header><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><h1>Entrevista técnica — Soldadura</h1><p>DMZ-RH-PR01-F12 · Versión 00 · Calidad Técnica</p></div><a href="contratacion-calidad-tecnica.html" style="color:#fff">← Volver</a></div></header>
 <main><div class="notice" id="aviso" role="status" aria-live="polite">Cargando datos del candidato registrados por ATH y de la agenda de entrevista…</div><div class="row" id="accionesCarga" hidden style="margin-bottom:16px"><button type="button" id="btnReintentar">Reintentar carga</button><a href="contratacion-calidad-tecnica.html">Volver a Calidad Técnica</a></div>
@@ -70,13 +71,13 @@ M.MINAS.forEach((m,i)=>{const l=el('label',{className:'choice'});l.append(el('in
 M.preguntas().forEach(q=>field(q.seccion,q.codigoPregunta,q.pregunta,'textarea'));
 radios('accidente','accidente',['SI','NO']);radios('tipoAcc','tipoAcc',['LEVE','PERMANENTE']);
 M.EQUIPOS.forEach((e,i)=>{const tr=el('tr');tr.append(el('td',{},e));const td=el('td'),d=el('div',{className:'radios',id:'equipo_'+i});td.append(d);tr.append(td);$('equipos').append(tr);radios('equipo_'+i,'equipo_'+i,['SI','NO']);});
-field('final','puestoClasifica','Puesto para el que clasifica','select',M.CARGOS.SOLDADURA);field('final','criterio','Criterio de clasificación','select',['CUMPLE','NO CUMPLE'],true);field('final','resultado','Resultado','select',['APTO','NO APTO'],true);field('final','comentariosGenerales','Observaciones generales / motivo de NO APTO','textarea');
+field('final','puestoClasifica','Puesto para el que clasifica','select',M.CARGOS.SOLDADURA);field('final','criterio','Criterio de clasificación','select',['CUMPLE','NO CUMPLE'],true);field('final','comentariosGenerales','Observaciones generales / motivo de NO CUMPLE','textarea').parentElement.className+=' full';
 const val=id=>$(id).value.trim(), radio=name=>document.querySelector('input[name="'+name+'"]:checked')?.value||'';
 function experiencia(){return Object.fromEntries(M.TIPOS.map(t=>[t,{anios:val(t+'_anios')||'0',meses:val(t+'_meses')||'0'}]));}
 function updateTotal(){try{const t=M.totalExperiencia(experiencia());$('total').textContent='Experiencia total: '+t.anios+' años y '+t.meses+' meses';}catch(e){$('total').textContent=e.message;}}
 function updateAcc(){const si=radio('accidente')==='SI';$('detalleAcc').hidden=!si;$('detalle').required=si;document.querySelectorAll('input[name="tipoAcc"]').forEach(x=>{x.required=si;x.disabled=!si;if(!si)x.checked=false;});if(!si)$('detalle').value='';}
 function getPayload(){const d=Object.fromEntries(generals.map(([id])=>[id,val(id)]));d.pretension='';d.otros='';if(!['INMEDIATA','OTRA'].includes(d.disponibilidad))throw Error('Seleccione la disponibilidad.');if(d.disponibilidad==='OTRA'){if(!d.disponibilidadDetalle)throw Error('Detalle la disponibilidad del candidato.');d.disponibilidad=d.disponibilidadDetalle;}delete d.disponibilidadDetalle;if(!entrevistadorFijo)throw Error('Debe configurarse un único entrevistador de Calidad Técnica.');d.entrevistador=entrevistadorFijo;d.especialidad='SOLDADURA';d.formato='DMZ-RH-PR01-F12';d.versionFormato='00';d.experiencia=experiencia();d.totalExperiencia=M.totalExperiencia(d.experiencia);d.procesos=Object.fromEntries(M.PROCESOS.map(p=>[p,{posiciones:M.POSICIONES.filter(pos=>$(p+'_'+pos).checked),homologado:val(p+'_hom'),observaciones:val(p+'_obs')}]));
-d.minas=M.MINAS.filter((m,i)=>$('mina_'+i).checked);d.equipos=Object.fromEntries(M.EQUIPOS.map((e,i)=>[e,radio('equipo_'+i)]));d.accidente={tuvo:radio('accidente'),tipo:radio('tipoAcc'),detalle:val('detalle')};d.respuestas=M.preguntas().map(q=>({...q,respuesta:val(q.codigoPregunta)}));d.puestoClasifica=val('puestoClasifica');d.criterio=val('criterio');d.resultado=val('resultado');d.comentariosGenerales=val('comentariosGenerales');if(candidato){d.idCandidato=candidato.idCandidato;d.idRequerimiento=candidato.idRequerimiento;}return d;}
+d.minas=M.MINAS.filter((m,i)=>$('mina_'+i).checked);d.equipos=Object.fromEntries(M.EQUIPOS.map((e,i)=>[e,radio('equipo_'+i)]));d.accidente={tuvo:radio('accidente'),tipo:radio('tipoAcc'),detalle:val('detalle')};d.respuestas=M.preguntas().map(q=>({...q,respuesta:val(q.codigoPregunta)}));d.puestoClasifica=val('puestoClasifica');d.criterio=val('criterio');d.resultado=d.criterio==='CUMPLE'?'APTO':d.criterio==='NO CUMPLE'?'NO APTO':'';d.comentariosGenerales=val('comentariosGenerales');if(candidato){d.idCandidato=candidato.idCandidato;d.idRequerimiento=candidato.idRequerimiento;}return d;}
 $('experiencia').addEventListener('change',updateTotal);$('accidente').addEventListener('change',updateAcc);$('f').addEventListener('reset',()=>setTimeout(()=>{updateTotal();updateAcc();updateDisponibilidad();$('status').textContent='';},0));
 let candidato=null,guardadoConfirmado=false;
 const query=new URLSearchParams(location.search), idSolicitado=query.get('idCandidato');
@@ -156,7 +157,7 @@ function completarCandidato(c){
 $('f').addEventListener('reset',e=>{if(candidato){e.preventDefault();if(confirm('¿Limpiar respuestas y mantener los datos del postulante?'))location.reload();}});
 $('f').addEventListener('submit',async e=>{
  e.preventDefault();if(guardadoConfirmado||submit.disabled||(!modoDemo&&!candidato))return;let errs=[],d;
- try{d=getPayload();errs=M.validar(d);if(d.resultado==='NO APTO'&&!d.comentariosGenerales)errs.push('Indique el motivo de NO APTO.');if((d.tipoRemuneracion&&!d.monto)||(!d.tipoRemuneracion&&d.monto))errs.push('Complete tipo y monto de remuneración, o deje ambos vacíos.');}catch(err){errs=[err.message];}
+ try{d=getPayload();errs=M.validar(d);if(d.resultado==='NO APTO'&&!d.comentariosGenerales)errs.push('Indique el motivo de NO CUMPLE.');if((d.tipoRemuneracion&&!d.monto)||(!d.tipoRemuneracion&&d.monto))errs.push('Complete tipo y monto de remuneración, o deje ambos vacíos.');}catch(err){errs=[err.message];}
  if(errs.length){$('status').className='error';$('status').textContent=errs.join('\n');return;}
  if(modoDemo){$('status').className='ok';$('status').textContent='Validación local correcta. No se ha enviado ni guardado ningún dato.';return;}
  submit.disabled=true;
