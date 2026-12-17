@@ -11,12 +11,12 @@
 <section class="panel"><div class="barra"><div class="tabs" role="group" aria-label="Vistas"><button class="tab activo" data-tab="AGENDA" aria-pressed="true">Agenda de entrevistas</button><button class="tab" data-tab="PENDIENTES" aria-pressed="false">Faltantes por entrevistar</button><button class="tab" data-tab="REALIZADAS" aria-pressed="false">Entrevistas realizadas</button><button class="tab" data-tab="OBSERVADOS" aria-pressed="false">Observados</button></div><input type="search" class="buscar" id="buscar" placeholder="Buscar por nombre, DNI, cargo o unidad" aria-label="Buscar candidato"></div>
 <div class="status" role="alert" id="status"></div><div class="tabla"><table><thead><tr id="encabezados"></tr></thead><tbody id="tabla"></tbody></table></div></section>
 </main>
-<dialog id="agendaDialog"><form id="agendaForm"><h2>Programar entrevista</h2><div id="agendaNombre"></div><div class="formgrid"><label>Fecha<input type="date" name="fechaProgramada" required></label><label>Hora<input type="time" name="horaProgramada" required></label><label>Modalidad<select name="modalidad" required><option>PRESENCIAL</option><option>VIRTUAL</option></select></label><label>Entrevistador<select name="entrevistador" required></select></label><label class="full">Lugar o enlace<input name="lugarEnlace" required></label><label class="full">Observación<textarea name="observacion" rows="2" maxlength="1000"></textarea></label></div><div class="acciones"><button type="submit">Guardar agenda</button><button type="button" class="secondary" id="cancelarAgenda">Cancelar</button></div><p id="agendaStatus" role="alert" class="status"></p></form></dialog>
+<dialog id="agendaDialog"><form id="agendaForm"><h2>Programar entrevista</h2><div id="agendaNombre"></div><div class="formgrid"><label>Fecha<input type="date" name="fechaProgramada" required></label><label>Hora<input type="time" name="horaProgramada" required></label><label class="full">Modalidad<select name="modalidad" required><option>PRESENCIAL</option><option>VIRTUAL</option></select></label><label class="full">Lugar o enlace<input name="lugarEnlace" required></label><label class="full">Observación<textarea name="observacion" rows="2" maxlength="1000"></textarea></label></div><div class="acciones"><button type="submit">Guardar agenda</button><button type="button" class="secondary" id="cancelarAgenda">Cancelar</button></div><p id="agendaStatus" role="alert" class="status"></p></form></dialog>
 <script src="contratacion-api.js?v=20261215-fase4"></script><script src="contratacion-soldadura-config.js?v=20261215-rigger"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), demo=!CN.configured;
-let candidatos=[],pendientes=[],agenda=[],realizadas=[],responsables=[],tab='AGENDA',actual=null,ingresos=new Map();
+let candidatos=[],pendientes=[],agenda=[],realizadas=[],entrevistadorFijo='',tab='AGENDA',actual=null,ingresos=new Map();
 const esSoldadura=c=>DimarzaSoldadura.especialidadCargo(c.cargo)==='SOLDADURA';
 const id=c=>String(c.idCandidato);
 function node(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x;}
@@ -25,13 +25,14 @@ function cita(c){return agenda.find(a=>id(a)===id(c));}function entrevista(c){re
 function noRealizada(a){return a&&(CN.norm(a.estadoCita)==='NO REALIZADA'||String(a.observacion||'').startsWith(MARCA_NO_REALIZADA));}
 function observacionNormal(a){const t=String(a?.observacion||'');return t.startsWith(MARCA_NO_REALIZADA)?t.split('\n').slice(1).join('\n'):t;}
 async function marcarNoRealizada(c,a){
+  if(!entrevistadorFijo){$('status').textContent='Debe configurarse un único entrevistador de Calidad Técnica.';return;}
   const motivo=prompt('Indique por qué no se realizó la entrevista:');
   if(motivo===null)return;
   if(!motivo.trim()){alert('Indique un motivo.');return;}
   const obs=MARCA_NO_REALIZADA+JSON.stringify({motivo:motivo.trim().slice(0,500),fecha:new Date().toISOString()})+'\n'+observacionNormal(a);
   try{
     if(demo){a.estadoCita='NO REALIZADA';a.observacion=obs;render();}
-    else{await CN.call('guardarAgendaEntrevista',{idCandidato:id(c),idRequerimiento:c.idRequerimiento,fechaProgramada:fechaInput(a.fechaProgramada),horaProgramada:horaInput(a.horaProgramada),modalidad:a.modalidad,lugarEnlace:a.lugarEnlace,entrevistador:a.entrevistador,observacion:obs,estadoCita:'NO REALIZADA'});await cargar();}
+    else{await CN.call('guardarAgendaEntrevista',{idCandidato:id(c),idRequerimiento:c.idRequerimiento,fechaProgramada:fechaInput(a.fechaProgramada),horaProgramada:horaInput(a.horaProgramada),modalidad:a.modalidad,lugarEnlace:a.lugarEnlace,entrevistador:entrevistadorFijo,observacion:obs,estadoCita:'NO REALIZADA'});await cargar();}
   }catch(e){$('status').textContent=e.message;}
 }
 function fechaInput(d){const v=String(d||'');const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v);return m?m[3]+'-'+m[2]+'-'+m[1]:v.slice(0,10);}
@@ -44,7 +45,7 @@ function cargarDemo(){
  {idCandidato:'DEMO-02',idRequerimiento:'DEMO-R2',nombres:'Postulante de ejemplo B',cargo:'TECNICO MECANICO SOLDADOR',unidad:'SMCV',telefono:'',residencia:'Arequipa'},
  {idCandidato:'DEMO-03',idRequerimiento:'DEMO-R3',nombres:'Postulante de ejemplo C',cargo:'RIGGER SOLDADOR',unidad:'SOUTHERN'}];
  pendientes=candidatos.slice(0,2);agenda=[{idCandidato:'DEMO-02',fechaProgramada:'2026-12-16',horaProgramada:'10:00',modalidad:'VIRTUAL',entrevistador:'Entrevistador de ejemplo',lugarEnlace:'Videollamada',estadoCita:'PROGRAMADA'}];
- realizadas=[{idCandidato:'DEMO-03',fechaEntrevista:'2026-12-15',modalidadEntrevista:'PRESENCIAL',resultado:'APTO',criterio:'CUMPLE'}];responsables=['Entrevistador de ejemplo'];
+ realizadas=[{idCandidato:'DEMO-03',fechaEntrevista:'2026-12-15',modalidadEntrevista:'PRESENCIAL',resultado:'APTO',criterio:'CUMPLE'}];entrevistadorFijo='Entrevistador de ejemplo';
 }
 async function cargar(){
  $('status').textContent='';
@@ -54,7 +55,8 @@ async function cargar(){
  const [p,c,a,e,r,h]=await Promise.all([CN.call('listarPendientesArea',{area:'OPERACIONES'}),CN.call('listarCandidatos'),CN.call('listarAgendaEntrevistas'),CN.call('listarEntrevistasOperaciones'),CN.call('listarResponsables',{proceso:'CALIDAD TECNICA'}),CN.call('listarSeguimientoPersonas').catch(()=>null)]);
  candidatos=c.candidatos.filter(esSoldadura);
  const ids=new Set(candidatos.map(id));
- pendientes=p.candidatos.filter(esSoldadura);agenda=a.agenda.filter(x=>ids.has(id(x)));realizadas=e.entrevistas.filter(x=>ids.has(id(x)));responsables=r.responsables||[];
+ pendientes=p.candidatos.filter(esSoldadura);agenda=a.agenda.filter(x=>ids.has(id(x)));realizadas=e.entrevistas.filter(x=>ids.has(id(x)));const responsables=r.responsables||[];entrevistadorFijo=responsables.length===1?String(responsables[0]||'').trim():'';
+ if(!entrevistadorFijo)$('status').textContent='Debe configurarse un único entrevistador de Calidad Técnica.';
  ingresos=new Map();for(const p of (h?.personas||[])){if(!ids.has(id(p)))continue;const etapas=Array.isArray(p.historial)?p.historial:[];for(let i=etapas.length-1;i>=0;i--){const x=etapas[i];if(CN.norm(x.area)==='OPERACIONES'&&CN.norm(x.etapa)==='ENTREVISTA TECNICA'){const legal=etapas[i-1];const f=x.fechaInicio||(CN.norm(legal?.area)==='LEGAL'&&CN.norm(legal?.estado)==='CONFORME'?legal.fechaCierre:'');if(f)ingresos.set(id(p),f);break;}}}
  render();
  }catch(e){$('status').textContent=e.message;render();}
@@ -88,16 +90,17 @@ function render(){
  }
 }
 function abrirAgenda(c){
+ if(!entrevistadorFijo){$('status').textContent='Debe configurarse un único entrevistador de Calidad Técnica.';return;}
  actual=c;const f=$('agendaForm'),a=cita(c);f.reset();$('agendaNombre').textContent=c.nombres+' · '+c.cargo;
- f.elements.entrevistador.replaceChildren(new Option('Seleccione',''),...responsables.map(r=>new Option(r,r)));
- if(a){for(const k of ['modalidad','lugarEnlace','entrevistador','observacion'])f.elements[k].value=k==='observacion'?observacionNormal(a):a[k]||'';f.elements.fechaProgramada.value=fechaInput(a.fechaProgramada);f.elements.horaProgramada.value=horaInput(a.horaProgramada);}
+ if(a){for(const k of ['modalidad','lugarEnlace','observacion'])f.elements[k].value=k==='observacion'?observacionNormal(a):a[k]||'';f.elements.fechaProgramada.value=fechaInput(a.fechaProgramada);f.elements.horaProgramada.value=horaInput(a.horaProgramada);}
  $('agendaStatus').textContent=demo?'Prueba local: no se guardará ninguna cita real.':'';
  $('agendaDialog').showModal();
 }
 $('cancelarAgenda').onclick=()=>$('agendaDialog').close();
 $('agendaForm').onsubmit=async e=>{e.preventDefault();if(!actual)return;const f=e.currentTarget,btn=f.querySelector('button[type=submit]');btn.disabled=true;
  try{
- const d={...Object.fromEntries(new FormData(f)),idCandidato:id(actual),idRequerimiento:actual.idRequerimiento};
+ if(!entrevistadorFijo)throw Error('Debe configurarse un único entrevistador de Calidad Técnica.');
+  const d={...Object.fromEntries(new FormData(f)),idCandidato:id(actual),idRequerimiento:actual.idRequerimiento,entrevistador:entrevistadorFijo};
  if(demo){const idx=agenda.findIndex(a=>id(a)===id(actual));const x={...d,estadoCita:idx>=0?'REPROGRAMADA':'PROGRAMADA'};if(idx>=0)agenda[idx]=x;else agenda.push(x);}
  else await CN.call('guardarAgendaEntrevista',d);
  $('agendaDialog').close();if(demo)render();else await cargar();
