@@ -590,6 +590,10 @@ tbody tr:hover {
 .subtab-ath.activa .contador-candidatos-ath { background:#dbe7ff; color:#1d4ed8; }
 .descripcion-filtro-ath { margin: 0 0 15px; color: #64748b; font-size:13px; }
 .estado-observado-ath { background: #fef3c7; color: #92400e; }
+.motivo-observado-ath { display:block; margin-top:6px; min-width:125px; max-width:240px; font-size:12px; line-height:1.35; color:#79460f; overflow-wrap:anywhere; text-transform:none; }
+.alerta-dni-ath { margin-top:6px; padding:9px 10px; border:1px solid #f0b8b8; border-radius:6px; background:#fff1f1; color:#991b1b; font-size:13px; line-height:1.4; white-space:pre-line; overflow-wrap:anywhere; }
+.alerta-dni-ath[hidden] { display:none; }
+#mensaje.mensaje-error { white-space:pre-line; }
 @media (max-width: 600px) {
   .subtab-ath { font-size: 12px; padding: 11px 4px; gap: 4px; }
 }
@@ -776,8 +780,10 @@ tbody tr:hover {
           type="text"
           maxlength="8"
           inputmode="numeric"
+          aria-describedby="alertaDniATH"
           required
         >
+        <div id="alertaDniATH" class="alerta-dni-ath" role="alert" hidden></div>
 
       </div>
 
@@ -1112,6 +1118,8 @@ CN.endpoint;
 let requerimientos = [];
 
 let candidatos = [];
+let candidatosAthCargados=false, dniUnicoATHDisponible=false;
+let consultaDniATH=null, revisionDniATH=0;
 
 const ATH_UBIGEO = Object.freeze({"AMAZONAS":["BAGUA","BONGARÁ","CHACHAPOYAS","CONDORCANQUI","LUYA","RODRÍGUEZ DE MENDOZA","UTCUBAMBA"],"ÁNCASH":["AIJA","ANTONIO RAYMONDI","ASUNCIÓN","BOLOGNESI","CARHUAZ","CARLOS FERMÍN FITZCARRALD","CASMA","CORONGO","HUARAZ","HUARI","HUARMEY","HUAYLAS","MARISCAL LUZURIAGA","OCROS","PALLASCA","POMABAMBA","RECUAY","SANTA","SIHUAS","YUNGAY"],"APURÍMAC":["ABANCAY","ANDAHUAYLAS","ANTABAMBA","AYMARAES","CHINCHEROS","COTABAMBAS","GRAU"],"AREQUIPA":["AREQUIPA","CAMANÁ","CARAVELÍ","CASTILLA","CAYLLOMA","CONDESUYOS","ISLAY","LA UNIÓN"],"AYACUCHO":["CANGALLO","HUAMANGA","HUANCA SANCOS","HUANTA","LA MAR","LUCANAS","PARINACOCHAS","PÁUCAR DEL SARA SARA","SUCRE","VÍCTOR FAJARDO","VILCASHUAMÁN"],"CAJAMARCA":["CAJABAMBA","CAJAMARCA","CELENDÍN","CHOTA","CONTUMAZÁ","CUTERVO","HUALGAYOC","JAÉN","SAN IGNACIO","SAN MARCOS","SAN MIGUEL","SAN PABLO","SANTA CRUZ"],"CALLAO":["CALLAO"],"CUSCO":["ACOMAYO","ANTA","CALCA","CANAS","CANCHIS","CHUMBIVILCAS","CUSCO","ESPINAR","LA CONVENCIÓN","PARURO","PAUCARTAMBO","QUISPICANCHI","URUBAMBA"],"HUANCAVELICA":["ACOBAMBA","ANGARAES","CASTROVIRREYNA","CHURCAMPA","HUANCAVELICA","HUAYTARÁ","TAYACAJA"],"HUÁNUCO":["AMBO","DOS DE MAYO","HUACAYBAMBA","HUAMALÍES","HUÁNUCO","LAURICOCHA","LEONCIO PRADO","MARAÑÓN","PACHITEA","PUERTO INCA","YAROWILCA"],"ICA":["CHINCHA","ICA","NASCA","PALPA","PISCO"],"JUNÍN":["CHANCHAMAYO","CHUPACA","CONCEPCIÓN","HUANCAYO","JAUJA","JUNÍN","SATIPO","TARMA","YAULI"],"LA LIBERTAD":["ASCOPE","BOLÍVAR","CHEPÉN","GRAN CHIMÚ","JULCÁN","OTUZCO","PACASMAYO","PATAZ","SÁNCHEZ CARRIÓN","SANTIAGO DE CHUCO","TRUJILLO","VIRÚ"],"LAMBAYEQUE":["CHICLAYO","FERREÑAFE","LAMBAYEQUE"],"LIMA":["BARRANCA","CAJATAMBO","CANTA","CAÑETE","HUARAL","HUAROCHIRÍ","HUAURA","LIMA","OYÓN","YAUYOS"],"LORETO":["ALTO AMAZONAS","DATEM DEL MARAÑÓN","LORETO","MARISCAL RAMÓN CASTILLA","MAYNAS","PUTUMAYO","REQUENA","UCAYALI"],"MADRE DE DIOS":["MANU","TAHUAMANU","TAMBOPATA"],"MOQUEGUA":["GENERAL SÁNCHEZ CERRO","ILO","MARISCAL NIETO"],"PASCO":["DANIEL ALCIDES CARRIÓN","OXAPAMPA","PASCO"],"PIURA":["AYABACA","HUANCABAMBA","MORROPÓN","PAITA","PIURA","SECHURA","SULLANA","TALARA"],"PUNO":["AZÁNGARO","CARABAYA","CHUCUITO","EL COLLAO","HUANCANÉ","LAMPA","MELGAR","MOHO","PUNO","SAN ANTONIO DE PUTINA","SAN ROMÁN","SANDIA","YUNGUYO"],"SAN MARTÍN":["BELLAVISTA","EL DORADO","HUALLAGA","LAMAS","MARISCAL CÁCERES","MOYOBAMBA","PICOTA","RIOJA","SAN MARTÍN","TOCACHE"],"TACNA":["CANDARAVE","JORGE BASADRE","TACNA","TARATA"],"TUMBES":["CONTRALMIRANTE VILLAR","TUMBES","ZARUMILLA"],"UCAYALI":["ATALAYA","CORONEL PORTILLO","PADRE ABAD","PURÚS"]});
 const ATH_CAMPOS_SOLDADURA=['departamento','provincia','edad'];
@@ -1186,20 +1194,20 @@ document.getElementById('especialidadListaATH').addEventListener('click', e => {
 
 // ATH usa la MISMA fuente de Observados que Operaciones:
 // agenda de entrevista técnica y entrevistas efectivamente realizadas.
-// null = todavía no se pudo consultar; Set = candidatos observados.
+// null = todavía no se pudo consultar; Map = ID candidato → motivo registrado.
 let observadosOperacionesATH = null;
 
 function leerMarcaEntrevistaNoRealizadaATH(agenda) {
   const marca = '[[DIMARZA_ENTREVISTA_NO_REALIZADA_V1]]';
   const texto = String(agenda?.observacion || '');
-  if (!texto.startsWith(marca)) return false;
+  if (!texto.startsWith(marca)) return '';
   const salto = texto.indexOf('\n');
-  if (salto < 0) return false;
+  if (salto < 0) return '';
   try {
     const datos = JSON.parse(texto.slice(marca.length, salto));
-    return !!String(datos?.motivo || '').trim();
+    return String(datos?.motivo || '').trim();
   } catch (_) {
-    return false;
+    return '';
   }
 }
 
@@ -1208,15 +1216,17 @@ function crearIndiceObservadosOperacionesATH(agenda, entrevistas) {
   const realizadas = new Set((entrevistas || []).map(e =>
     String(e.idCandidato ?? '').trim()
   ).filter(Boolean));
-  const observadas = new Set();
+  const observadas = new Map();
   for (const cita of (agenda || [])) {
     const id = String(cita.idCandidato ?? '').trim();
     if (!id || realizadas.has(id)) continue;
     const estado = String(cita.estadoCita || '').toUpperCase().trim();
     if (estado === 'REALIZADA') continue;
-    if (leerMarcaEntrevistaNoRealizadaATH(cita) ||
+    const motivo = leerMarcaEntrevistaNoRealizadaATH(cita);
+    if (motivo ||
         ['NO REALIZADA', 'NO_REALIZADA', 'OBSERVADO', 'OBSERVADA'].includes(estado)) {
-      observadas.add(id);
+      // Nunca presentar una observación de agenda ordinaria como motivo de inasistencia.
+      if (motivo || !observadas.has(id)) observadas.set(id, motivo || 'Motivo no registrado');
     }
   }
   return observadas;
@@ -1276,6 +1286,59 @@ function grupoCandidatoATH(candidato) {
   // Mantener visibles los restantes, incluidos CONTRATADO y HABILITADO.
   return 'PROCESO';
 }
+
+const ATH_NOMBRES_PESTANA={PROCESO:'En proceso',NO_APTO:'No apto',OBSERVADOS:'Observados'};
+function normalizarDniATH(v){
+  const s=String(v??'').trim();
+  return /^\d{1,8}$/.test(s)?s.padStart(8,'0'):s;
+}
+function coincidenciasDniLocalATH(dni){
+  return candidatos.filter(c=>normalizarDniATH(c.dni)===dni).map(c=>{
+    const grupo=grupoCandidatoATH(c),id=String(c.idCandidato??'').trim();
+    return {idCandidato:id,nombres:c.nombres,pestana:observadosOperacionesATH===null?'Por verificar':ATH_NOMBRES_PESTANA[grupo],motivo:observadosOperacionesATH?.get(id)||''};
+  });
+}
+function textoDniRegistradoATH(coincidencias){
+  return 'El trabajador ya está registrado.\n'+coincidencias.map(c=>
+    [String(c.nombres||'').trim(),String(c.idCandidato||'').trim()].filter(Boolean).join(' · ')+
+    ' — Pestaña: '+c.pestana+(c.motivo?' — Motivo: '+c.motivo:'')
+  ).join('\n')+'\nNo se permite volver a registrar este DNI.';
+}
+function mostrarAlertaDniATH(coincidencias){
+  const alerta=document.getElementById('alertaDniATH');
+  alerta.hidden=!coincidencias.length;
+  alerta.textContent=coincidencias.length?textoDniRegistradoATH(coincidencias):'';
+  document.getElementById('dni').setAttribute('aria-invalid',String(!!coincidencias.length));
+}
+function actualizarAlertaDniLocalATH(){
+  const dni=document.getElementById('dni').value.trim();
+  const coincidencias=/^\d{8}$/.test(dni)?coincidenciasDniLocalATH(dni):[];
+  mostrarAlertaDniATH(coincidencias);
+  return coincidencias;
+}
+async function consultarDniServidorATH(dni){
+  if(consultaDniATH?.dni===dni)return consultaDniATH.promesa;
+  const promesa=CN.call('verificarDniATH',{dni}).then(r=>{
+    if(!Array.isArray(r.coincidencias))throw Error('No se pudo verificar el DNI.');
+    return r.coincidencias;
+  });
+  consultaDniATH={dni,promesa};
+  try{return await promesa;}finally{if(consultaDniATH?.promesa===promesa)consultaDniATH=null;}
+}
+document.getElementById('dni').addEventListener('input',()=>{
+  revisionDniATH++;
+  actualizarAlertaDniLocalATH();
+});
+document.getElementById('dni').addEventListener('blur',async()=>{
+  const dni=document.getElementById('dni').value.trim(),rev=++revisionDniATH;
+  if(!/^\d{8}$/.test(dni)||!dniUnicoATHDisponible)return;
+  const locales=coincidenciasDniLocalATH(dni);
+  if(locales.length&&observadosOperacionesATH!==null)return;
+  try{
+    const coincidencias=await consultarDniServidorATH(dni);
+    if(rev===revisionDniATH&&document.getElementById('dni').value.trim()===dni)mostrarAlertaDniATH(coincidencias);
+  }catch(error){console.error('ATH: verificación de DNI:',error);}
+});
 
 function renderizarCandidatosATH() {
   const tbody = document.getElementById('tablaCandidatos');
@@ -1384,6 +1447,7 @@ async function cargarRequerimientos() {
 
 
     datosAthSoldaduraDisponible=resultado.datosAthSoldaduraDisponible===true;
+    dniUnicoATHDisponible=resultado.dniUnicoATHDisponible===true;
     requerimientos =
       (
         resultado.requerimientos
@@ -1640,6 +1704,15 @@ async function registrarCandidato(
 
 
   try {
+    const dni=document.getElementById('dni').value.trim();
+    if(!/^\d{8}$/.test(dni))throw Error('DNI debe tener 8 dígitos.');
+    boton.textContent='Verificando DNI...';
+    let coincidencias=coincidenciasDniLocalATH(dni);
+    if(dniUnicoATHDisponible)coincidencias=await consultarDniServidorATH(dni);
+    else if(!candidatosAthCargados)throw Error('Espere a que termine de cargar la lista de candidatos antes de registrar.');
+    if(document.getElementById('dni').value.trim()!==dni)throw Error('El DNI cambió durante la verificación. Vuelva a registrar.');
+    mostrarAlertaDniATH(coincidencias);
+    if(coincidencias.length)throw Error(textoDniRegistradoATH(coincidencias));
 
     const cvInput =
       document.getElementById(
@@ -1688,6 +1761,8 @@ async function registrarCandidato(
       ]);
 
 
+    if(document.getElementById('dni').value.trim()!==dni)throw Error('El DNI cambió durante la carga. Vuelva a registrar.');
+
     boton.textContent =
       'Registrando candidato...';
 
@@ -1712,11 +1787,7 @@ async function registrarCandidato(
           .value,
 
       dni:
-        document
-          .getElementById(
-            'dni'
-          )
-          .value,
+        dni,
 
       telefono:
         document
@@ -1811,6 +1882,8 @@ async function registrarCandidato(
       )
       .reset();
     athMostrarDatosSoldadura('');
+    revisionDniATH++;
+    mostrarAlertaDniATH([]);
 
     document
       .getElementById(
@@ -1990,6 +2063,7 @@ async function cargarCandidatos() {
 
     candidatos =
       resultado.candidatos || [];
+    candidatosAthCargados=true;
 
 
     actualizarKPIs();
@@ -1999,6 +2073,7 @@ async function cargarCandidatos() {
     await sincronizarObservadosOperacionesATH();
 
     renderizarCandidatosATH();
+    actualizarAlertaDniLocalATH();
 
   } catch (error) {
 
@@ -2035,8 +2110,9 @@ function mostrarFechaRegistroATH(valor) {
 
 function crearFilaCandidato(c) {
 
+  const idObservado = String(c.idCandidato || '').trim();
   const observadaEnEntrevista =
-    observadosOperacionesATH?.has(String(c.idCandidato || '').trim()) || false;
+    observadosOperacionesATH?.has(idObservado) || false;
   const estado = observadaEnEntrevista
     ? 'OBSERVADO'
     : String(c.estadoGeneral || '').toUpperCase();
@@ -2138,6 +2214,7 @@ function crearFilaCandidato(c) {
         >
           ${escapar(etiquetaEstado)}
         </span>
+        ${observadaEnEntrevista ? '<span class="motivo-observado-ath"><strong>Motivo:</strong> '+escapar(observadosOperacionesATH.get(idObservado))+'</span>' : ''}
 
       </td>
 
