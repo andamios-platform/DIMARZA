@@ -6,6 +6,7 @@ const modo='visualizacion';
 const roles=vista==='solicitudes'?['RESIDENTE']:['RESIDENTE','SUPERVISOR'];
 const titulos={solicitudes:['Requerimientos de ascenso — Andamios','Solicitar y dar seguimiento a los ascensos internos'],evaluacion:['Evaluación de ascenso — Andamios','Agenda y evaluación técnica del trabajador']};
 const estadoEval=['PENDIENTE DE EVALUACION','PROGRAMADA','NO SE REALIZO'];
+let cvEnabled=false,cvObjectUrl='',cvLoadSerial=0,requestSending=false;
 let rol='',solicitudes=[],personal=[],supervisores=[],seleccion=null,actual=null,decisionAccion='',filtro='todos',cargando=false;
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
@@ -31,6 +32,9 @@ function render(){
   $('thead').innerHTML='<tr>'+['Trabajador','Cargo actual','Solicitud','Agenda / Evaluación','Resultado','Estado','Acción'].map(s=>'<th>'+s+'</th>').join('')+'</tr>';
   $('tbody').innerHTML=rows.length?rows.map(r=>{
     let actions=pdfLink(r.pdf);
+    if(cvEnabled&&r.tieneCv)actions+=btn('Ver CV','verCv',r.id);
+    if(cvEnabled&&vista==='solicitudes'&&rol==='RESIDENTE'&&estadoEval.includes(r.estado))actions+=btn(r.tieneCv?'Reemplazar CV':'Subir CV','adjuntarCv',r.id);
+    if(cvEnabled&&!r.tieneCv&&vista==='evaluacion')actions+='<span class="subtle">Sin CV</span> ';
     if(vista==='evaluacion'&&rol==='SUPERVISOR'&&estadoEval.includes(r.estado)){
       actions+=btn(r.estado==='PROGRAMADA'?'Reprogramar':'Programar','agenda',r.id);
       if(r.estado==='PROGRAMADA')actions+=btn('Evaluar','evaluar',r.id,'primary')+btn('No se realizó','noRealizada',r.id);
@@ -62,6 +66,33 @@ function selectPersonal(dni){
   $('employeeSummary').hidden=false;$('create').disabled=false;
 }
 function clearPersonal(){seleccion=null;$('create').disabled=true;$('employeeSummary').hidden=true;}
+const CV_MAX=8*1024*1024;
+function leerCv(file){
+  if(!file)return Promise.resolve(null);
+  if(!/\.pdf$/i.test(file.name)||(file.type&&file.type!=='application/pdf'))return Promise.reject(Error('Seleccione un archivo PDF.'));
+  if(!file.size||file.size>CV_MAX)return Promise.reject(Error('El CV debe pesar máximo 8 MB.'));
+  return new Promise((resolve,reject)=>{const fr=new FileReader();fr.onerror=()=>reject(Error('No se pudo leer el archivo.'));fr.onload=()=>{const base64=String(fr.result||'').split(',')[1];if(!base64||!base64.startsWith('JVBERi0')){reject(Error('El archivo no es un PDF válido.'));return;}resolve({nombre:file.name,mimeType:'application/pdf',base64});};fr.readAsDataURL(file);});
+}
+function openCvUpload(r){
+  if(!cvEnabled||rol!=='RESIDENTE'||!estadoEval.includes(r.estado))return;
+  actual=r;$('cvUploadForm').reset();$('cvUploadTitle').textContent=r.tieneCv?'Reemplazar CV':'Adjuntar CV';$('cvUploadPerson').textContent=r.nombres+' · '+r.cargoActual;setStatus($('cvUploadError'),'');$('cvUpload').showModal();
+}
+function releaseCv(){
+  cvLoadSerial++;$('cvFrame').src='about:blank';$('cvFrame').hidden=true;$('cvDownload').hidden=true;$('cvDownload').removeAttribute('href');
+  if(cvObjectUrl){URL.revokeObjectURL(cvObjectUrl);cvObjectUrl='';}
+}
+async function openCvViewer(r){
+  if(!cvEnabled||!r.tieneCv)return;
+  releaseCv();const serial=cvLoadSerial;
+  $('cvViewerPerson').textContent=r.nombres;$('cvViewStatus').hidden=false;$('cvViewStatus').textContent='Cargando CV…';$('cvViewer').showModal();
+  try{
+    const data=await api('ascVerCv',{id:r.id});
+    if(serial!==cvLoadSerial||!$('cvViewer').open)return;
+    const binary=atob(data.base64),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+    cvObjectUrl=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+    $('cvFrame').src=cvObjectUrl;$('cvFrame').hidden=false;$('cvDownload').href=cvObjectUrl;$('cvDownload').download=data.nombre||'CV.pdf';$('cvDownload').hidden=false;$('cvViewStatus').hidden=true;
+  }catch(e){if(serial===cvLoadSerial&&$('cvViewer').open)$('cvViewStatus').textContent=e.message;}
+}
 function openAgenda(r){
   actual=r;$('agendaForm').reset();$('agendaTitle').textContent=r.estado==='PROGRAMADA'?'Reprogramar evaluación':'Programar evaluación';$('agendaPerson').textContent=r.nombres+' · '+r.cargoActual;
   $('agendaFecha').value=r.fechaAgenda||fechaHoy();$('agendaHora').value=r.horaAgenda||'';$('agendaModalidad').value=r.modalidad||'';$('agendaLugar').value=r.lugar||'';$('agendaObs').value=r.observacionAgenda||'';
@@ -82,6 +113,7 @@ function unitTable(){return '<div class="tablewrap"><table class="unit-table"><t
 const yrs=Array.from({length:20},(_,i)=>(i+1)+' '+(i===0?'AÑO':'AÑOS')).concat('MAS DE 20 AÑOS');
 const months=Array.from({length:11},(_,i)=>(i+1)+' '+(i===0?'MES':'MESES'));
 function openEval(r){
+  $('evalCvButton').hidden=!cvEnabled||!r.tieneCv;
   actual=r;$('evaluationPerson').textContent=r.nombres+' · '+r.dni+' · '+r.cargoActual;
   $('evalBody').innerHTML=
   section('1. Datos generales',grid(field('Fecha de entrevista','eFecha',{type:'date',required:true})+field('Modalidad','eModalidad',{select:['PRESENCIAL','VIRTUAL'],required:true})+field('Lugar / enlace','eLugar',{required:true,max:500})+field('Entrevistador','eEntrevistador',{readonly:true})+field('Grado académico','eGrado',{select:['SECUNDARIA INCOMPLETA','SECUNDARIA COMPLETA','TECNICO INCOMPLETO','TECNICO','UNIVERSITARIO INCOMPLETO','BACHILLER','TITULADO','COLEGIADO']})+field('Estudios','eEstudios')+field('Residencia actual (opcional)','eResidencia')+field('Teléfono (opcional)','eTelefono',{max:30})))+
@@ -109,7 +141,27 @@ async function mutate(form,action,payload,dialog,error,success){
   catch(e){if(error)setStatus(error,e.message);else msg(e.message,'error');return false;}
   finally{buttons.forEach(b=>b.disabled=false);if(dialog)delete dialog.dataset.saving;}
 }
-$('requestForm').addEventListener('submit',async e=>{e.preventDefault();if(!seleccion)return;const saved=await mutate(e.currentTarget,'ascCrear',{dni:seleccion.dni,motivo:$('motivo').value},null,null,'Solicitud registrada. El supervisor ya puede programar la evaluación.');if(saved){$('requestForm').reset();renderPersonal();}});
+$('requestForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!seleccion||requestSending)return;requestSending=true;
+  const form=e.currentTarget;
+  const dni=seleccion.dni,motivo=$('motivo').value,file=cvEnabled?$('requestCv').files[0]:null;
+  const controls=[$('employeeCargo'),$('employeeName'),$('motivo'),$('requestCv')],previous=controls.map(x=>x.disabled);controls.forEach(x=>x.disabled=true);$('create').disabled=true;
+  let saved=false;
+  try{
+    const archivoCv=await leerCv(file);
+    saved=await mutate(form,'ascCrear',{dni,motivo,...(archivoCv?{archivoCv}:{})},null,null,'Solicitud registrada. El supervisor ya puede programar la evaluación.');
+  }catch(error){msg(error.message,'error');}
+  finally{controls.forEach((x,i)=>x.disabled=previous[i]);requestSending=false;if(saved){$('requestForm').reset();renderPersonal();}else $('create').disabled=!seleccion;}
+});
+$('cvUploadForm').addEventListener('submit',async e=>{
+  e.preventDefault();const dialog=$('cvUpload');if(dialog.dataset.saving)return;
+  dialog.dataset.saving='true';const form=e.currentTarget,r=actual,file=$('cvUploadFile').files[0],button=form.querySelector('[type="submit"]');button.disabled=true;$('cvUploadFile').disabled=true;
+  try{const archivoCv=await leerCv(file);if(!archivoCv)throw Error('Seleccione un CV en PDF.');await mutate(form,'ascAdjuntarCv',{id:r.id,estadoEsperado:r.estado,archivoCv},dialog,$('cvUploadError'),'CV guardado. El supervisor ya puede consultarlo.');}
+  catch(error){setStatus($('cvUploadError'),error.message);}
+  finally{delete dialog.dataset.saving;button.disabled=false;$('cvUploadFile').disabled=false;}
+});
+$('cvViewer').addEventListener('close',releaseCv);
+$('evalCvButton').addEventListener('click',()=>{if(actual)openCvViewer(actual);});
 $('agendaForm').addEventListener('submit',e=>{e.preventDefault();mutate(e.currentTarget,'ascProgramar',{id:actual.id,estadoEsperado:actual.estado,fecha:$('agendaFecha').value,hora:$('agendaHora').value,modalidad:$('agendaModalidad').value,entrevistador:$('agendaEntrevistador').value,lugar:$('agendaLugar').value,observacion:$('agendaObs').value},$('agenda'),$('agendaError'),'Agenda guardada.');});
 $('decisionForm').addEventListener('submit',e=>{e.preventDefault();if(decisionAccion!=='noRealizada')return;mutate(e.currentTarget,'ascNoRealizada',{id:actual.id,estadoEsperado:actual.estado,observacion:$('decisionObs').value},$('decision'),$('decisionError'),'Entrevista no realizada registrada.');});
 $('evalForm').addEventListener('submit',e=>{e.preventDefault();if(!calcular())return;const data=collectEval();if(!confirm(data.resultado==='APTO'?'¿Guardar evaluación APTO?':'¿Guardar evaluación NO APTO y cerrar la solicitud?'))return;mutate(e.currentTarget,'ascEvaluar',{id:actual.id,estadoEsperado:actual.estado,evaluacion:data},$('evaluation'),$('evalError'),data.resultado==='APTO'?'Evaluación APTO guardada. PDF disponible.':'Evaluación NO APTO guardada.');});
@@ -117,7 +169,7 @@ $('employeeCargo').addEventListener('change',renderPersonal);
 $('employeeName').addEventListener('change',()=>selectPersonal($('employeeName').value));
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b){filtro=b.dataset.filter;render();}});
 $('search').addEventListener('input',render);$('refresh').addEventListener('click',()=>load());
-$('tbody').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const r=solicitudes.find(x=>x.id===b.dataset.id);if(!r)return;const a=b.dataset.act;if(a==='agenda')openAgenda(r);else if(a==='evaluar')openEval(r);else openDecision(r,a);});
+$('tbody').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const r=solicitudes.find(x=>x.id===b.dataset.id);if(!r)return;const a=b.dataset.act;if(a==='agenda')openAgenda(r);else if(a==='evaluar')openEval(r);else if(a==='verCv')openCvViewer(r);else if(a==='adjuntarCv')openCvUpload(r);else openDecision(r,a);});
 $('calc').addEventListener('click',calcular);
 function closeEval(){if(!$('evaluation').dataset.saving&&confirm('¿Cerrar la evaluación sin guardar los cambios?'))$('evaluation').close();}
 $('closeEval').addEventListener('click',closeEval);
@@ -128,10 +180,11 @@ document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',
     if(vistaParam==='ath')throw Error('La gestión de ascensos por ATH todavía no está habilitada.');
     const s=CN.sesion(modo);if(!s.token||!roles.includes(s.rol))throw Error('Ingrese con el perfil autorizado desde '+'Visualización.');
     const r=await api('ascValidar');
-    if(r.version!==2)throw Error('Actualice el Apps Script a la versión de ascensos sin derivación.');
+    if(![2,3].includes(r.version))throw Error('Actualice el Apps Script de Ascensos.');
+    cvEnabled=r.version===3;
     if(r.rol!==s.rol||!roles.includes(r.rol))throw Error('Perfil no autorizado.');
     rol=r.rol;filtro=vista==='evaluacion'&&rol==='SUPERVISOR'?'evaluacion':'todos';
-    if(vista==='solicitudes'){const p=await api('ascPersonal');personal=p.personal;cargarCargosPersonal();$('request').hidden=false;}
+    if(vista==='solicitudes'){const p=await api('ascPersonal');personal=p.personal;cargarCargosPersonal();$('requestCvField').hidden=!cvEnabled;$('requestCv').disabled=!cvEnabled;$('cvPending').hidden=cvEnabled;$('request').hidden=false;}
     if(vista==='evaluacion'&&rol==='SUPERVISOR'){const q=await api('ascEntrevistadores');supervisores=q.entrevistadores;}
     if(await load())$('app').hidden=false;
   }catch(e){msg(e.message==='Acción no válida.'?'Módulo preparado. Falta desplegar la actualización de Apps Script de Ascensos.':e.message,'error');}
