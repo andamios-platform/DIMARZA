@@ -29,6 +29,135 @@ let agendaSeleccionada = null;
 let candidatoEntrevista = null;
 let agendaEntrevistaActual = null;
 
+// Borrador por candidato/requerimiento, únicamente dentro de esta pestaña.
+const OPS_BORRADOR_PREFIJO = 'dimarzaOpsBorradorF11:v1:';
+let opsBorradorModificado = false;
+let opsEnvioPendiente = false;
+let opsGuardandoEntrevista = false;
+let opsGuardadoConfirmado = false;
+
+function opsClaveBorrador(){
+  if(!candidatoEntrevista) return '';
+  return OPS_BORRADOR_PREFIJO+String(candidatoEntrevista.idCandidato)+':'+String(candidatoEntrevista.idRequerimiento);
+}
+function opsHuellaAgenda(){
+  const a=agendaEntrevistaActual||{};
+  return JSON.stringify([a.idAgenda,a.fechaProgramada,a.horaProgramada,a.entrevistador,a.modalidad,a.lugarEnlace]);
+}
+function opsEstadoBorrador(mensaje, tipo='info'){
+  const n=document.getElementById('estadoBorradorOps');
+  if(!n)return;
+  n.textContent=mensaje;
+  n.style.color=tipo==='error'?'#a32920':tipo==='ok'?'#136b4c':'#40556b';
+}
+function opsCamposBorrador(){
+  const form=document.getElementById('formEntrevistaOperaciones');
+  if(!form)return [];
+  const omitir=new Set(['entrevistaTelefono','entrevistaResidencia','entrevistaPuestoPostula','promedioEntrevista','criterioEntrevista']);
+  return [...form.querySelectorAll('input,select,textarea')].flatMap(el=>{
+    if(el.type==='file'||el.type==='hidden'||el.readOnly||omitir.has(el.id))return [];
+    let key=el.id?'id:'+el.id:'';
+    const q=el.closest('.pregunta-entrevista'),u=el.closest('.fila-unidad-entrevista');
+    if(!key&&q)key='preg:'+q.dataset.seccion+':'+q.dataset.codigo;
+    if(!key&&u)key='unidad:'+u.dataset.unidad+':'+el.className;
+    if(!key&&el.type==='checkbox')key='check:'+el.className+':'+el.value;
+    return key?[{key,el}]:[];
+  });
+}
+function opsGuardarBorrador(){
+  const clave=opsClaveBorrador();
+  if(!clave||opsGuardadoConfirmado||(!opsBorradorModificado&&!opsEnvioPendiente))return true;
+  try{
+    const campos=Object.fromEntries(opsCamposBorrador().map(({key,el})=>[key,el.type==='checkbox'?el.checked:el.value]));
+    sessionStorage.setItem(clave,JSON.stringify({version:1,agenda:opsHuellaAgenda(),campos,pendiente:opsEnvioPendiente,fecha:Date.now()}));
+    opsEstadoBorrador(opsEnvioPendiente?'Respuestas conservadas. Guardado definitivo por confirmar.':'Borrador guardado en esta pestaña · '+new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'}),'ok');
+    return true;
+  }catch(e){
+    opsEstadoBorrador('No se pudo conservar el borrador. No cierre ni recargue esta página.','error');
+    return false;
+  }
+}
+function opsRestaurarBorrador(){
+  opsBorradorModificado=false;opsEnvioPendiente=false;opsGuardadoConfirmado=false;
+  opsEstadoBorrador('Las respuestas se conservan automáticamente en esta pestaña.');
+  const clave=opsClaveBorrador();
+  if(!clave)return;
+  let d;
+  try{d=JSON.parse(sessionStorage.getItem(clave)||'null');}catch(e){opsEstadoBorrador('No se pudo leer el borrador de esta pestaña.','error');return;}
+  if(!d||d.version!==1||!d.campos||typeof d.campos!=='object')return;
+  // Una reprogramación conserva respuestas técnicas, pero utiliza los datos nuevos de la cita.
+  const agendaIds=new Set(['entrevistaFecha','entrevistaModalidad','entrevistaLugar','entrevistaEntrevistador']);
+  for(const {key,el} of opsCamposBorrador()){
+    if(d.agenda!==opsHuellaAgenda()&&agendaIds.has(el.id))continue;
+    if(!Object.prototype.hasOwnProperty.call(d.campos,key))continue;
+    const v=d.campos[key];
+    if(el.type==='checkbox'){el.checked=v===true;continue;}
+    if(typeof v!=='string')continue;
+    if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===v))continue;
+    el.value=v;
+  }
+  actualizarAccidenteEntrevista();
+  actualizarDisponibilidadEntrevista();
+  actualizarTipoPretension();
+  actualizarMotivoRetiro();
+  const cargo=document.getElementById('entrevistaPuestoClasifica');
+  const vals=['valoracionSeguridad','valoracionExperiencia','valoracionTecnica'].map(k=>Number(document.getElementById(k).value));
+  if(vals.every(v=>Number.isInteger(v)&&v>=1&&v<=5)){
+    calcularResultadoEntrevista();
+    const guardado=d.campos['id:entrevistaPuestoClasifica'];
+    if(guardado&&[...cargo.options].some(o=>o.value===guardado))cargo.value=guardado;
+  }
+  opsBorradorModificado=true;
+  opsEnvioPendiente=d.pendiente===true;
+  opsEstadoBorrador(opsEnvioPendiente?'Borrador recuperado. Antes de repetir el envío se verificará la entrevista en el servidor.':'Borrador recuperado. Puede continuar la entrevista.','ok');
+}
+function opsEliminarBorrador(){
+  const clave=opsClaveBorrador();
+  if(clave){try{sessionStorage.removeItem(clave);}catch(e){console.warn('No se pudo eliminar el borrador confirmado.');}}
+  opsBorradorModificado=false;opsEnvioPendiente=false;
+}
+// Si se cierra esta pestaña, el almacenamiento de sesión deja de estar disponible.
+window.addEventListener('beforeunload',e=>{
+  let hay=opsBorradorModificado||opsGuardandoEntrevista;
+  try{for(let i=0;!hay&&i<sessionStorage.length;i++)hay=String(sessionStorage.key(i)).startsWith(OPS_BORRADOR_PREFIJO);}catch(_){}
+  if(hay){e.preventDefault();e.returnValue='';}
+});
+
+// Confirmar usando las filas reales, jamás sólo la ausencia en la lista de pendientes.
+async function opsConsultarGuardado(payload, idEsperado=''){
+  const r=await CN.call('listarEntrevistasOperaciones');
+  if(!Array.isArray(r.entrevistas))throw Error('No se pudo verificar la tabla de entrevistas.');
+  const coincidencias=r.entrevistas.filter(x=>String(x.idCandidato)===String(payload.idCandidato));
+  if(!coincidencias.length)return {estado:'SIN_REGISTRO'};
+  const exactas=coincidencias.filter(x=>String(x.idRequerimiento)===String(payload.idRequerimiento));
+  if(coincidencias.length!==1||exactas.length!==1||!exactas[0].idEntrevista)return {estado:'INCOMPLETO',motivo:'Existe una entrevista que debe revisar el administrador.'};
+  const ficha=exactas[0];
+  if((idEsperado&&String(ficha.idEntrevista)!==String(idEsperado))||String(ficha.resultado)!==String(payload.resultado))
+    return {estado:'INCOMPLETO',motivo:'La entrevista existente no coincide con el envío. No vuelva a registrarla.',ficha};
+  const [a,c]=await Promise.all([
+    CN.call('listarAgendaEntrevistas'),
+    CN.call('listarCandidatosRequerimiento',{idRequerimiento:payload.idRequerimiento})
+  ]);
+  if(!Array.isArray(a.agenda)||!Array.isArray(c.candidatos))throw Error('No se pudo verificar la agenda y etapa del candidato.');
+  const cita=a.agenda.find(x=>String(x.idCandidato)===String(payload.idCandidato)&&String(x.idRequerimiento)===String(payload.idRequerimiento));
+  const candidato=c.candidatos.find(x=>String(x.idCandidato)===String(payload.idCandidato)&&String(x.idRequerimiento)===String(payload.idRequerimiento));
+  const derivado=candidato&&candidato.areaActual&&String(candidato.areaActual).toUpperCase()!=='OPERACIONES';
+  const etapaOk=payload.resultado==='NO APTO'?candidato&&String(candidato.estadoGeneral).toUpperCase()==='NO APTO':derivado;
+  if(!cita||String(cita.estadoCita).toUpperCase()!=='REALIZADA'||!etapaOk)
+    return {estado:'INCOMPLETO',motivo:'La ficha existe pero falta actualizar la agenda o el proceso. Avise al administrador; no repita la entrevista.',ficha};
+  return {estado:'CONFIRMADO',ficha};
+}
+
+async function opsConfirmarGuardado(payload,idEsperado){
+  let ultima;
+  for(let i=0;i<3;i++){
+    try{ultima=await opsConsultarGuardado(payload,idEsperado);if(ultima.estado==='CONFIRMADO')return ultima;}
+    catch(e){ultima={estado:'NO_VERIFICADO',motivo:e.message};}
+    if(i<2)await new Promise(r=>setTimeout(r,750*(i+1)));
+  }
+  return ultima;
+}
+
 let entrevistadoresOperaciones = [];
 let vistaEntrevistasActual = 'PENDIENTES';
 let filtroEntrevistadorSeleccionado = '';
@@ -1954,6 +2083,7 @@ function convertirFechaOrden(
 function iniciarEntrevista(
   idCandidato
 ) {
+  if(opsGuardandoEntrevista)return;
 
   candidatoEntrevista =
     candidatosOperaciones.find(
@@ -2082,6 +2212,8 @@ function iniciarEntrevista(
     .classList.add(
       'visible'
     );
+
+  opsRestaurarBorrador();
 
 }
 
@@ -3223,6 +3355,7 @@ function crearModalEntrevista() {
           </section>
 
 
+          <div id="estadoBorradorOps" role="status" aria-live="polite" style="margin:12px 0;font-size:13px;color:#40556b"></div>
           <div class="acciones-modal-entrevista">
 
             <button
@@ -3264,6 +3397,10 @@ function crearModalEntrevista() {
   document.body.appendChild(
     modal
   );
+  const form=document.getElementById('formEntrevistaOperaciones');
+  const cambio=()=>{if(candidatoEntrevista&&!opsGuardadoConfirmado){opsBorradorModificado=true;opsGuardarBorrador();}};
+  form.addEventListener('input',cambio);
+  form.addEventListener('change',cambio);
 
 }
 
@@ -4215,6 +4352,7 @@ async function guardarEntrevistaOperaciones(
 ) {
 
   event.preventDefault();
+  if(opsGuardandoEntrevista)return;
 
 
   if (
@@ -4409,11 +4547,12 @@ const monto =
     return;
 
 
-  boton.disabled =
-    true;
-
-  boton.textContent =
-    'Guardando entrevista...';
+  opsGuardandoEntrevista=true;
+  opsBorradorModificado=true;
+  opsGuardarBorrador();
+  formulario.inert=true;
+  boton.disabled=true;
+  boton.textContent='Guardando entrevista...';
 
 
   try {
@@ -4501,159 +4640,53 @@ const monto =
     };
 
 
-const idCandidatoGuardado =
-  candidatoEntrevista.idCandidato;
-
-
-const respuesta =
-  await CN.fetch(
-    API_CONTRATACION,
-    {
-
-      method:
-        'POST',
-
-      headers: {
-
-        'Content-Type':
-          'text/plain;charset=utf-8'
-
-      },
-
-      body:
-        JSON.stringify(payload)
-
+    // Si hubo una respuesta perdida, consultar primero para evitar una nueva escritura.
+    let comprobacion;
+    let errorEnvio='';
+    if(opsEnvioPendiente){
+      boton.textContent='Verificando guardado anterior...';
+      comprobacion=await opsConfirmarGuardado(payload,'');
+      if(comprobacion.estado!=='SIN_REGISTRO'&&comprobacion.estado!=='CONFIRMADO'){
+        throw Error(comprobacion.motivo||'No se pudo verificar el envío anterior. Vuelva a ingresar y revise la entrevista.');
+      }
     }
-  );
-
-
-const textoRespuesta =
-  await respuesta.text();
-
-
-let datos = null;
-
-
-try {
-
-  datos =
-    JSON.parse(
-      textoRespuesta
-    );
-
-} catch (errorJSON) {
-
-  console.warn(
-    'Apps Script no devolvió JSON:',
-    textoRespuesta
-  );
-
-}
-
-
-/* =====================================================
-   RESPUESTA JSON NORMAL
-===================================================== */
-
-if (datos) {
-
-  if (!datos.ok) {
-
-    throw new Error(
-      datos.mensaje ||
-      'No se pudo guardar la entrevista.'
-    );
-
-  }
-
-
-  alert(
-    datos.mensaje +
-    '\n\n' +
-    'Entrevista: ' +
-    datos.idEntrevista +
-    '\n' +
-    'Promedio: ' +
-    datos.promedio +
-    '\n' +
-    'Criterio: ' +
-    datos.criterio
-  );
-
-
-  cerrarEntrevista();
-
-  window.location.reload();
-
-  return;
-
-}
-
-
-/* =====================================================
-   GOOGLE DEVOLVIÓ HTML EN VEZ DE JSON
-   VERIFICAMOS SI EL CANDIDATO YA SALIÓ DE OPERACIONES
-===================================================== */
-
-await new Promise(
-  resolve =>
-    setTimeout(
-      resolve,
-      800
-    )
-);
-
-
-await cargarOperaciones();
-
-
-const sigueEnOperaciones =
-  candidatosOperaciones.some(
-    candidato =>
-      String(
-        candidato.idCandidato
-      ) ===
-      String(
-        idCandidatoGuardado
-      )
-  );
-
-
-if (!sigueEnOperaciones) {
-
-  cerrarEntrevista();
-
-
-  alert(
-    'Entrevista registrada correctamente.\n\n' +
-    'El proceso del candidato fue actualizado.'
-  );
-
-
-  return;
-
-}
-
-
-throw new Error(
-  'El servidor devolvió una respuesta no válida. ' +
-  'La entrevista no pudo confirmarse.'
-);
+    if(!comprobacion||comprobacion.estado==='SIN_REGISTRO'){
+      opsEnvioPendiente=true;
+      opsGuardarBorrador();
+      boton.textContent='Guardando entrevista...';
+      let respuesta;
+      try{
+        respuesta=await CN.call('guardarEntrevistaOperaciones',payload);
+      }catch(e){errorEnvio=e.message||'Error de comunicación con el servidor.';}
+      boton.textContent='Comprobando registro...';
+      opsEstadoBorrador('Verificando entrevista, agenda y etapa en el servidor...');
+      comprobacion=await opsConfirmarGuardado(payload,respuesta?.idEntrevista||'');
+    }
+    if(comprobacion.estado!=='CONFIRMADO'){
+      if(comprobacion.estado==='INCOMPLETO')throw Error(comprobacion.motivo);
+      throw Error([errorEnvio,comprobacion.motivo,'No se pudo confirmar el registro en el servidor. Sus respuestas se conservan en esta pestaña. Puede volver a presionar Guardar para verificar antes de reenviar.'].filter(Boolean).join('\n'));
+    }
+    const f=comprobacion.ficha;
+    opsGuardadoConfirmado=true;
+    opsEliminarBorrador();
+    opsEstadoBorrador('Entrevista verificada en el servidor.','ok');
+    alert('Entrevista registrada y verificada correctamente.\n\nEntrevista: '+f.idEntrevista+
+      '\nPromedio: '+f.promedio+'\nCriterio: '+f.criterio+
+      (f.urlPdf?'\nPDF generado.':'\nATENCIÓN: el PDF aún no está disponible. Avise al administrador; no vuelva a registrar.'));
+    opsGuardandoEntrevista=false;
+    cerrarEntrevista(true);
+    await cargarOperaciones();
 
   } catch (error) {
-
-    alert(
-      error.message
-    );
-
+    const conserva=opsGuardarBorrador();
+    const msg=error.message||'Error al guardar la entrevista.';
+    opsEstadoBorrador('Guardado no confirmado. '+(conserva?'Borrador conservado en esta pestaña.':'No cierre esta página.'),'error');
+    alert(msg+'\n\n'+(conserva?'No cierre esta pestaña. Sus respuestas quedaron como borrador.':'No cierre ni recargue la página; el almacenamiento del borrador no está disponible.'));
   } finally {
-
-    boton.disabled =
-      false;
-
-    boton.textContent =
-      textoOriginal;
-
+    opsGuardandoEntrevista=false;
+    formulario.inert=false;
+    boton.disabled=false;
+    boton.textContent=textoOriginal;
   }
 
 }
@@ -4663,7 +4696,12 @@ throw new Error(
    CERRAR ENTREVISTA
 ===================================================== */
 
-function cerrarEntrevista() {
+function cerrarEntrevista(confirmado=false) {
+  if(opsGuardandoEntrevista){alert('Espere a que termine la verificación del guardado.');return;}
+  if(!confirmado&&opsBorradorModificado){
+    const conserva=opsGuardarBorrador();
+    if(!confirm(conserva?'¿Cerrar la ficha? Sus respuestas se conservarán como borrador en esta pestaña.':'No se pudo conservar el borrador. ¿Cerrar y perder las respuestas?'))return;
+  }
 
   document
     .getElementById(
@@ -4679,6 +4717,9 @@ function cerrarEntrevista() {
 
   agendaEntrevistaActual =
     null;
+  opsBorradorModificado=false;
+  opsEnvioPendiente=false;
+  opsGuardadoConfirmado=false;
 
 }
 
@@ -4869,4 +4910,5 @@ async function abrirReasignacionOps(idCandidato) {
     finally { ocupado = false; actualizarBoton(); el('cancelarReasignarOps').disabled = false; }
   };
 }
+
 
