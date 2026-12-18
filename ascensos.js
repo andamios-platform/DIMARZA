@@ -39,13 +39,28 @@ function render(){
   }).join(''):'<tr><td colspan="7" style="padding:28px;text-align:center;color:#607184">No hay solicitudes en esta vista.</td></tr>';
 }
 async function load(quiet=false){if(cargando)return;cargando=true;try{if(!quiet)msg('Cargando solicitudes…');const r=await api('ascListar');if(r.rol!==rol)throw Error('La sesión cambió. Vuelva a ingresar.');solicitudes=r.solicitudes;render();if(!quiet)msg('');return true;}catch(e){$('app').hidden=true;msg(e.message,'error');return false;}finally{cargando=false;}}
-function renderPersonal(){
-  const q=norm($('employeeSearch').value.trim());const box=$('employeeResults');
-  if(q.length<2){box.hidden=true;return;}
-  const found=personal.filter(x=>norm(x.nombres+' '+x.dni+' '+x.cargoActual).includes(q)).slice(0,40);
-  box.innerHTML=found.length?found.map(x=>'<button type="button" data-dni="'+esc(x.dni)+'">'+esc(x.nombres)+'<div class="subtle">'+esc(x.dni)+' · '+esc(x.cargoActual)+' · '+esc(x.empresa)+'</div></button>').join(''):'<div style="padding:12px">No se encontraron andamieros activos.</div>';box.hidden=false;
+function cargarCargosPersonal(){
+  const cargos=[...new Set(personal.map(x=>String(x.cargoActual||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+  $('employeeCargo').innerHTML='<option value="">Seleccione el cargo</option>'+cargos.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
+  $('employeeCargo').disabled=!cargos.length;
+  renderPersonal();
 }
-function selectPersonal(dni){seleccion=personal.find(x=>x.dni===dni)||null;if(!seleccion)return;$('employeeSearch').value=seleccion.nombres;$('employeeResults').hidden=true;$('employeeSummary').innerHTML='<strong>'+esc(seleccion.nombres)+'</strong><div class="subtle">DNI: '+esc(seleccion.dni)+' · '+esc(seleccion.cargoActual)+' · '+esc(seleccion.empresa)+' · Ingreso: '+esc(seleccion.fechaIngreso||'—')+'</div>';$('employeeSummary').hidden=false;$('create').disabled=false;}
+function renderPersonal(){
+  const cargo=$('employeeCargo').value,nombres=$('employeeName');
+  clearPersonal();
+  const found=personal.filter(x=>cargo&&String(x.cargoActual||'').trim()===cargo).sort((a,b)=>String(a.nombres).localeCompare(String(b.nombres),'es')||String(a.dni).localeCompare(String(b.dni)));
+  nombres.innerHTML='<option value="">'+(cargo?(found.length?'Seleccione al trabajador':'No hay trabajadores activos'):'Primero seleccione el cargo')+'</option>'+found.map(x=>'<option value="'+esc(x.dni)+'">'+esc(x.nombres)+' — DNI '+esc(x.dni)+'</option>').join('');
+  nombres.disabled=!found.length;
+}
+function selectPersonal(dni){
+  clearPersonal();
+  if(!dni)return;
+  const cargo=$('employeeCargo').value;
+  seleccion=personal.find(x=>String(x.dni)===String(dni)&&String(x.cargoActual||'').trim()===cargo)||null;
+  if(!seleccion)return;
+  $('employeeSummary').innerHTML='<strong>'+esc(seleccion.nombres)+'</strong><div class="subtle">DNI: '+esc(seleccion.dni)+' · '+esc(seleccion.cargoActual)+' · '+esc(seleccion.empresa)+' · Ingreso: '+esc(seleccion.fechaIngreso||'—')+'</div>';
+  $('employeeSummary').hidden=false;$('create').disabled=false;
+}
 function clearPersonal(){seleccion=null;$('create').disabled=true;$('employeeSummary').hidden=true;}
 function openAgenda(r){
   actual=r;$('agendaForm').reset();$('agendaTitle').textContent=r.estado==='PROGRAMADA'?'Reprogramar evaluación':'Programar evaluación';$('agendaPerson').textContent=r.nombres+' · '+r.cargoActual;
@@ -94,12 +109,12 @@ async function mutate(form,action,payload,dialog,error,success){
   catch(e){if(error)setStatus(error,e.message);else msg(e.message,'error');return false;}
   finally{buttons.forEach(b=>b.disabled=false);if(dialog)delete dialog.dataset.saving;}
 }
-$('requestForm').addEventListener('submit',async e=>{e.preventDefault();if(!seleccion)return;const saved=await mutate(e.currentTarget,'ascCrear',{dni:seleccion.dni,motivo:$('motivo').value},null,null,'Solicitud registrada. El supervisor ya puede programar la evaluación.');if(saved){$('requestForm').reset();clearPersonal();}});
+$('requestForm').addEventListener('submit',async e=>{e.preventDefault();if(!seleccion)return;const saved=await mutate(e.currentTarget,'ascCrear',{dni:seleccion.dni,motivo:$('motivo').value},null,null,'Solicitud registrada. El supervisor ya puede programar la evaluación.');if(saved){$('requestForm').reset();renderPersonal();}});
 $('agendaForm').addEventListener('submit',e=>{e.preventDefault();mutate(e.currentTarget,'ascProgramar',{id:actual.id,estadoEsperado:actual.estado,fecha:$('agendaFecha').value,hora:$('agendaHora').value,modalidad:$('agendaModalidad').value,entrevistador:$('agendaEntrevistador').value,lugar:$('agendaLugar').value,observacion:$('agendaObs').value},$('agenda'),$('agendaError'),'Agenda guardada.');});
 $('decisionForm').addEventListener('submit',e=>{e.preventDefault();if(decisionAccion!=='noRealizada')return;mutate(e.currentTarget,'ascNoRealizada',{id:actual.id,estadoEsperado:actual.estado,observacion:$('decisionObs').value},$('decision'),$('decisionError'),'Entrevista no realizada registrada.');});
 $('evalForm').addEventListener('submit',e=>{e.preventDefault();if(!calcular())return;const data=collectEval();if(!confirm(data.resultado==='APTO'?'¿Guardar evaluación APTO?':'¿Guardar evaluación NO APTO y cerrar la solicitud?'))return;mutate(e.currentTarget,'ascEvaluar',{id:actual.id,estadoEsperado:actual.estado,evaluacion:data},$('evaluation'),$('evalError'),data.resultado==='APTO'?'Evaluación APTO guardada. PDF disponible.':'Evaluación NO APTO guardada.');});
-$('employeeSearch').addEventListener('input',()=>{clearPersonal();renderPersonal();});
-$('employeeResults').addEventListener('click',e=>{const b=e.target.closest('[data-dni]');if(b)selectPersonal(b.dataset.dni);});
+$('employeeCargo').addEventListener('change',renderPersonal);
+$('employeeName').addEventListener('change',()=>selectPersonal($('employeeName').value));
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b){filtro=b.dataset.filter;render();}});
 $('search').addEventListener('input',render);$('refresh').addEventListener('click',()=>load());
 $('tbody').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const r=solicitudes.find(x=>x.id===b.dataset.id);if(!r)return;const a=b.dataset.act;if(a==='agenda')openAgenda(r);else if(a==='evaluar')openEval(r);else openDecision(r,a);});
@@ -116,7 +131,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',
     if(r.version!==2)throw Error('Actualice el Apps Script a la versión de ascensos sin derivación.');
     if(r.rol!==s.rol||!roles.includes(r.rol))throw Error('Perfil no autorizado.');
     rol=r.rol;filtro=vista==='evaluacion'&&rol==='SUPERVISOR'?'evaluacion':'todos';
-    if(vista==='solicitudes'){const p=await api('ascPersonal');personal=p.personal;$('request').hidden=false;}
+    if(vista==='solicitudes'){const p=await api('ascPersonal');personal=p.personal;cargarCargosPersonal();$('request').hidden=false;}
     if(vista==='evaluacion'&&rol==='SUPERVISOR'){const q=await api('ascEntrevistadores');supervisores=q.entrevistadores;}
     if(await load())$('app').hidden=false;
   }catch(e){msg(e.message==='Acción no válida.'?'Módulo preparado. Falta desplegar la actualización de Apps Script de Ascensos.':e.message,'error');}
