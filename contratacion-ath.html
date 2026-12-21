@@ -683,7 +683,7 @@ tbody tr:hover {
       class="kpi-valor"
       id="kpiCandidatos"
     >
-      0
+      —
     </div>
 
   </div>
@@ -699,7 +699,7 @@ tbody tr:hover {
       class="kpi-valor"
       id="kpiLegal"
     >
-      0
+      —
     </div>
 
   </div>
@@ -986,15 +986,15 @@ tbody tr:hover {
   <div id="pestanasCandidatosATH" class="subtabs-ath" role="tablist" aria-label="Candidatos según estado">
     <button type="button" class="subtab-ath activa" id="tabEnProcesoATH" role="tab"
       data-filtro-ath="PROCESO" aria-selected="true" aria-controls="panelCandidatosATH">
-      En proceso <span class="contador-candidatos-ath" id="totalEnProcesoATH">0</span>
+      En proceso <span class="contador-candidatos-ath" id="totalEnProcesoATH">—</span>
     </button>
     <button type="button" class="subtab-ath" id="tabNoAptoATH" role="tab"
       data-filtro-ath="NO_APTO" aria-selected="false" aria-controls="panelCandidatosATH">
-      No apto <span class="contador-candidatos-ath" id="totalNoAptoATH">0</span>
+      No apto <span class="contador-candidatos-ath" id="totalNoAptoATH">—</span>
     </button>
     <button type="button" class="subtab-ath" id="tabObservadosATH" role="tab"
       data-filtro-ath="OBSERVADOS" aria-selected="false" aria-controls="panelCandidatosATH">
-      Observados <span class="contador-candidatos-ath" id="totalObservadosATH">0</span>
+      Observados <span class="contador-candidatos-ath" id="totalObservadosATH">—</span>
     </button>
   </div>
   <p id="descripcionCandidatosATH" class="descripcion-filtro-ath">Candidatos con procesos activos y en seguimiento.</p>
@@ -1119,6 +1119,7 @@ let requerimientos = [];
 
 let candidatos = [];
 let candidatosAthCargados=false, dniUnicoATHDisponible=false;
+let estadoCargaCandidatosATH='cargando', versionCargaCandidatosATH=0;
 let consultaDniATH=null, revisionDniATH=0;
 
 const ATH_UBIGEO = Object.freeze({"AMAZONAS":["BAGUA","BONGARÁ","CHACHAPOYAS","CONDORCANQUI","LUYA","RODRÍGUEZ DE MENDOZA","UTCUBAMBA"],"ÁNCASH":["AIJA","ANTONIO RAYMONDI","ASUNCIÓN","BOLOGNESI","CARHUAZ","CARLOS FERMÍN FITZCARRALD","CASMA","CORONGO","HUARAZ","HUARI","HUARMEY","HUAYLAS","MARISCAL LUZURIAGA","OCROS","PALLASCA","POMABAMBA","RECUAY","SANTA","SIHUAS","YUNGAY"],"APURÍMAC":["ABANCAY","ANDAHUAYLAS","ANTABAMBA","AYMARAES","CHINCHEROS","COTABAMBAS","GRAU"],"AREQUIPA":["AREQUIPA","CAMANÁ","CARAVELÍ","CASTILLA","CAYLLOMA","CONDESUYOS","ISLAY","LA UNIÓN"],"AYACUCHO":["CANGALLO","HUAMANGA","HUANCA SANCOS","HUANTA","LA MAR","LUCANAS","PARINACOCHAS","PÁUCAR DEL SARA SARA","SUCRE","VÍCTOR FAJARDO","VILCASHUAMÁN"],"CAJAMARCA":["CAJABAMBA","CAJAMARCA","CELENDÍN","CHOTA","CONTUMAZÁ","CUTERVO","HUALGAYOC","JAÉN","SAN IGNACIO","SAN MARCOS","SAN MIGUEL","SAN PABLO","SANTA CRUZ"],"CALLAO":["CALLAO"],"CUSCO":["ACOMAYO","ANTA","CALCA","CANAS","CANCHIS","CHUMBIVILCAS","CUSCO","ESPINAR","LA CONVENCIÓN","PARURO","PAUCARTAMBO","QUISPICANCHI","URUBAMBA"],"HUANCAVELICA":["ACOBAMBA","ANGARAES","CASTROVIRREYNA","CHURCAMPA","HUANCAVELICA","HUAYTARÁ","TAYACAJA"],"HUÁNUCO":["AMBO","DOS DE MAYO","HUACAYBAMBA","HUAMALÍES","HUÁNUCO","LAURICOCHA","LEONCIO PRADO","MARAÑÓN","PACHITEA","PUERTO INCA","YAROWILCA"],"ICA":["CHINCHA","ICA","NASCA","PALPA","PISCO"],"JUNÍN":["CHANCHAMAYO","CHUPACA","CONCEPCIÓN","HUANCAYO","JAUJA","JUNÍN","SATIPO","TARMA","YAULI"],"LA LIBERTAD":["ASCOPE","BOLÍVAR","CHEPÉN","GRAN CHIMÚ","JULCÁN","OTUZCO","PACASMAYO","PATAZ","SÁNCHEZ CARRIÓN","SANTIAGO DE CHUCO","TRUJILLO","VIRÚ"],"LAMBAYEQUE":["CHICLAYO","FERREÑAFE","LAMBAYEQUE"],"LIMA":["BARRANCA","CAJATAMBO","CANTA","CAÑETE","HUARAL","HUAROCHIRÍ","HUAURA","LIMA","OYÓN","YAUYOS"],"LORETO":["ALTO AMAZONAS","DATEM DEL MARAÑÓN","LORETO","MARISCAL RAMÓN CASTILLA","MAYNAS","PUTUMAYO","REQUENA","UCAYALI"],"MADRE DE DIOS":["MANU","TAHUAMANU","TAMBOPATA"],"MOQUEGUA":["GENERAL SÁNCHEZ CERRO","ILO","MARISCAL NIETO"],"PASCO":["DANIEL ALCIDES CARRIÓN","OXAPAMPA","PASCO"],"PIURA":["AYABACA","HUANCABAMBA","MORROPÓN","PAITA","PIURA","SECHURA","SULLANA","TALARA"],"PUNO":["AZÁNGARO","CARABAYA","CHUCUITO","EL COLLAO","HUANCANÉ","LAMPA","MELGAR","MOHO","PUNO","SAN ANTONIO DE PUTINA","SAN ROMÁN","SANDIA","YUNGUYO"],"SAN MARTÍN":["BELLAVISTA","EL DORADO","HUALLAGA","LAMAS","MARISCAL CÁCERES","MOYOBAMBA","PICOTA","RIOJA","SAN MARTÍN","TOCACHE"],"TACNA":["CANDARAVE","JORGE BASADRE","TACNA","TARATA"],"TUMBES":["CONTRALMIRANTE VILLAR","TUMBES","ZARUMILLA"],"UCAYALI":["ATALAYA","CORONEL PORTILLO","PADRE ABAD","PURÚS"]});
@@ -1233,32 +1234,15 @@ function crearIndiceObservadosOperacionesATH(agenda, entrevistas) {
 }
 
 async function sincronizarObservadosOperacionesATH() {
-  // Los mismos endpoints y campos que usa contratacion-operaciones.js.
-  try {
-    const [respuestaAgenda, respuestaEntrevistas] = await Promise.all([
-      CN.fetch(API + '?accion=listarAgendaEntrevistas&t=' + Date.now()),
-      CN.fetch(API + '?accion=listarEntrevistasOperaciones&t=' + Date.now())
-    ]);
-    if (!respuestaAgenda.ok || !respuestaEntrevistas.ok) {
-      throw new Error('La API no respondió correctamente.');
-    }
-    const [datosAgenda, datosEntrevistas] = await Promise.all([
-      respuestaAgenda.json(), respuestaEntrevistas.json()
-    ]);
-    if (!datosAgenda.ok || !datosEntrevistas.ok) {
-      throw new Error(datosAgenda.mensaje || datosEntrevistas.mensaje ||
-        'No se pudo consultar el seguimiento de Operaciones.');
-    }
-    if (!Array.isArray(datosAgenda.agenda) || !Array.isArray(datosEntrevistas.entrevistas)) {
-      throw new Error('Los datos recibidos de entrevistas no tienen el formato esperado.');
-    }
-    observadosOperacionesATH = crearIndiceObservadosOperacionesATH(
-      datosAgenda.agenda, datosEntrevistas.entrevistas
-    );
-  } catch (error) {
-    observadosOperacionesATH = null;
-    console.error('ATH: No se pudo sincronizar Observados de Operaciones:', error);
+  // Las dos fuentes se consultan en paralelo con la lista de candidatos.
+  const [datosAgenda, datosEntrevistas] = await Promise.all([
+    CN.call('listarAgendaEntrevistas'),
+    CN.call('listarEntrevistasOperaciones')
+  ]);
+  if (!Array.isArray(datosAgenda.agenda) || !Array.isArray(datosEntrevistas.entrevistas)) {
+    throw new Error('Los datos recibidos de entrevistas no tienen el formato esperado.');
   }
+  return crearIndiceObservadosOperacionesATH(datosAgenda.agenda, datosEntrevistas.entrevistas);
 }
 
 document.getElementById('pestanasCandidatosATH').addEventListener('click', function(evento) {
@@ -1342,13 +1326,6 @@ document.getElementById('dni').addEventListener('blur',async()=>{
 
 function renderizarCandidatosATH() {
   const tbody = document.getElementById('tablaCandidatos');
-  const grupos = {PROCESO: [], NO_APTO: [], OBSERVADOS: []};
-  candidatos.filter(c => !especialidadListaATH || DimarzaSoldadura.especialidadCargo(c.cargo) === especialidadListaATH).slice().reverse().forEach(c => grupos[grupoCandidatoATH(c)].push(c));
-  document.getElementById('totalEnProcesoATH').textContent = grupos.PROCESO.length;
-  document.getElementById('totalNoAptoATH').textContent = grupos.NO_APTO.length;
-  document.getElementById('totalObservadosATH').textContent =
-    observadosOperacionesATH === null ? '—' : grupos.OBSERVADOS.length;
-
   document.querySelectorAll('#pestanasCandidatosATH button[data-filtro-ath]').forEach(boton => {
     const activo = boton.dataset.filtroAth === filtroCandidatosATH;
     boton.classList.toggle('activa', activo);
@@ -1356,6 +1333,29 @@ function renderizarCandidatosATH() {
     boton.tabIndex = activo ? 0 : -1;
     if (activo) document.getElementById('panelCandidatosATH').setAttribute('aria-labelledby', boton.id);
   });
+
+  if(estadoCargaCandidatosATH!=='listo'){
+    const cargando=estadoCargaCandidatosATH==='cargando';
+    for(const k of ['totalEnProcesoATH','totalNoAptoATH','totalObservadosATH']){
+      document.getElementById(k).textContent='—';
+    }
+    document.getElementById('descripcionCandidatosATH').textContent=cargando
+      ? 'Consultando candidatos y estados de entrevista.'
+      : 'No se pudo completar la consulta de candidatos o estados de entrevista.';
+    tbody.setAttribute('aria-busy',String(cargando));
+    tbody.innerHTML=cargando
+      ? '<tr><td colspan="14" class="vacio" role="status">Cargando candidatos...</td></tr>'
+      : '<tr><td colspan="14" class="vacio">No se pudo cargar la información. <button type="button" class="btn-secundario" onclick="cargarCandidatos()">Reintentar</button></td></tr>';
+    return;
+  }
+  tbody.setAttribute('aria-busy','false');
+
+  const grupos = {PROCESO: [], NO_APTO: [], OBSERVADOS: []};
+  candidatos.filter(c => !especialidadListaATH || DimarzaSoldadura.especialidadCargo(c.cargo) === especialidadListaATH).slice().reverse().forEach(c => grupos[grupoCandidatoATH(c)].push(c));
+  document.getElementById('totalEnProcesoATH').textContent = grupos.PROCESO.length;
+  document.getElementById('totalNoAptoATH').textContent = grupos.NO_APTO.length;
+  document.getElementById('totalObservadosATH').textContent =
+    observadosOperacionesATH === null ? '—' : grupos.OBSERVADOS.length;
 
   const descripciones = {
     PROCESO: 'Candidatos con procesos activos y en seguimiento.',
@@ -1389,12 +1389,8 @@ document.addEventListener(
 
 
 async function iniciar() {
-
-  await cargarRequerimientos();
-
-  await cargarResponsables();
-
-  await cargarCandidatos();
+  // Las tres secciones son independientes: no esperar al formulario para cargar la tabla.
+  await Promise.all([cargarCandidatos(), cargarRequerimientos(), cargarResponsables()]);
 }
 
 
@@ -1464,7 +1460,8 @@ async function cargarRequerimientos() {
     llenarRequerimientos();
 
     actualizarKPIs();
-
+    // Si candidatos terminó primero, actualizar los botones de edición de datos ATH.
+    renderizarCandidatosATH();
 
   } catch (error) {
 
@@ -2031,70 +2028,41 @@ function archivoAObjeto(
 
 
 async function cargarCandidatos() {
-
-  const tbody =
-    document.getElementById(
-      'tablaCandidatos'
-    );
-
+  const version=++versionCargaCandidatosATH;
+  estadoCargaCandidatosATH='cargando';
+  candidatosAthCargados=false;
+  observadosOperacionesATH=null;
+  actualizarKPIs();
+  renderizarCandidatosATH();
 
   try {
-
-    const respuesta =
-      await CN.fetch(
-        API +
-        '?accion=listarCandidatos' +
-        '&t=' +
-        Date.now()
-      );
-
-
-    const resultado =
-      await respuesta.json();
-
-
-    if (!resultado.ok) {
-
-      throw new Error(
-        resultado.mensaje
-      );
-    }
-
-
-    candidatos =
-      resultado.candidatos || [];
-    candidatosAthCargados=true;
-
-
-    actualizarKPIs();
-
-    // Los observados deben ser exactamente los mismos que en Operaciones.
-    // El registro inicial de candidatos sigue independiente.
-    await sincronizarObservadosOperacionesATH();
-
+    // vistaLigera omite la búsqueda de carpetas de Drive si el servidor la admite.
+    // Las URL de CV, DNI y CUL ya están registradas en CANDIDATOS.
+    const lista=CN.call('listarCandidatos',{vistaLigera:true}).then(resultado=>{
+      if(!Array.isArray(resultado.candidatos))throw new Error('Respuesta de candidatos incompleta.');
+      if(version===versionCargaCandidatosATH){
+        candidatos=resultado.candidatos;
+        candidatosAthCargados=true;
+        actualizarKPIs();
+      }
+      return resultado.candidatos;
+    });
+    const [nuevos,observados]=await Promise.all([lista,sincronizarObservadosOperacionesATH()]);
+    if(version!==versionCargaCandidatosATH)return;
+    candidatos=nuevos;
+    observadosOperacionesATH=observados;
+    estadoCargaCandidatosATH='listo';
     renderizarCandidatosATH();
     actualizarAlertaDniLocalATH();
 
   } catch (error) {
-
-    console.error(error);
-
-
-    tbody.innerHTML = `
-      <tr>
-
-        <td
-          colspan="14"
-          class="vacio"
-        >
-          No se pudieron cargar los candidatos.
-        </td>
-
-      </tr>
-    `;
+    if(version!==versionCargaCandidatosATH)return;
+    console.error('ATH: Error de carga de candidatos:',error);
+    estadoCargaCandidatosATH='error';
+    // No clasificar como "En proceso" a candidatos cuyos estados no se pudieron comprobar.
+    renderizarCandidatosATH();
   }
 }
-
 
 
 /* Fecha original de registro del candidato en CANDIDATOS. */
@@ -2407,7 +2375,7 @@ function actualizarKPIs() {
       'kpiCandidatos'
     )
     .textContent =
-      totalCandidatos;
+      candidatosAthCargados ? totalCandidatos : '—';
 
 
   document
@@ -2415,7 +2383,7 @@ function actualizarKPIs() {
       'kpiLegal'
     )
     .textContent =
-      enLegal;
+      candidatosAthCargados ? enLegal : '—';
 }
 
 
