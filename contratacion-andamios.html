@@ -961,6 +961,19 @@ tbody tr:last-child td {
   font-weight: 500;
 }
 
+.estado-persona-observado {
+  display: inline-block; background: #fef3c7; color: #92400e;
+  border: 1px solid #fbbf24; border-radius: 999px;
+  padding: 5px 9px; font-size: 11px; font-weight: 700; line-height: 1.25;
+}
+.motivo-observado-control {
+  display: block; max-width: 260px; margin: 5px auto 0;
+  color: #79460f; font-size: 11px; line-height: 1.4;
+  overflow-wrap: anywhere; white-space: pre-wrap;
+}
+.estado-persona-por-verificar {display:block;color:#92400e;font-size:11px;margin-top:5px}
+.resumen-recorrido-item .motivo-observado-control {max-width:none;margin:6px 0 0}
+.resumen-recorrido-item .estado-persona-observado {display:inline-block;color:#92400e;font-size:11px;margin:7px 0 0}
 .dias-normal {
   color: #16a34a;
   font-weight: 700;
@@ -2150,6 +2163,7 @@ const API_PERSONAL =
 
 let seguimientoPersonas = [];
 let entrevistasEditables = new Set();
+let solicitudSeguimientoControl = 0;
 
 /* =====================================================
    CIERRE DE REQUERIMIENTOS - RESIDENTE
@@ -2662,6 +2676,7 @@ function cambiarPestana(
       'activa',
       mostrarPersonas
     );
+  if (mostrarPersonas) cargarSeguimientoPersonas();
 
 }
 
@@ -3145,6 +3160,54 @@ function claseDiasEtapa(dias) {
 
 }
 
+// La marca de agenda es la fuente de Observados, igual que en las entrevistas y ATH.
+// No se modifica el estado persistido ni se cierra el proceso de contratación.
+function normalizarControl(v) {return String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();}
+function esEtapaEntrevistaControl(area,etapa) {
+  return ['OPERACIONES','CALIDAD TECNICA'].includes(normalizarControl(area))&&normalizarControl(etapa)==='ENTREVISTA TECNICA';
+}
+function estaEnEntrevistaControl(p) {
+  return esEtapaEntrevistaControl(p.areaActual,p.etapaActual)&&['EN PROCESO','OBSERVADO','OBSERVADA','PENDIENTE'].includes(normalizarControl(p.estadoActual));
+}
+function leerMotivoControl(a) {
+  const marca='[[DIMARZA_ENTREVISTA_NO_REALIZADA_V1]]',t=String(a?.observacion||'');
+  if(!t.startsWith(marca))return '';
+  const salto=t.indexOf('\n');
+  try{return String(JSON.parse(t.slice(marca.length,salto<0?t.length:salto))?.motivo||'').trim();}catch(e){return '';}
+}
+function indiceObservadosControl(agenda,entrevistas) {
+  const realizadas=new Set(entrevistas.map(e=>String(e.idCandidato??'').trim()).filter(Boolean));
+  const observadas=new Map();
+  for(const a of agenda){
+    const id=String(a.idCandidato??'').trim(),estado=normalizarControl(a.estadoCita);
+    if(!id||realizadas.has(id)||estado==='REALIZADA')continue;
+    const motivo=leerMotivoControl(a);
+    if(motivo||['NO REALIZADA','NO_REALIZADA','OBSERVADO','OBSERVADA'].includes(estado)){
+      if(motivo||!observadas.has(id))observadas.set(id,motivo||'Motivo no registrado');
+    }
+  }
+  return observadas;
+}
+async function cargarEntrevistasControl(){
+  // Reutilizar la consulta de entrevistas que se usaba para habilitar su edición.
+  // Las dos consultas se realizan en paralelo y conservan el alcance de la sesión.
+  const [a,e]=await Promise.allSettled([
+    CN.call('listarAgendaEntrevistas'),
+    CN.call('listarEntrevistasOperaciones')
+  ]);
+  const agenda=a.status==='fulfilled'&&Array.isArray(a.value.agenda)?a.value.agenda:null;
+  const entrevistas=e.status==='fulfilled'&&Array.isArray(e.value.entrevistas)?e.value.entrevistas:null;
+  if(!agenda||!entrevistas)console.warn('Control de Contratación: no se pudo confirmar el estado de las entrevistas.');
+  return {observadas:agenda&&entrevistas?indiceObservadosControl(agenda,entrevistas):null,entrevistas:entrevistas||[]};
+}
+function agregarEstadoEntrevistaControl(persona,observadas) {
+  if(!estaEnEntrevistaControl(persona))return {...persona,observacionEntrevistaControl:'',entrevistaPorVerificarControl:false};
+  return {...persona,observacionEntrevistaControl:observadas?.get(String(persona.idCandidato??'').trim())||'',entrevistaPorVerificarControl:observadas===null};
+}
+function estadoSeguimientoControlHTML(p) {
+  if(p.observacionEntrevistaControl)return '<span class="estado-persona-observado">OBSERVADO (ENTREVISTA)</span><small class="motivo-observado-control"><strong>Motivo:</strong> '+escapar(p.observacionEntrevistaControl)+'</small>';
+  return escapar(p.estadoActual)+(p.entrevistaPorVerificarControl?'<small class="estado-persona-por-verificar">Entrevista por verificar</small>':'');
+}
 function verDetallePersona(idCandidato) {
 
   const persona =
@@ -3236,6 +3299,7 @@ function verDetallePersona(idCandidato) {
           ·
           ${escapar(persona.etapaActual)}
         </strong>
+        ${(persona.observacionEntrevistaControl||persona.entrevistaPorVerificarControl)?estadoSeguimientoControlHTML(persona):''}
 
       </div>
 
@@ -3359,7 +3423,7 @@ function verDetallePersona(idCandidato) {
 
                     ${
                       actual
-                        ? 'En curso · '
+                        ? (persona.observacionEntrevistaControl&&esEtapaEntrevistaControl(movimiento.area,movimiento.etapa)?'Observado · ':'En curso · ')
                         : ''
                     }
 
@@ -3420,7 +3484,7 @@ function verDetallePersona(idCandidato) {
 
                       ${
                         movimiento.abierta
-                          ? 'EN CURSO'
+                          ? (persona.observacionEntrevistaControl&&esEtapaEntrevistaControl(movimiento.area,movimiento.etapa)?'OBSERVADO (ENTREVISTA)':'EN CURSO')
                           : escapar(
                               movimiento.estado
                             )
@@ -3674,64 +3738,22 @@ function formatearDuracionMinutos(
 ===================================================== */
 
 async function cargarSeguimientoPersonas() {
-
-
-  const tbody =
-    document.getElementById(
-      'tablaSeguimientoPersonas'
-    );
-
-
+  const tbody = document.getElementById('tablaSeguimientoPersonas');
+  const solicitud=++solicitudSeguimientoControl;
   try {
-
-
-    const respuesta =
-      await CN.fetch(
-
-        API +
-
-        '?accion=listarSeguimientoPersonas' +
-
-        '&t=' +
-
-        Date.now()
-
-      );
-
-
-    const resultado =
-      await respuesta.json();
-
-
-    if (!resultado.ok) {
-
-      throw new Error(
-
-        resultado.mensaje ||
-
-        'Error cargando seguimiento'
-
-      );
-
-    }
-
-
-    const personas =
-      (resultado.personas || []).filter(coincideEspecialidadAdmin);
-      seguimientoPersonas = personas;
-      // Mostrar edición solo al Residente y si existe entrevista activa.
-      entrevistasEditables = new Set();
-      if (['RESIDENTE','ADMINISTRADOR'].includes(CN.sesion().rol)) {
-        try {
-          const respEntrevistas = await CN.fetch(API + '?accion=listarEntrevistasOperaciones&t=' + Date.now());
-          const dataEntrevistas = await respEntrevistas.json();
-          if (dataEntrevistas.ok) {
-            entrevistasEditables = new Set((dataEntrevistas.entrevistas || [])
-              .filter(x=>x.especialidad==='ANDAMIOS').map(x => String(x.idCandidato)));
-          }
-        } catch (err) { console.warn('No se pudo cargar entrevistas para edición', err); }
-      }
-
+    const [resultado,estadoEntrevistas]=await Promise.all([
+      CN.call('listarSeguimientoPersonas'),
+      cargarEntrevistasControl()
+    ]);
+    if(solicitud!==solicitudSeguimientoControl)return;
+    if(!Array.isArray(resultado.personas))throw Error('El seguimiento no tiene el formato esperado.');
+    const personas=resultado.personas.filter(coincideEspecialidadAdmin)
+      .map(p=>agregarEstadoEntrevistaControl(p,estadoEntrevistas.observadas));
+    seguimientoPersonas=personas;
+    // Se conserva el permiso original para editar entrevistas de Andamios.
+    entrevistasEditables=new Set(['RESIDENTE','ADMINISTRADOR'].includes(CN.sesion().rol)
+      ?estadoEntrevistas.entrevistas.filter(x=>x.especialidad==='ANDAMIOS').map(x=>String(x.idCandidato))
+      :[]);
     if (!personas.length) {
 
       tbody.innerHTML = `
@@ -3796,7 +3818,7 @@ async function cargarSeguimientoPersonas() {
 
 
       <td>
-        ${escapar(p.estadoActual)}
+        ${estadoSeguimientoControlHTML(p)}
       </td>
 
       <td>
@@ -3834,6 +3856,9 @@ async function cargarSeguimientoPersonas() {
 ).join('');
 
   } catch (error) {
+    if(solicitud!==solicitudSeguimientoControl)return;
+    seguimientoPersonas=[];
+    entrevistasEditables=new Set();
 
 
     console.error(
