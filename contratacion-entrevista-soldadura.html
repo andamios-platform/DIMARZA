@@ -199,11 +199,18 @@ $('f').addEventListener('submit',async e=>{
   const g=await CN.call('guardarEntrevistaSoldadura',d);
   if(g.guardado!==true||!g.idEntrevista||!g.urlPdf)throw Error('No se confirmó el guardado. Revise el panel antes de reintentar.');
   guardadoConfirmado=true;$('status').className='ok';$('status').textContent=g.mensaje;
-  const url=new URL(g.urlPdf);
-  if(url.protocol==='https:'&&['drive.google.com','docs.google.com'].includes(url.hostname)){
-    const a=el('a',{href:url.href,target:'_blank',rel:'noopener noreferrer'},'Ver PDF de la entrevista');$('status').append(document.createTextNode(' '),a);
-  }
-  $('status').append(document.createTextNode(' · '),el('a',{href:'contratacion-calidad-tecnica.html'},'Volver a Calidad Técnica'));
+  $('f').querySelector('button[type=reset]').disabled=true;
+  const destino='contratacion-calidad-tecnica.html?v=20261221-cierre-f12';
+  try{
+    const url=new URL(g.urlPdf);
+    if(url.protocol==='https:'&&['drive.google.com','docs.google.com'].includes(url.hostname)){
+      const a=el('a',{href:url.href,target:'_blank',rel:'noopener noreferrer'},'Ver PDF de la entrevista');$('status').append(document.createTextNode(' '),a);
+    }
+  }catch(_){/* El guardado ya fue confirmado. El PDF puede consultarse en el panel. */}
+  $('status').append(document.createTextNode(' · Volviendo a Calidad Técnica… '),el('a',{href:destino},'Volver ahora'));
+  // Volver al panel sin dejar el formulario guardado en el historial.
+  // No navegar si la API no confirmó el registro y PDF.
+  setTimeout(()=>location.replace(destino),1000);
  }catch(err){$('status').className='error';$('status').textContent=err.message;}
  finally{submit.disabled=guardadoConfirmado;}
 });
