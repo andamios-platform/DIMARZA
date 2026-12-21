@@ -150,7 +150,7 @@ async function cargar(){
   if(version!==versionCarga)return false;
   // listarCandidatos ya incluye área actual, unidad, contrato y fecha objetivo.
   // Evitar que listarPendientesArea vuelva a consultar candidatos y sus carpetas.
-  const c=await CN.call('listarCandidatos');
+  const c=await CN.call('listarCandidatos',{vistaLigera:true});
   if(version!==versionCarga)return false;
   if(!Array.isArray(c.candidatos))throw Error('Respuesta de candidatos incompleta.');
   const nuevos=c.candidatos.filter(esSoldadura);
