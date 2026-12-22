@@ -219,7 +219,7 @@ tr:hover td { background:#f8fafc; }
 </header>
 
 <div class="aviso" id="estadoConexion">
-  <b>Conectando:</b> sincronizando información con Google Sheets...
+  <b>Conectando:</b> sincronizando información con la base de datos de DIMARZA...
 </div>
 
 <div class="tarjeta filtros">
@@ -778,7 +778,7 @@ async function cargarDatos(){
     db.incidencias=(inc||[]).map(mapIncidencia); db.movimientos=(mov||[]).map(mapMovimiento);
     if(!$('minaGlobal').options.length || $('minaGlobal').options.length===1) iniciarFiltros(true);
     actualizarListaTrabajadores(); generarSelectores(); generarSelectorDevolucion(); renderizar();
-    document.querySelector('.aviso').innerHTML='<b>Sincronizado con Google Sheets:</b> los registros se guardan en la base central de DIMARZA.';
+    document.querySelector('.aviso').innerHTML='<b>Sincronizado con la base de datos de DIMARZA.</b>';
   }catch(e){console.error(e); document.querySelector('.aviso').innerHTML='<b>Error de conexión:</b> '+escapar(e.message)+'<br><span class="ayuda">No se realizaron cambios locales.</span>';}
   finally{cargando=false;}
 }
