@@ -22,6 +22,8 @@ let agendaEntrevistas = [];
 let entrevistasRealizadas = [];
 let ingresosOperaciones = new Map();
 let historialIngresosDisponible = false;
+let historialIngresosCargando = false;
+let versionCargaOperaciones = 0;
 
 let candidatoSeleccionado = null;
 let agendaSeleccionada = null;
@@ -176,8 +178,8 @@ document.addEventListener(
     crearModalAgenda();
     crearModalEntrevista();
 
-    await cargarEntrevistadores();
-    await cargarOperaciones();
+    // La agenda no depende de que termine la carga del selector de entrevistadores.
+    await Promise.all([cargarOperaciones(), cargarEntrevistadores()]);
 
   }
 );
@@ -315,6 +317,18 @@ function actualizarSelectEntrevistadores() {
     }
 
   });
+  // La tabla puede haberse mostrado antes de recibir a los entrevistadores.
+  const filtro = document.getElementById('filtroEntrevistador');
+  if (filtro) {
+    const valor = filtroEntrevistadorSeleccionado;
+    filtro.innerHTML = '<option value="">Todos los entrevistadores</option>' +
+      entrevistadoresOperaciones.map(nombre =>
+        '<option value="' + escaparHTML(nombre) + '">' + escaparHTML(nombre) + '</option>'
+      ).join('');
+    asegurarOpcionSelect(filtro, valor);
+    filtro.value = valor;
+    filtrarEntrevistas();
+  }
 
 }
 
@@ -368,157 +382,104 @@ function asegurarOpcionSelect(
    CARGA GENERAL
 ===================================================== */
 
+// Mostrar ambas pestañas durante la consulta; nunca presentar ceros
+// como si se hubiera confirmado que no hay candidatos.
+function mostrarCargaOperaciones(mensaje, error = false) {
+  for (const id of ['contenidoAgenda', 'contenidoEntrevistas']) {
+    const contenedor = document.getElementById(id);
+    contenedor.setAttribute('aria-busy', String(!error));
+    contenedor.innerHTML = error
+      ? '<div class="mensaje-error" role="alert">' + escaparHTML(mensaje) +
+        ' <button type="button" class="btn-actualizar-agenda" onclick="cargarOperaciones()">↻ Reintentar</button></div>'
+      : '<div class="estado-carga" role="status">' + escaparHTML(mensaje) + '</div>';
+  }
+}
+
+async function cargarHistorialIngresosOps(idsAndamios, version) {
+  try {
+    const datosSeguimiento = await CN.call('listarSeguimientoPersonas');
+    if (version !== versionCargaOperaciones) return;
+    if (!Array.isArray(datosSeguimiento.personas)) throw Error('Historial de derivaciones incompleto.');
+    const fechas = new Map();
+    for (const persona of datosSeguimiento.personas) {
+      if (!idsAndamios.has(String(persona.idCandidato))) continue;
+      const fecha = fechaIngresoOperacionesHistorial(persona.historial);
+      if (fecha) fechas.set(String(persona.idCandidato), fecha);
+    }
+    ingresosOperaciones = fechas;
+    historialIngresosDisponible = true;
+  } catch (error) {
+    if (version !== versionCargaOperaciones) return;
+    historialIngresosDisponible = false;
+    console.warn('Historial de ingresos a Operaciones no disponible:', error);
+  } finally {
+    if (version === versionCargaOperaciones) {
+      historialIngresosCargando = false;
+      // Son sólo fechas complementarias: no cambiar estados ni datos de la cita.
+      renderizarAgenda();
+      renderizarEntrevistas();
+    }
+  }
+}
+
 async function cargarOperaciones() {
-
-  const contenedor =
-    document.getElementById(
-      'contenidoAgenda'
-    );
-
-
-  contenedor.innerHTML =
-    `
-      <div class="estado-carga">
-        Cargando agenda...
-      </div>
-    `;
-
+  const version = ++versionCargaOperaciones;
+  historialIngresosDisponible = false;
+  historialIngresosCargando = false;
+  ingresosOperaciones = new Map();
+  mostrarCargaOperaciones('Cargando candidatos y agenda de entrevistas...');
 
   try {
-
-    const [
-      respuestaCandidatos,
-      respuestaTodosCandidatos,
-      respuestaAgenda,
-      respuestaEntrevistas,
-      datosSeguimiento
-    ] = await Promise.all([
-
-      CN.fetch(
-        API_CONTRATACION +
-        '?accion=listarPendientesArea&area=OPERACIONES&t=' +
-        Date.now()
-      ),
-
-      CN.fetch(
-        API_CONTRATACION +
-        '?accion=listarCandidatos&t=' +
-        Date.now()
-      ),
-
-      CN.fetch(
-        API_CONTRATACION +
-        '?accion=listarAgendaEntrevistas&t=' +
-        Date.now()
-      ),
-
-      CN.fetch(
-        API_CONTRATACION +
-        '?accion=listarEntrevistasOperaciones&t=' +
-        Date.now()
-      ),
-      // El historial conserva el ingreso aunque cambie la etapa actual.
-      CN.fetch(API_CONTRATACION + '?accion=listarSeguimientoPersonas&t=' + Date.now())
-        .then(r => { if (!r.ok) throw new Error('Historial no disponible'); return r.json(); })
-        .catch(() => null)
-
+    // listarCandidatos ya incluye área actual, unidad, contrato y fecha objetivo.
+    // vistaLigera evita recorrer las carpetas de Drive en el backend Fase 12.
+    // No repetir listarPendientesArea: ese endpoint vuelve a leer todos los candidatos.
+    const [datosCandidatos, datosAgenda, datosEntrevistas] = await Promise.all([
+      CN.call('listarCandidatos', {vistaLigera: true}),
+      CN.call('listarAgendaEntrevistas'),
+      CN.call('listarEntrevistasOperaciones')
     ]);
-
-
-    const datosCandidatos =
-      await respuestaCandidatos.json();
-
-    const datosTodosCandidatos =
-      await respuestaTodosCandidatos.json();
-
-    const datosAgenda =
-      await respuestaAgenda.json();
-
-    const datosEntrevistas =
-      await respuestaEntrevistas.json();
-
-
-    if (!datosCandidatos.ok) {
-
-      throw new Error(
-        datosCandidatos.mensaje ||
-        'No se pudieron cargar los candidatos'
-      );
-
+    if (version !== versionCargaOperaciones) return false;
+    if (!Array.isArray(datosCandidatos.candidatos) ||
+        !Array.isArray(datosAgenda.agenda) ||
+        !Array.isArray(datosEntrevistas.entrevistas)) {
+      throw Error('El servidor devolvió datos incompletos de candidatos o entrevistas.');
     }
 
+    todosCandidatos = datosCandidatos.candidatos.filter(c =>
+      DimarzaSoldadura.especialidadCargo(c.cargo) === 'ANDAMIOS'
+    );
+    // Misma condición que listarPendientesArea_(OPERACIONES).
+    candidatosOperaciones = todosCandidatos.filter(c =>
+      String(c.areaActual).toUpperCase() === 'OPERACIONES'
+    );
+    const idsAndamios = new Set(todosCandidatos.map(c => String(c.idCandidato)));
+    agendaEntrevistas = datosAgenda.agenda.filter(c => idsAndamios.has(String(c.idCandidato)));
+    entrevistasRealizadas = datosEntrevistas.entrevistas.filter(c => idsAndamios.has(String(c.idCandidato)));
 
-    if (!datosTodosCandidatos.ok) {
-
-      throw new Error(
-        datosTodosCandidatos.mensaje ||
-        'No se pudo cargar el historial de candidatos'
-      );
-
-    }
-
-
-    if (!datosAgenda.ok) {
-
-      throw new Error(
-        datosAgenda.mensaje ||
-        'No se pudo cargar la agenda'
-      );
-
-    }
-
-
-    if (!datosEntrevistas.ok) {
-
-      throw new Error(
-        datosEntrevistas.mensaje ||
-        'No se pudo cargar el historial de entrevistas'
-      );
-
-    }
-
-
-    candidatosOperaciones = (datosCandidatos.candidatos || []).filter(c=>DimarzaSoldadura.especialidadCargo(c.cargo)==='ANDAMIOS');
-
-    todosCandidatos = (datosTodosCandidatos.candidatos || []).filter(c=>DimarzaSoldadura.especialidadCargo(c.cargo)==='ANDAMIOS');
-    const idsAndamios=new Set(todosCandidatos.map(c=>String(c.idCandidato)));
-
-    agendaEntrevistas =
-      (datosAgenda.agenda || []).filter(c=>idsAndamios.has(String(c.idCandidato)));
-
-    entrevistasRealizadas =
-      (datosEntrevistas.entrevistas || []).filter(c=>idsAndamios.has(String(c.idCandidato)));
-
-    historialIngresosDisponible = datosSeguimiento?.ok === true && Array.isArray(datosSeguimiento.personas);
-    ingresosOperaciones = new Map();
-    if (historialIngresosDisponible) {
-      for (const persona of datosSeguimiento.personas.filter(p=>idsAndamios.has(String(p.idCandidato)))) {
-        const fecha = fechaIngresoOperacionesHistorial(persona.historial);
-        if (fecha) ingresosOperaciones.set(String(persona.idCandidato), fecha);
-      }
-    }
-
-
+    historialIngresosCargando = candidatosOperaciones.length > 0 || agendaEntrevistas.length > 0;
+    // No hay fechas históricas que consultar cuando no existen filas visibles.
+    historialIngresosDisponible = !historialIngresosCargando;
     renderizarAgenda();
     renderizarEntrevistas();
-
-
+    for (const id of ['contenidoAgenda', 'contenidoEntrevistas']) {
+      document.getElementById(id).setAttribute('aria-busy', 'false');
+    }
+    if (historialIngresosCargando) void cargarHistorialIngresosOps(idsAndamios, version)
+      .catch(error => console.error('Error actualizando fechas de ingreso:', error));
+    return true;
   } catch (error) {
-
-    contenedor.innerHTML =
-      `
-        <div class="mensaje-error">
-          ${escaparHTML(error.message)}
-        </div>
-      `;
-
-    console.error(
-      'Error cargando Operaciones:',
-      error
-    );
-
+    if (version !== versionCargaOperaciones) return false;
+    candidatosOperaciones = [];
+    todosCandidatos = [];
+    agendaEntrevistas = [];
+    entrevistasRealizadas = [];
+    historialIngresosCargando = false;
+    historialIngresosDisponible = false;
+    ingresosOperaciones = new Map();
+    mostrarCargaOperaciones('No se pudo cargar Operaciones: ' + error.message, true);
+    console.error('Error cargando Operaciones:', error);
+    return false;
   }
-
 }
 
 /* =====================================================
@@ -661,6 +622,7 @@ function renderizarAgenda() {
             <p>
               Candidatos derivados por Legal para entrevista técnica.
             </p>
+            ${historialIngresosCargando ? '<p role="status">Cargando fechas de ingreso históricas…</p>' : !historialIngresosDisponible ? '<p>Historial de derivaciones no disponible.</p>' : ''}
 
           </div>
 
