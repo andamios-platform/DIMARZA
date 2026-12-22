@@ -192,11 +192,11 @@
     </div>
 
     <section id="tabAgenda" class="contenido-tab activo">
-      <div id="contenidoAgenda"></div>
+      <div id="contenidoAgenda" aria-busy="true"><div class="estado-carga" role="status">Cargando candidatos y agenda de entrevistas...</div></div>
     </section>
 
     <section id="tabEntrevistas" class="contenido-tab">
-      <div id="contenidoEntrevistas"></div>
+      <div id="contenidoEntrevistas" aria-busy="true"><div class="estado-carga" role="status">Cargando candidatos y entrevistas...</div></div>
     </section>
   </main>
 
@@ -204,7 +204,7 @@
   <script src="contratacion-api.js?v=20261215-fase4"></script>
 <script src="contratacion-soldadura-config.js?v=20261215-rigger"></script>
 <script src="contratacion-guard.js"></script>
-  <script src="contratacion-operaciones.js?v=20261218-guardado-verificado"></script>
+  <script src="contratacion-operaciones.js?v=20261222-carga-rapida"></script>
 
   <!-- Complemento: agrega las columnas sin alterar el JS original. -->
   <script>
@@ -334,7 +334,7 @@
     }
   })();
   </script>
-  <script src="contratacion-entrevistas-observados.js?v=20261214-orden-fechas"></script>
+  <script src="contratacion-entrevistas-observados.js?v=20261222-carga-rapida"></script>
 </body>
 </html>
 
