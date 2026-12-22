@@ -10,6 +10,85 @@ let candidatos = [];
 
 let candidatoActual = null;
 
+// Legal: la lista no requiere carpetas Drive; los antecedentes de una
+// observación se recuperan desde el endpoint original, sin cambiar su lógica.
+let estadoCargaLegal = 'cargando';
+let generacionLegal = 0;
+let detallesLegal = null;
+let gestionLegalAbriendo = false;
+const KPI_LEGAL_IDS = ['kpiPendientes','kpiObservados','kpiContratados','kpiHabilitados','kpiGestionados'];
+
+function esObservadoLegal(c){
+  return String(c.estadoGeneral || '').toUpperCase() === 'OBSERVADO';
+}
+function legalConLimite(promesa, ms){
+  let temporizador;
+  return Promise.race([
+    promesa,
+    new Promise((_,rechazar)=>{
+      temporizador=setTimeout(()=>rechazar(new Error('La consulta está demorando más de lo habitual.')),ms);
+    })
+  ]).finally(()=>clearTimeout(temporizador));
+}
+function obtenerDetallesLegal(){
+  if(!detallesLegal){
+    const generacion=generacionLegal;
+    detallesLegal=legalConLimite(CN.call('listarPendientesArea',{area:'LEGAL'}),60000)
+      .then(r=>{
+        if(generacion!==generacionLegal)throw new Error('La lista se actualizó. Vuelva a seleccionar el candidato.');
+        if(!Array.isArray(r.candidatos))throw new Error('No se recibieron los antecedentes.');
+        return new Map(r.candidatos.map(c=>[String(c.idCandidato),c]));
+      }).catch(error=>{
+        if(generacion===generacionLegal)detallesLegal=null;
+        throw error;
+      });
+  }
+  return detallesLegal;
+}
+async function recargarLegal(){
+  if(gestionLegalAbriendo)return;
+  const generacion=++generacionLegal;
+  detallesLegal=null;
+  estadoCargaLegal='cargando';
+  candidatos=[];
+  KPI_LEGAL_IDS.forEach(id=>{const el=document.getElementById(id);el.textContent='—';el.title='Cargando indicador...';});
+  renderEspecialidadVista();
+
+  const lista=legalConLimite(CN.call('listarCandidatos',{vistaLigera:true}),45000)
+    .then(r=>{
+      if(generacion!==generacionLegal)return;
+      if(!Array.isArray(r.candidatos))throw new Error('No se recibió una lista de candidatos.');
+      candidatos=r.candidatos.filter(c=>String(c.areaActual).toUpperCase()==='LEGAL')
+        .map(c=>({...c,gestionATH:'PENDIENTE'}));
+      estadoCargaLegal='lista';
+      renderEspecialidadVista();
+      // Solo si hay antecedentes registrados, precargarlos después de mostrar
+      // la tabla. No bloquea el listado ni los candidatos nuevos.
+      if(candidatos.some(esObservadoLegal)){
+        obtenerDetallesLegal().catch(error=>console.warn('Antecedentes Legal:',error));
+      }
+    }).catch(error=>{
+      if(generacion!==generacionLegal)return;
+      console.error('Candidatos Legal:',error);
+      estadoCargaLegal='error';
+      renderEspecialidadVista();
+    });
+
+  const kpis=legalConLimite(CN.call('obtenerKPIsArea',{area:'LEGAL'}),45000)
+    .then(r=>{
+      if(generacion!==generacionLegal)return;
+      if(!r.kpis)throw new Error('No se recibieron indicadores.');
+      ['pendientes','observados','conformes','noAptos','gestionados'].forEach((campo,i)=>{
+        const el=document.getElementById(KPI_LEGAL_IDS[i]);el.textContent=r.kpis[campo] ?? 0;el.title='';
+      });
+    }).catch(error=>{
+      if(generacion!==generacionLegal)return;
+      console.error('Indicadores Legal:',error);
+      KPI_LEGAL_IDS.forEach(id=>{document.getElementById(id).title='No se pudieron cargar los indicadores. Pulse Actualizar.';});
+    });
+  await Promise.allSettled([lista,kpis]);
+}
+
 
 const CONFIG = {
 
@@ -121,6 +200,12 @@ function coincideEspecialidadVista(c){
   return !especialidadVista || (especialidadVista==='SOLDADURA'?soldadura:andamios).includes(cargo);
 }
 function renderEspecialidadVista(){
+  if(AREA==='LEGAL' && estadoCargaLegal!=='lista'){
+    document.getElementById('tablaCandidatos').innerHTML=estadoCargaLegal==='error'
+      ? '<tr><td colspan="11" class="vacio">No se pudieron cargar los candidatos. <button type="button" class="btn btn-accion" onclick="recargarLegal()">Reintentar</button></td></tr>'
+      : '<tr><td colspan="11" class="vacio">Cargando candidatos...</td></tr>';
+    return;
+  }
   if(AREA==='GTH'){aplicarFiltrosGTH();return;}
   const lista=candidatos.filter(coincideEspecialidadVista);
   document.getElementById('tablaCandidatos').innerHTML=lista.length?lista.map(crearFila).join(''):'<tr><td colspan="11" class="vacio">No existen candidatos para esta especialidad.</td></tr>';
@@ -135,6 +220,15 @@ function instalarEspecialidadVista(){
   grupo.innerHTML='<button type="button" data-esp="" aria-pressed="true">Todos</button><button type="button" data-esp="ANDAMIOS" aria-pressed="false">Andamios</button><button type="button" data-esp="SOLDADURA" aria-pressed="false">Soldadura</button>';
   function pintar(){grupo.querySelectorAll('button').forEach(b=>{const activo=b.dataset.esp===especialidadVista;b.setAttribute('aria-pressed',String(activo));b.style.cssText='padding:8px 16px;border:1px solid #cbd5e1;border-radius:6px;cursor:pointer;font-weight:600;background:'+(activo?'#2563eb':'#fff')+';color:'+(activo?'#fff':'#334155');});}
   pintar();grupo.addEventListener('click',e=>{const b=e.target.closest('button[data-esp]');if(!b)return;especialidadVista=b.dataset.esp;pintar();renderEspecialidadVista();});
+  if(AREA==='LEGAL'){
+    const actualizar=document.createElement('button');
+    actualizar.type='button';
+    actualizar.textContent='Actualizar';
+    actualizar.className='btn btn-accion';
+    actualizar.style.marginLeft='auto';
+    actualizar.addEventListener('click',()=>recargarLegal());
+    grupo.appendChild(actualizar);
+  }
   cabecera.after(grupo);
 }
 async function iniciar(){
@@ -333,6 +427,7 @@ if(
 
 }
  
+if(AREA==='LEGAL'){await recargarLegal();return;}
 await cargarCandidatos();
 
 if(
@@ -1651,6 +1746,34 @@ async function cargarResponsablesArea(
 
 }
 async function abrirGestion(id){
+  if(AREA!=='LEGAL')return abrirGestionEtapa(id);
+  if(gestionLegalAbriendo)return;
+  const candidato=candidatos.find(c=>c.idCandidato===id);
+  if(!candidato)return;
+  gestionLegalAbriendo=true;
+  const botones=Array.from(document.querySelectorAll('#tablaCandidatos button.btn-accion'));
+  botones.forEach(b=>{b.disabled=true;});
+  try{
+    if(esObservadoLegal(candidato)){
+      const mensaje=document.getElementById('mensaje');
+      mensaje.className='mensaje ok';
+      mensaje.textContent='Cargando antecedentes de la observación...';
+      const detalles=await obtenerDetallesLegal();
+      const detalle=detalles.get(String(id));
+      if(!detalle)throw new Error('El candidato ya no figura en Legal. Actualice la lista.');
+      if(!candidatos.includes(candidato))throw new Error('La lista cambió. Vuelva a seleccionar el candidato.');
+      Object.assign(candidato,detalle);
+      mensaje.className='mensaje';
+    }
+    await abrirGestionEtapa(id);
+  }catch(error){
+    mostrarMensaje(error.message || 'No se pudieron cargar los antecedentes. Inténtelo nuevamente.', 'error');
+  }finally{
+    gestionLegalAbriendo=false;
+    botones.forEach(b=>{b.disabled=false;});
+  }
+}
+async function abrirGestionEtapa(id){
 
  
   candidatoActual =
@@ -3591,6 +3714,11 @@ if(esEdicionGTH){
       'ok'
     );
 
+
+    if(AREA==='LEGAL'){
+      await recargarLegal();
+      return;
+    }
 
     await cargarCandidatos();
 
