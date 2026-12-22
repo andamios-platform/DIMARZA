@@ -33,6 +33,22 @@
 .equipos-columna .equipos-opciones input{margin:0}
 .equipos-nota{margin:-4px 0 12px;color:#53687e;font-size:13px}
 @media(max-width:740px){.equipos-grid{grid-template-columns:1fr;gap:10px}}
+/* Calificación compacta: cuatro notas, promedio y escala al lado. */
+.calificacion-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(200px,1fr);gap:14px;margin-bottom:16px;align-items:stretch}
+.calificacion-tabla th,.calificacion-tabla td{text-align:center;padding:8px 5px}
+.calificacion-tabla th{background:#dbeec5;color:#17351b;font-size:12px}
+.calificacion-tabla td:first-child{background:#fff}
+.calificacion-tabla select{min-width:54px;max-width:82px;text-align:center;padding:6px;min-height:34px}
+.promedio-cal{font-size:19px;font-weight:700;display:block}
+.nivel-cal{font-size:11px;display:block;margin-top:3px;font-weight:700}
+.cal-bueno{background:#d7f1d9;color:#175523}.cal-regular{background:#fff3a8;color:#744d00}.cal-insuficiente{background:#ffe0df;color:#981d26}
+.escala-cal{display:grid;align-content:center;gap:4px;font-size:12px}
+.escala-cal div{display:flex;justify-content:space-between;gap:6px;border:1px solid #00000010;border-radius:4px;padding:5px 8px;font-weight:600}
+#criterioAutomatico{margin-top:2px;color:#52677d;font-size:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#criterioAutomatico[hidden],#btnCriterioAuto[hidden],#bloqueCalificacion[hidden]{display:none!important}
+#btnCriterioAuto{padding:4px 8px;font-size:11px;border-radius:4px}
+@media(max-width:900px){.calificacion-layout{grid-template-columns:1fr}.escala-cal{grid-template-columns:repeat(3,minmax(0,1fr))}.escala-cal div{flex-wrap:wrap}}
+@media(max-width:520px){.calificacion-tabla{min-width:460px}.escala-cal{grid-template-columns:1fr}}
 </style></head><body>
 <header><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><h1>Entrevista técnica — Soldadura</h1><p>DMZ-RH-PR01-F12 · Versión 00 · Calidad Técnica</p></div><a class="btn-volver" href="contratacion-calidad-tecnica.html">← Volver</a></div></header>
 <main><div class="notice" id="aviso" role="status" aria-live="polite">Cargando datos del candidato registrados por ATH y de la agenda de entrevista…</div><div class="row" id="accionesCarga" hidden style="margin-bottom:16px"><button type="button" id="btnReintentar">Reintentar carga</button><a href="contratacion-calidad-tecnica.html">Volver a Calidad Técnica</a></div>
@@ -55,7 +71,20 @@
 <section class="card"><h2>3. Conocimientos de áreas de trabajo en operaciones mineras</h2><p class="equipos-nota">Marque SÍ cuando el postulante conoce el equipo. Las respuestas en blanco se registrarán automáticamente como NO al guardar.</p><div id="equipos" class="equipos-grid"></div></section>
 <section class="card"><h2>4. Conocimientos de soldadura</h2><div class="qgrid" id="SOL"></div></section>
 <section class="card"><h2>5. Conocimientos de mecánica</h2><div class="qgrid" id="MEC"></div></section>
-<section class="card"><h2>6. Resultado de la entrevista</h2><div class="grid" id="final"></div><p class="note">Firma del entrevistador: se dejará en blanco en el PDF. No se calcula promedio.</p><div class="row"><button type="submit" disabled>Validar y guardar entrevista</button><button type="reset" class="secondary">Limpiar</button></div><div id="status" role="status" aria-live="polite"></div></section>
+<section class="card"><h2>6. Resultado de la entrevista</h2>
+<div id="bloqueCalificacion" hidden><h3 style="margin:0 0 10px">Calificación técnica (1 al 10)</h3>
+<div class="calificacion-layout">
+  <div class="wrap"><table class="calificacion-tabla">
+    <thead><tr><th scope="col">Conocimiento<br>de seguridad</th><th scope="col">Reconocimiento de<br>áreas de trabajo</th><th scope="col">Conocimiento<br>de soldadura</th><th scope="col">Conocimiento<br>de mecánica</th><th scope="col">Aceptación</th></tr></thead>
+    <tbody><tr id="calificacionNotas"></tr></tbody>
+  </table></div>
+  <div class="escala-cal" aria-label="Escala de calificación">
+    <div class="cal-bueno"><span>BUENO</span><span>7 – 10</span></div>
+    <div class="cal-regular"><span>REGULAR</span><span>4 – 6.99</span></div>
+    <div class="cal-insuficiente"><span>INSUFICIENTE</span><span>0 – 3.99</span></div>
+  </div>
+</div></div>
+<div class="grid" id="final"></div><p class="note">Firma del entrevistador: se dejará en blanco en el PDF.</p><div class="row"><button type="submit" disabled>Validar y guardar entrevista</button><button type="reset" class="secondary">Limpiar</button></div><div id="status" role="status" aria-live="polite"></div></section>
 </form></main>
 <script src="contratacion-api.js?v=20261215-fase4"></script>
 <script src="contratacion-soldadura-config.js?v=20261215-rigger"></script>
@@ -99,13 +128,53 @@ function conocimientoEquipo(i){
   return 'NO';
 }
 field('final','puestoClasifica','Puesto para el que clasifica','select',M.CARGOS.SOLDADURA);field('final','criterio','Criterio de clasificación','select',['CUMPLE','NO CUMPLE'],true);field('final','comentariosGenerales','Observaciones generales / motivo de NO CUMPLE','textarea').parentElement.className+=' full';
+const CAL_CAMPOS=['seguridad','areas','soldadura','mecanica'];
+const CAL_NOMBRES=['Conocimiento de seguridad','Reconocimiento de áreas de trabajo','Conocimiento de soldadura','Conocimiento de mecánica'];
+let criterioManual=false,calificacionDisponible=false;
+CAL_CAMPOS.forEach((k,i)=>{
+  const td=el('td'),sel=el('select',{id:'nota_'+k,'aria-label':CAL_NOMBRES[i]});
+  sel.required=false;sel.disabled=true;sel.append(el('option',{value:''},'—'));
+  for(let n=1;n<=10;n++)sel.append(el('option',{value:String(n)},String(n)));
+  sel.addEventListener('change',actualizarCalificacion);td.append(sel);$('calificacionNotas').append(td);
+});
+const celdaProm=el('td',{id:'celdaAceptacion'});
+celdaProm.append(el('output',{id:'promedioCal',className:'promedio-cal','aria-live':'polite'},'—'),el('span',{id:'nivelCal',className:'nivel-cal'},'Pendiente'));
+$('calificacionNotas').append(celdaProm);
+const autoInfo=el('div',{id:'criterioAutomatico'});autoInfo.hidden=true;
+autoInfo.append(el('span',{id:'textoCriterioAuto'}),el('button',{type:'button',className:'secondary',id:'btnCriterioAuto'},'Usar sugerencia'));
+$('criterio').parentElement.append(autoInfo);
+$('criterio').addEventListener('change',()=>{criterioManual=!!$('criterio').value;actualizarCalificacion();});
+$('btnCriterioAuto').addEventListener('click',()=>{criterioManual=false;actualizarCalificacion();});
+function notasF12(){return Object.fromEntries(CAL_CAMPOS.map(k=>[k,$('nota_'+k).value]));}
+function promedioF12(){
+  const notas=Object.values(notasF12());
+  if(notas.some(x=>!/^([1-9]|10)$/.test(x)))return null;
+  const promedio=notas.reduce((s,x)=>s+Number(x),0)/4;
+  return {promedio,nivel:promedio>=7?'BUENO':promedio>=4?'REGULAR':'INSUFICIENTE',criterioSugerido:promedio>=7?'CUMPLE':'NO CUMPLE'};
+}
+function configurarCalificacion(disponible){
+  calificacionDisponible=disponible===true;
+  $('bloqueCalificacion').hidden=!calificacionDisponible;autoInfo.hidden=!calificacionDisponible;
+  CAL_CAMPOS.forEach(k=>{$('nota_'+k).disabled=!calificacionDisponible;$('nota_'+k).required=calificacionDisponible;});
+  if(calificacionDisponible)actualizarCalificacion();
+}
+function actualizarCalificacion(){
+  if(!calificacionDisponible)return;
+  const c=promedioF12();
+  $('promedioCal').textContent=c?c.promedio.toFixed(2):'—';
+  $('nivelCal').textContent=c?c.nivel:'Pendiente';
+  $('celdaAceptacion').className=c?'cal-'+c.nivel.toLowerCase():'';
+  if(!criterioManual)$('criterio').value=c?c.criterioSugerido:'';
+  $('textoCriterioAuto').textContent=c?(criterioManual?'Sugerido: '+c.criterioSugerido+' · Selección manual':'Sugerido automáticamente según el promedio'):'Complete las cuatro notas para calcular el criterio.';
+  $('btnCriterioAuto').hidden=!criterioManual||!c;
+}
 const val=id=>$(id).value.trim(), radio=name=>document.querySelector('input[name="'+name+'"]:checked')?.value||'';
 function experiencia(){return Object.fromEntries(M.TIPOS.map(t=>[t,{anios:val(t+'_anios')||'0',meses:val(t+'_meses')||'0'}]));}
 function updateTotal(){try{const t=M.totalExperiencia(experiencia());$('total').textContent='Experiencia total: '+t.anios+' años y '+t.meses+' meses';}catch(e){$('total').textContent=e.message;}}
 function updateAcc(){const si=radio('accidente')==='SI';$('detalleAcc').hidden=!si;$('detalle').required=si;document.querySelectorAll('input[name="tipoAcc"]').forEach(x=>{x.required=si;x.disabled=!si;if(!si)x.checked=false;});if(!si)$('detalle').value='';}
 function getPayload(){const d=Object.fromEntries(generals.map(([id])=>[id,val(id)]));d.pretension='';d.otros='';if(!['INMEDIATA','OTRA'].includes(d.disponibilidad))throw Error('Seleccione la disponibilidad.');if(d.disponibilidad==='OTRA'){if(!d.disponibilidadDetalle)throw Error('Detalle la disponibilidad del candidato.');d.disponibilidad=d.disponibilidadDetalle;}delete d.disponibilidadDetalle;if(!entrevistadorFijo)throw Error('Debe configurarse un único entrevistador de Calidad Técnica.');d.entrevistador=entrevistadorFijo;d.especialidad='SOLDADURA';d.formato='DMZ-RH-PR01-F12';d.versionFormato='00';d.experiencia=experiencia();d.totalExperiencia=M.totalExperiencia(d.experiencia);d.procesos=Object.fromEntries(M.PROCESOS.map(p=>[p,{posiciones:M.POSICIONES.filter(pos=>$(p+'_'+pos).checked),homologado:val(p+'_hom'),observaciones:val(p+'_obs')}]));
-d.minas=M.MINAS.filter((m,i)=>$('mina_'+i).checked);d.equipos=Object.fromEntries(M.EQUIPOS.map((e,i)=>[e,conocimientoEquipo(i)]));d.accidente={tuvo:radio('accidente'),tipo:radio('tipoAcc'),detalle:val('detalle')};d.respuestas=M.preguntas().map(q=>({...q,respuesta:val(q.codigoPregunta)}));d.puestoClasifica=val('puestoClasifica');d.criterio=val('criterio');d.resultado=d.criterio==='CUMPLE'?'APTO':d.criterio==='NO CUMPLE'?'NO APTO':'';d.comentariosGenerales=val('comentariosGenerales');if(candidato){d.idCandidato=candidato.idCandidato;d.idRequerimiento=candidato.idRequerimiento;}return d;}
-$('experiencia').addEventListener('change',updateTotal);$('accidente').addEventListener('change',updateAcc);$('f').addEventListener('reset',()=>setTimeout(()=>{updateTotal();updateAcc();updateDisponibilidad();$('status').textContent='';},0));
+d.minas=M.MINAS.filter((m,i)=>$('mina_'+i).checked);d.equipos=Object.fromEntries(M.EQUIPOS.map((e,i)=>[e,conocimientoEquipo(i)]));d.accidente={tuvo:radio('accidente'),tipo:radio('tipoAcc'),detalle:val('detalle')};d.respuestas=M.preguntas().map(q=>({...q,respuesta:val(q.codigoPregunta)}));d.puestoClasifica=val('puestoClasifica');if(calificacionDisponible){if(!promedioF12())throw Error('Seleccione las cuatro calificaciones del 1 al 10.');d.calificacion=notasF12();}d.criterio=val('criterio');d.resultado=d.criterio==='CUMPLE'?'APTO':d.criterio==='NO CUMPLE'?'NO APTO':'';d.comentariosGenerales=val('comentariosGenerales');if(candidato){d.idCandidato=candidato.idCandidato;d.idRequerimiento=candidato.idRequerimiento;}return d;}
+$('experiencia').addEventListener('change',updateTotal);$('accidente').addEventListener('change',updateAcc);$('f').addEventListener('reset',()=>setTimeout(()=>{updateTotal();updateAcc();updateDisponibilidad();criterioManual=false;actualizarCalificacion();$('status').textContent='';},0));
 let candidato=null,guardadoConfirmado=false;
 const query=new URLSearchParams(location.search), idSolicitado=query.get('idCandidato');
 const modoDemo=Boolean(window.CN&&!CN.configured), submit=$('f').querySelector('button[type=submit]');
@@ -130,6 +199,7 @@ function completarCita(cita){
 }
 function mostrarFicha(){
  $('aviso').textContent=candidato?.datosAthSoldadura?'Datos de residencia y edad cargados desde ATH. Complete el grado académico, la profesión y la evaluación técnica.':'Datos del candidato cargados desde ATH. En registros anteriores aún puede completar los datos generales, o pedir a ATH que los registre.';
+ if(!calificacionDisponible)$('aviso').textContent+=' La nueva calificación técnica se activará al actualizar Apps Script. Por ahora se conserva el formulario anterior.';
  $('f').hidden=false;submit.textContent='Validar y guardar entrevista';submit.disabled=false;
 }
 async function preparar(){
@@ -137,6 +207,7 @@ async function preparar(){
  $('aviso').textContent='Cargando datos del candidato registrados por ATH y de la agenda de entrevista…';
  $('status').textContent='';
  if(modoDemo){
+  configurarCalificacion(true);
   $('aviso').textContent='Prueba con datos ficticios. No se envían ni guardan datos en Contratación.';
    asignarEntrevistador('Entrevistador de ejemplo');
   if(query.get('demo')==='1'&&/^DEMO-0[12]$/.test(idSolicitado||'')){
@@ -154,11 +225,11 @@ async function preparar(){
    try{candidato=entrada.candidato;completarCandidato(candidato);asignarEntrevistador(entrada.entrevistador);completarCita(entrada.agenda);lista=true;}catch(e){candidato=null;}
    if(lista){
     $('f').hidden=false;$('aviso').textContent='Datos cargados desde el panel de Calidad Técnica. Verificando sesión…';
-    await CN.requerir(['CALIDAD TECNICA','ADMINISTRADOR']);
+    configurarCalificacion((await CN.requerir(['CALIDAD TECNICA','ADMINISTRADOR'])).calificacionF12Disponible===true);
     mostrarFicha();return;
    }
   }
-  await CN.requerir(['CALIDAD TECNICA','ADMINISTRADOR']);
+  configurarCalificacion((await CN.requerir(['CALIDAD TECNICA','ADMINISTRADOR'])).calificacionF12Disponible===true);
   const [p,r,a]=await Promise.all([CN.call('listarPendientesArea',{area:'OPERACIONES'}),CN.call('listarResponsables',{proceso:'CALIDAD TECNICA'}),CN.call('listarAgendaEntrevistas')]);
   candidato=p.candidatos.find(c=>String(c.idCandidato)===idSolicitado&&M.especialidadCargo(c.cargo)==='SOLDADURA');
   if(!candidato)throw Error('El candidato no está disponible para su entrevista de Soldadura.');
@@ -191,10 +262,14 @@ $('f').addEventListener('submit',async e=>{
  try{
   const r=await CN.call('prepararEntrevistaSoldadura',d);
   if(r.guardado!==false||!r.validado)throw Error('Respuesta inesperada del servidor.');
+  const cal=promedioF12();
+  if(calificacionDisponible&&(r.calificacionF12Disponible!==true||!r.calificacion))throw Error('El servidor aún no tiene instalada la actualización de calificación F12. No se ha guardado la entrevista. Actualice Apps Script antes de continuar.');
+  if(calificacionDisponible&&(!cal||val('criterio')!==d.criterio||CAL_CAMPOS.some(k=>notasF12()[k]!==d.calificacion[k])||r.calificacion.promedio!==cal.promedio||r.calificacion.criterioSugerido!==cal.criterioSugerido||CAL_CAMPOS.some(k=>r.calificacion[k]!==Number(d.calificacion[k]))))throw Error('Las notas validadas por el servidor no coinciden. Revise y reintente.');
   $('status').className='ok';$('status').textContent=r.mensaje;
   if(r.habilitado!==true){$('status').textContent+=' El guardado aún no está habilitado.';return;}
   const accion=d.resultado==='APTO'?'derivar al candidato a ATH':'finalizar el proceso como NO APTO';
-  if(!confirm('¿Registrar esta entrevista, generar el PDF y '+accion+'?'))return;
+  const resumenCal=calificacionDisponible?'Promedio: '+cal.promedio.toFixed(2)+' ('+cal.nivel+'). Criterio final: '+d.criterio+(d.criterio!==cal.criterioSugerido?' (modificado manualmente)':'')+'. ':'';
+  if(!confirm(resumenCal+'¿Registrar esta entrevista, generar el PDF y '+accion+'?'))return;
   $('status').textContent='Registrando entrevista y generando PDF. Espere la confirmación.';
   const g=await CN.call('guardarEntrevistaSoldadura',d);
   if(g.guardado!==true||!g.idEntrevista||!g.urlPdf)throw Error('No se confirmó el guardado. Revise el panel antes de reintentar.');
@@ -215,5 +290,5 @@ $('f').addEventListener('submit',async e=>{
  finally{submit.disabled=guardadoConfirmado;}
 });
 preparar();
-updateAcc();updateTotal();
+updateAcc();updateTotal();actualizarCalificacion();
 </script></body></html>
