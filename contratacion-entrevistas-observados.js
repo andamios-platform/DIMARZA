@@ -458,7 +458,8 @@ function filtrarConObservadosOps() {
     REALIZADAS:'Entrevistas completadas, independientemente del resultado. Haz clic en una fecha para ordenar.',
     OBSERVADOS:'Entrevistas no realizadas: consulta el motivo registrado y reprograma cuando corresponda. Haz clic en una fecha para ordenar.'
   }[vistaEntrevistasActual] || '';
-  if (descripcion && !historialIngresosDisponible) descripcion.textContent += ' Historial de derivaciones no disponible; las fechas no verificables se muestran con —.';
+  if (descripcion && typeof historialIngresosCargando !== 'undefined' && historialIngresosCargando) descripcion.textContent += ' Cargando fechas de ingreso históricas…';
+  else if (descripcion && !historialIngresosDisponible) descripcion.textContent += ' Historial de derivaciones no disponible; las fechas no verificables se muestran con —.';
   [['PENDIENTES','subtabPendientes'],['REALIZADAS','subtabRealizadas'],['OBSERVADOS','subtabObservados']].forEach(([estado,id]) => {
     const boton = document.getElementById(id);
     if (boton) {
