@@ -778,8 +778,8 @@ async function cargarDatos(){
     db.incidencias=(inc||[]).map(mapIncidencia); db.movimientos=(mov||[]).map(mapMovimiento);
     if(!$('minaGlobal').options.length || $('minaGlobal').options.length===1) iniciarFiltros(true);
     actualizarListaTrabajadores(); generarSelectores(); generarSelectorDevolucion(); renderizar();
-    document.querySelector('.aviso').innerHTML='<b>Sincronizado con la base de datos de DIMARZA.</b>';
-  }catch(e){console.error(e); document.querySelector('.aviso').innerHTML='<b>Error de conexión:</b> '+escapar(e.message)+'<br><span class="ayuda">No se realizaron cambios locales.</span>';}
+    $('estadoConexion').hidden=true;
+  }catch(e){console.error(e); const aviso=$('estadoConexion'); aviso.innerHTML='<b>Error de conexión:</b> '+escapar(e.message)+'<br><span class="ayuda">No se realizaron cambios locales.</span>'; aviso.hidden=false;}
   finally{cargando=false;}
 }
 
