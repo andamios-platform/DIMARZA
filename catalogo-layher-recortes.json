@@ -838,18 +838,6 @@
       "referencia_catalogo": "4724.022"
     },
     {
-      "codigo": "4715022",
-      "descripcion": "GRAPA PARA PERFIL EN L",
-      "grupo": "GRAPAS",
-      "marca": "LAYHER",
-      "peso_unitario_kg": 3.4,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
-    },
-    {
       "codigo": "4713022",
       "descripcion": "GRAPA PARA PERFIL EN U O I",
       "grupo": "GRAPAS",
@@ -1809,18 +1797,6 @@
       "observacion": null
     },
     {
-      "codigo": "723281",
-      "descripcion": "PLATAFORMA DE ALUMINIO EXTENSIBLE DE 1.57X2.57",
-      "grupo": "PLATAFORMAS",
-      "marca": "LAYHER",
-      "peso_unitario_kg": 22,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
-    },
-    {
       "codigo": "3872307",
       "descripcion": "PLATAFORMA ROBUST TUBULAR 3.07 X 0.61 M, CON TRAMPILLA Y ESCALERILLA",
       "grupo": "PLATAFORMAS",
@@ -2566,18 +2542,6 @@
       "referencia_catalogo": "3800.009"
     },
     {
-      "codigo": "103800016",
-      "descripcion": "TORNILLO DE RETENCION 19MM (ALT.)",
-      "grupo": "TORNILLOS Y PASADORES",
-      "marca": "LAYHER",
-      "peso_unitario_kg": 0.08,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
-    },
-    {
       "codigo": "103800011",
       "descripcion": "TORNILLO DE RETENCION 19MM CORTO",
       "grupo": "TORNILLOS Y PASADORES",
@@ -3150,66 +3114,6 @@
       "observacion": null
     },
     {
-      "codigo": "01.06.109.00",
-      "descripcion": "AT-PAC – DIAGONAL 1.09 M, H=2.00",
-      "grupo": "AT-PAC",
-      "marca": "AT-PAC",
-      "peso_unitario_kg": 7.86,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
-    },
-    {
-      "codigo": "08.03.257.50",
-      "descripcion": "AT-PAC – PLATAFORMA ACERO 2.57 × 0.32",
-      "grupo": "AT-PAC",
-      "marca": "AT-PAC",
-      "peso_unitario_kg": 19.88,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
-    },
-    {
-      "codigo": "01.01.300.00",
-      "descripcion": "AT-PAC – VERTICAL 3.00 M",
-      "grupo": "AT-PAC",
-      "marca": "AT-PAC",
-      "peso_unitario_kg": 14.99,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
-    },
-    {
-      "codigo": "01.01.200.00",
-      "descripcion": "AT-PAC – VERTICAL 2.00 M",
-      "grupo": "AT-PAC",
-      "marca": "AT-PAC",
-      "peso_unitario_kg": 10.32,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
-    },
-    {
-      "codigo": "01.27.000.00",
-      "descripcion": "AT-PAC – BASE COLLARIN",
-      "grupo": "AT-PAC",
-      "marca": "AT-PAC",
-      "peso_unitario_kg": 2.43,
-      "fuente": null,
-      "pagina": null,
-      "figura": null,
-      "imagen": null,
-      "estado": "PENDIENTE_IDENTIFICACION"
-    },
-    {
       "codigo": "2613157",
       "descripcion": "HORIZONTAL ALLROUND LW EN U REFORZADA 1.57",
       "grupo": "HORIZONTALES",
@@ -3228,22 +3132,10 @@
   ],
   "sin_codigo": [
     {
-      "fila": 65,
-      "codigo": null,
-      "descripcion": "HORIZONTAL EN U REFORZADO ACERO 1.09",
-      "peso": "7,5"
-    },
-    {
-      "fila": 170,
+      "fila": 167,
       "codigo": null,
       "descripcion": "TACO DE MADERA 30 X 30 X 4 CM (ESPESOR ESTIMADO)",
       "peso": "2"
-    },
-    {
-      "fila": 213,
-      "codigo": null,
-      "descripcion": "SOLERA PREFABRICADA ROJA SAFESOUL",
-      "peso": "1,9"
     }
   ]
 }
