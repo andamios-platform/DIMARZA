@@ -83,9 +83,20 @@
       background: #07655f;
       color: #fff;
     }
+    #tabEntrevistas .columna-telefono-ops {
+      white-space: normal !important;
+      overflow-wrap: anywhere;
+    }
     #tabEntrevistas .telefono-ops {
+      display: block;
+      max-width: 100%;
+      min-width: 0;
       color: #213547;
       font-variant-numeric: tabular-nums;
+      white-space: pre-line !important;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      line-height: 1.35;
     }
 
     /* Pestañas de seguimiento de entrevistas. */
@@ -220,6 +231,20 @@
       return celda;
     }
 
+    function formatearTelefonosOps(telefono) {
+      if (!telefono) return '—';
+      // Separar teléfonos completos, sin alterar los grupos de dígitos de un solo número.
+      const partes = telefono
+        .replace(/(\d{9})[ \t]*-[ \t]*(?=\d{9}(?!\d))/g, '$1\n')
+        .replace(/(\d{9})[ \t]+(?=\d{9}(?!\d))/g, '$1\n')
+        .split(/\s*(?:\r?\n|[;,/|–—])\s*|\s+-\s*|\s*-\s+/)
+        .map(parte => parte.trim())
+        .filter(Boolean);
+      return partes.length > 1 && partes.every(parte => parte.replace(/\D/g, '').length >= 7)
+        ? partes.join('\n')
+        : telefono;
+    }
+
     function urlCVValida(archivo) {
       if (!archivo || typeof archivo !== 'string') return '';
       try {
@@ -291,7 +316,8 @@
         const celdaTelefono = crearCelda('', false, 'columna-telefono-ops');
         const textoTelefono = document.createElement('span');
         textoTelefono.className = 'telefono-ops';
-        textoTelefono.textContent = telefono || '—';
+        textoTelefono.textContent = formatearTelefonosOps(telefono);
+        if (telefono) textoTelefono.title = telefono;
         celdaTelefono.appendChild(textoTelefono);
 
         const celdaCV = crearCelda('', false, 'columna-cv-ops');
