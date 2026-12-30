@@ -1851,6 +1851,49 @@ tbody tr:last-child td {
 
 </div>
 
+<section id="indicadoresContratacion" hidden aria-labelledby="tituloIndicadoresContratacion" style="margin:0 0 18px">
+  <div class="ic-panel">
+    <div class="ic-cabecera"><h2 id="tituloIndicadoresContratacion">Indicadores de contratación</h2><button type="button" id="icActualizar" class="ic-refrescar">Actualizar</button></div>
+    <form id="icFiltros" class="ic-filtros">
+      <label>Desde<input type="date" id="icDesde"></label><label>Hasta<input type="date" id="icHasta"></label>
+      <label>Unidad minera<select id="icUnidad"><option value="">Todas las unidades</option></select></label>
+      <label>Cargo<select id="icCargo"><option value="">Todos los cargos</option></select></label>
+      <label>Requerimiento<select id="icReq"><option value="">Todos los requerimientos</option></select></label>
+      <div class="ic-acciones"><button type="submit" id="icAplicar">Aplicar filtros</button><button type="button" id="icLimpiar">Limpiar</button></div>
+    </form>
+    <div id="icPeriodo" class="ic-contexto">Historial completo · Pendientes actuales sin filtro de fecha</div>
+    <div id="icEstado" role="status" class="ic-estado">Cargando indicadores...</div>
+    <div id="icGrid" class="ic-grid" aria-live="polite"></div>
+    <p class="ic-nota">Personas únicas por indicador. Un candidato observado y posteriormente aprobado puede figurar en ambos resultados. La fecha corresponde al movimiento de cada etapa. Los pendientes y observados actuales se calculan al día de hoy, sin aplicar el rango de fechas.</p>
+    <p id="icNotaHistorial" class="ic-nota" hidden>Observaciones de entrevista: el historial anterior puede ser parcial si una cita fue reprogramada antes de conservar su observación.</p>
+  </div>
+</section>
+<style>
+.ic-panel{border:1px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:16px;color:#1e293b}
+.ic-cabecera{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.ic-cabecera h2{font-size:17px;font-weight:750;margin:0;color:#0f172a}
+.ic-filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;align-items:end;border-bottom:1px solid #e2e8f0;padding-bottom:14px}
+.ic-filtros label{font-size:11px;font-weight:700;color:#475569;display:grid;gap:5px;min-width:0}
+.ic-filtros input,.ic-filtros select{width:100%;min-width:0;background:#fff;color:#172033;border:1px solid #cbd5e1;border-radius:6px;padding:8px;font-size:12px;height:36px;box-sizing:border-box}
+.ic-panel button{border:1px solid #cbd5e1;background:white;color:#334155;padding:8px 11px;border-radius:6px;box-shadow:none;font-size:12px;white-space:nowrap;cursor:pointer}
+.ic-panel button[type=submit]{background:#2563eb;color:#fff;border-color:#2563eb}
+.ic-panel button:disabled{opacity:.6;cursor:wait}
+.ic-acciones{display:flex;gap:5px;flex-wrap:wrap}
+.ic-contexto,.ic-nota{color:#64748b;font-size:11px;line-height:1.45;margin:12px 0 0}
+.ic-estado{font-size:12px;color:#475569;margin:12px 0}
+.ic-estado:empty{display:none}
+.ic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:12px}
+.ic-etapa{background:white;border:1px solid #e2e8f0;border-top:3px solid #2563eb;border-radius:8px;padding:11px 12px;min-width:0}
+.ic-etapa h3{font-size:12px;font-weight:750;color:#334155;margin:0 0 11px}
+.ic-metricas{display:grid;grid-template-columns:repeat(auto-fit,minmax(91px,1fr));gap:10px 7px}
+.ic-metrica{min-width:0}
+.ic-metrica strong{display:block;font-size:25px;line-height:1.15;font-weight:750;font-variant-numeric:tabular-nums}
+.ic-metrica span{display:block;color:#475569;font-size:11px;line-height:1.3;margin-top:3px;overflow-wrap:anywhere}
+.ic-azul{color:#2563eb}.ic-verde{color:#15803d}.ic-rojo{color:#b91c1c}.ic-ambar{color:#a16207}.ic-gris{color:#475569}
+@media(max-width:900px){.ic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.ic-grid{grid-template-columns:1fr}.ic-cabecera{align-items:flex-start}.ic-filtros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
 <!-- =========================
      TIEMPOS PROMEDIO
 ========================== -->
@@ -2319,7 +2362,7 @@ document.addEventListener(
       const nombre = acceso.rol === 'CALIDAD TECNICA' ? 'Soldadura' : acceso.rol === 'RESIDENTE' ? 'Andamios' : 'Todas las especialidades';
       document.querySelector('.header h1').textContent='Seguimiento de Contratación — '+nombre;
       instalarEspecialidadAdmin();
-      if (acceso.rol==='RESIDENTE' && CN.modoActual()==='visualizacion') inicializarSolicitudesReasignacion();
+      if (acceso.rol==='RESIDENTE' && CN.modoActual()==='visualizacion') {inicializarSolicitudesReasignacion();inicializarIndicadoresContratacion();}
       if(CN.modoActual()==='contratacion')document.querySelector('.btn-volver').href='contratacion.html';
     } catch(error) { mostrarMensaje(error.message,'error'); document.querySelectorAll('form button, form input, form select, form textarea').forEach(x=>x.disabled=true); return; }
     await cargarPersonal();
@@ -4390,6 +4433,7 @@ function escapar(
 
 </script>
 <script src="contratacion-reasignaciones.js?v=20261230-1"></script>
+<script src="contratacion-indicadores.js?v=20261230-1"></script>
 <footer class="footer">
     <span style="display:inline-block;line-height:1.6">© 2026 DIMARZA | R.R. – W.C.<br>Todos los derechos reservados.</span>
 </footer>
