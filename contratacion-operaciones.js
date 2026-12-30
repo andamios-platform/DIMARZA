@@ -160,6 +160,7 @@ async function opsConfirmarGuardado(payload,idEsperado){
   return ultima;
 }
 
+let solicitudesReasigOps = new Map();
 let entrevistadoresOperaciones = [];
 let vistaEntrevistasActual = 'PENDIENTES';
 let filtroEntrevistadorSeleccionado = '';
@@ -461,6 +462,7 @@ async function cargarOperaciones() {
     historialIngresosDisponible = !historialIngresosCargando;
     renderizarAgenda();
     renderizarEntrevistas();
+    void CN.call('listarSolicitudesReasignacion').then(r=>{if(version!==versionCargaOperaciones)return;solicitudesReasigOps=new Map((r.solicitudes||[]).filter(x=>['PENDIENTE','PROCESANDO','REVISAR'].includes(x.estado)).map(x=>[String(x.idCandidato),x]));renderizarAgenda();}).catch(e=>console.warn('Solicitudes de reasignación:',e.message));
     for (const id of ['contenidoAgenda', 'contenidoEntrevistas']) {
       document.getElementById(id).setAttribute('aria-busy', 'false');
     }
@@ -847,12 +849,12 @@ function crearFilaAgenda(
               : 'Programar'
           }
         </button>
-        ${['EN PROCESO','OBSERVADO'].includes(String(candidato.estadoGeneral || '').trim().toUpperCase()) && !entrevistasRealizadas.some(e => String(e.idCandidato) === String(candidato.idCandidato)) && (!agenda || ['PROGRAMADA','REPROGRAMADA','NO REALIZADA'].includes(estado)) ? `<button type="button" class="btn-agenda secundario"
+        ${['EN PROCESO','OBSERVADO'].includes(String(candidato.estadoGeneral || '').trim().toUpperCase()) && !entrevistasRealizadas.some(e => String(e.idCandidato) === String(candidato.idCandidato)) && (!agenda || ['PROGRAMADA','REPROGRAMADA','NO REALIZADA'].includes(estado)) ? (solicitudesReasigOps.has(String(candidato.idCandidato)) ? `<span style="display:block;margin-top:6px;color:#996400;font-weight:600;font-size:11px">${solicitudesReasigOps.get(String(candidato.idCandidato)).estado==='PENDIENTE'?'Pendiente de aprobación':'Solicitud en revisión'}</span>` : `<button type="button" class="btn-agenda secundario"
           style="display:block;margin-top:6px"
           data-candidato-reasignar="${escaparHTML(candidato.idCandidato)}"
           onclick="abrirReasignacionOps(this.dataset.candidatoReasignar)">
-          Reasignar
-        </button>` : ''}
+          Solicitar reasignación
+        </button>`) : ''}
 
       </td>
 
@@ -4800,6 +4802,7 @@ async function abrirReasignacionOps(idCandidato) {
   const c = candidatosOperaciones.find(x => String(x.idCandidato) === String(idCandidato));
   if (!c) return alert('El candidato ya no está disponible en Operaciones.');
   if (document.getElementById('dialogReasignarOps')) return;
+  if (solicitudesReasigOps.has(String(idCandidato))) return alert('Este candidato ya tiene una solicitud pendiente o en revisión.');
   const tokenSesion = sessionStorage.getItem('dimarzaSesionContratacion');
   if (!tokenSesion) {
     alert('Para reasignar, ingrese nuevamente a Contratación. Solo será necesario una vez por sesión.');
@@ -4811,15 +4814,15 @@ async function abrirReasignacionOps(idCandidato) {
   d.id = 'dialogReasignarOps';
   d.style.cssText = 'width:min(540px,92vw);max-height:90vh;overflow:auto;border:1px solid #cbd5e1;border-radius:12px;padding:24px;color:#172033';
   d.innerHTML = `<form id="formReasignarOps" style="display:grid;gap:12px">
-    <h2 style="margin:0">Reasignar requerimiento</h2>
+    <h2 style="margin:0">Solicitar reasignación</h2>
     <strong id="nombreReasignarOps"></strong>
     <div id="origenReasignarOps"></div>
     <label>Nuevo requerimiento<select required id="destinoReasignarOps" style="display:block;width:100%;padding:9px" disabled><option value="">Cargando requerimientos...</option></select></label>
     <label>Motivo de reasignación<textarea required maxlength="500" id="motivoReasignarOps" style="display:block;width:100%;box-sizing:border-box;padding:9px" rows="3"></textarea></label>
     <label>Responsable<select required id="responsableReasignarOps" style="display:block;width:100%;box-sizing:border-box;padding:9px" disabled><option value="">Cargando responsables...</option></select></label>
-    <small>La agenda anterior se archivará y el nuevo requerimiento quedará pendiente de programar. El código del candidato no cambia.</small>
+    <small>El residente deberá aprobar la solicitud desde Visualización. Hasta entonces, el candidato y su agenda permanecerán en el requerimiento actual.</small>
     <div id="mensajeReasignarOps" role="status"></div>
-    <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="cancelarReasignarOps" class="btn-agenda secundario">Cancelar</button><button type="submit" id="guardarReasignarOps" class="btn-agenda" disabled>Reasignar candidato</button></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="cancelarReasignarOps" class="btn-agenda secundario">Cancelar</button><button type="submit" id="guardarReasignarOps" class="btn-agenda" disabled>Enviar solicitud</button></div>
     </form>`;
   document.body.appendChild(d);
   const el = id => d.querySelector('#' + id);
@@ -4859,15 +4862,16 @@ async function abrirReasignacionOps(idCandidato) {
     if (ocupado || !select.value || !responsable.value) return;
     ocupado = true; guardar.disabled = true;
     el('cancelarReasignarOps').disabled = true;
-    mensaje.textContent = 'Guardando reasignación...';
+    mensaje.textContent = 'Enviando solicitud al residente...';
     try {
-      const payload = {accion:'reasignarRequerimiento',idCandidato:c.idCandidato,idRequerimientoOrigen:c.idRequerimiento,idRequerimientoDestino:select.value,motivo:el('motivoReasignarOps').value.trim(),responsable:responsable.value,tokenSesion};
+      const payload = {accion:'solicitarReasignacion',idCandidato:c.idCandidato,idRequerimientoOrigen:c.idRequerimiento,idRequerimientoDestino:select.value,motivo:el('motivoReasignarOps').value.trim(),responsable:responsable.value,tokenSesion};
       const r = await CN.fetch(API_CONTRATACION,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
       const j = await r.json();
-      if (!r.ok || j.ok !== true || String(j.idRequerimiento) !== String(payload.idRequerimientoDestino)) throw Error(j.mensaje || 'El servidor no confirmó la reasignación.');
+      if (!r.ok || j.ok !== true || !j.idSolicitud || j.estado !== 'PENDIENTE') throw Error(j.mensaje || 'El servidor no confirmó la solicitud.');
+      solicitudesReasigOps.set(String(c.idCandidato),{estado:'PENDIENTE'});
       d.close();
-      await cargarOperaciones();
-      alert(j.mensaje || 'Reasignación completada.');
+      renderizarAgenda();
+      alert(j.mensaje || 'Solicitud enviada al residente.');
     } catch(e) { mensaje.textContent = e.message; }
     finally { ocupado = false; actualizarBoton(); el('cancelarReasignarOps').disabled = false; }
   };

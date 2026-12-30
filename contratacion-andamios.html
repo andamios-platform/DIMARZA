@@ -1905,6 +1905,7 @@ tbody tr:last-child td {
     >
       Seguimiento por persona
     </button>
+    <button type="button" class="pestana" id="btnPestanaReasignaciones" style="display:none" onclick="cambiarPestana('reasignaciones')">Solicitudes de reasignación <span id="conteoReasignaciones"></span></button>
 
   </div>
 
@@ -2080,6 +2081,15 @@ tbody tr:last-child td {
 
   </div>
 
+  <div id="vistaReasignaciones" class="contenido-pestana">
+    <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div class="titulo-card" style="margin:0">Solicitudes de reasignación</div>
+      <div style="display:flex;gap:8px;align-items:center"><select id="filtroReasignaciones" aria-label="Filtrar solicitudes" style="padding:9px;border:1px solid #cbd5e1;border-radius:7px"><option value="PENDIENTE">Pendientes</option><option value="HISTORIAL">Historial</option><option value="TODOS">Todas</option></select><button type="button" id="actualizarReasignaciones">Actualizar</button></div>
+    </div>
+    <p style="color:#64748b;font-size:13px;margin:12px 0">El requerimiento y la agenda del candidato solo cambiarán si el residente aprueba la solicitud.</p>
+    <div id="estadoReasignaciones" role="status" style="margin:10px 0;color:#475569"></div>
+    <div class="tabla-contenedor"><table><thead><tr><th>FECHA</th><th>CANDIDATO / CARGO</th><th>REQUERIMIENTO ACTUAL</th><th>REQUERIMIENTO SOLICITADO</th><th>SOLICITANTE / MOTIVO</th><th>ESTADO</th><th>ACCIÓN</th></tr></thead><tbody id="tablaReasignaciones"></tbody></table></div>
+  </div>
 
 </section>
 
@@ -2309,6 +2319,7 @@ document.addEventListener(
       const nombre = acceso.rol === 'CALIDAD TECNICA' ? 'Soldadura' : acceso.rol === 'RESIDENTE' ? 'Andamios' : 'Todas las especialidades';
       document.querySelector('.header h1').textContent='Seguimiento de Contratación — '+nombre;
       instalarEspecialidadAdmin();
+      if (acceso.rol==='RESIDENTE' && CN.modoActual()==='visualizacion') inicializarSolicitudesReasignacion();
       if(CN.modoActual()==='contratacion')document.querySelector('.btn-volver').href='contratacion.html';
     } catch(error) { mostrarMensaje(error.message,'error'); document.querySelectorAll('form button, form input, form select, form textarea').forEach(x=>x.disabled=true); return; }
     await cargarPersonal();
@@ -2642,15 +2653,17 @@ function cambiarPestana(
     );
 
 
-  const mostrarPersonas =
-    pestana === 'personas';
+  const mostrarPersonas = pestana === 'personas';
+  const mostrarReasignaciones = pestana === 'reasignaciones' && CN.modoActual()==='visualizacion' && CN.sesion().rol==='RESIDENTE';
+  document.getElementById('vistaReasignaciones').classList.toggle('activa',mostrarReasignaciones);
+  document.getElementById('btnPestanaReasignaciones').classList.toggle('activa',mostrarReasignaciones);
 
 
   vistaRequerimientos
     .classList
     .toggle(
       'activa',
-      !mostrarPersonas
+      !mostrarPersonas && !mostrarReasignaciones
     );
 
 
@@ -2666,7 +2679,7 @@ function cambiarPestana(
     .classList
     .toggle(
       'activa',
-      !mostrarPersonas
+      !mostrarPersonas && !mostrarReasignaciones
     );
 
 
@@ -2677,6 +2690,7 @@ function cambiarPestana(
       mostrarPersonas
     );
   if (mostrarPersonas) cargarSeguimientoPersonas();
+  if (mostrarReasignaciones) cargarSolicitudesReasignacion();
 
 }
 
@@ -4375,6 +4389,7 @@ function escapar(
 
 
 </script>
+<script src="contratacion-reasignaciones.js?v=20261230-1"></script>
 <footer class="footer">
     <span style="display:inline-block;line-height:1.6">© 2026 DIMARZA | R.R. – W.C.<br>Todos los derechos reservados.</span>
 </footer>
