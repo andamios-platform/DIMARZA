@@ -1338,7 +1338,19 @@ tbody tr:last-child td {
   }
 
 }
-  /* Cierre de requerimientos */
+  /* Filtros de seguimiento y documentos de reasignación */
+.filtros-personas{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;padding:13px 15px;margin:0 0 16px;border:1px solid #e2e8f0;background:#f8fafc;border-radius:10px}
+.filtros-personas .filtro-persona{display:flex;flex-direction:column;gap:5px;min-width:185px}
+.filtros-personas label{font-size:12px;font-weight:700;color:#475569}
+.filtros-personas select{width:100%;min-height:38px;padding:8px 30px 8px 11px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;font:inherit;font-size:13px;color:#1e293b}
+.filtros-personas .limpiar-filtros{background:#e2e8f0;color:#334155;min-height:38px;padding:8px 12px;border-radius:7px}
+.filtros-personas .conteo-personas{margin-left:auto;padding-bottom:10px;font-size:12px;color:#64748b}
+.documentos-reasignacion{display:flex;flex-direction:column;gap:5px;min-width:90px;align-items:center;white-space:normal}
+.documentos-reasignacion a{display:inline-block;text-align:center;min-width:76px;border:1px solid #c7d8ef;border-radius:6px;padding:6px 9px;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.documentos-reasignacion a:hover{background:#dbeafe}
+.documentos-reasignacion small{font-size:11px;color:#64748b;text-align:center}
+@media(max-width:640px){.filtros-personas .filtro-persona{flex:1 1 100%;min-width:0}.filtros-personas .conteo-personas{margin-left:0;padding:0}}
+/* Cierre de requerimientos */
 .estado-finalizado { background:#dbeafe; color:#1e40af; }
 .estado-cancelado { background:#fee2e2; color:#991b1b; }
 .acciones-cierre { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; }
@@ -2078,6 +2090,18 @@ tbody tr:last-child td {
       Seguimiento por persona
     </div>
 
+    <div class="filtros-personas">
+      <div class="filtro-persona">
+        <label for="filtroUnidadPersonas">Unidad minera</label>
+        <select id="filtroUnidadPersonas" disabled onchange="actualizarRequerimientosFiltroPersonas(); pintarSeguimientoPersonas()"><option value="">Todas las unidades</option></select>
+      </div>
+      <div class="filtro-persona">
+        <label for="filtroReqPersonas">Requerimiento</label>
+        <select id="filtroReqPersonas" disabled onchange="pintarSeguimientoPersonas()"><option value="">Todos los requerimientos</option></select>
+      </div>
+      <button class="limpiar-filtros" id="limpiarFiltrosPersonas" type="button" disabled onclick="limpiarFiltrosSeguimientoPersonas()">Limpiar filtros</button>
+      <span id="conteoPersonasFiltro" class="conteo-personas" role="status" aria-live="polite"></span>
+    </div>
 
     <div class="tabla-contenedor">
 
@@ -2131,7 +2155,7 @@ tbody tr:last-child td {
     </div>
     <p style="color:#64748b;font-size:13px;margin:12px 0">El requerimiento y la agenda del candidato solo cambiarán si el residente aprueba la solicitud.</p>
     <div id="estadoReasignaciones" role="status" style="margin:10px 0;color:#475569"></div>
-    <div class="tabla-contenedor"><table><thead><tr><th>FECHA</th><th>CANDIDATO / CARGO</th><th>REQUERIMIENTO ACTUAL</th><th>REQUERIMIENTO SOLICITADO</th><th>SOLICITANTE / MOTIVO</th><th>ESTADO</th><th>ACCIÓN</th></tr></thead><tbody id="tablaReasignaciones"></tbody></table></div>
+    <div class="tabla-contenedor"><table><thead><tr><th>FECHA</th><th>CANDIDATO / CARGO</th><th>REQUERIMIENTO ACTUAL</th><th>REQUERIMIENTO SOLICITADO</th><th>SOLICITANTE / MOTIVO</th><th>CV / CUL</th><th>ESTADO</th><th>ACCIÓN</th></tr></thead><tbody id="tablaReasignaciones"></tbody></table></div>
   </div>
 
 </section>
@@ -2217,6 +2241,7 @@ const API_PERSONAL =
 let seguimientoPersonas = [];
 let entrevistasEditables = new Set();
 let solicitudSeguimientoControl = 0;
+let seguimientoPersonasDisponible = false;
 
 /* =====================================================
    CIERRE DE REQUERIMIENTOS - RESIDENTE
@@ -3794,23 +3819,46 @@ function formatearDuracionMinutos(
    CARGAR SEGUIMIENTO POR PERSONA
 ===================================================== */
 
-async function cargarSeguimientoPersonas() {
-  const tbody = document.getElementById('tablaSeguimientoPersonas');
-  const solicitud=++solicitudSeguimientoControl;
-  try {
-    const [resultado,estadoEntrevistas]=await Promise.all([
-      CN.call('listarSeguimientoPersonas'),
-      cargarEntrevistasControl()
-    ]);
-    if(solicitud!==solicitudSeguimientoControl)return;
-    if(!Array.isArray(resultado.personas))throw Error('El seguimiento no tiene el formato esperado.');
-    const personas=resultado.personas.filter(coincideEspecialidadAdmin)
-      .map(p=>agregarEstadoEntrevistaControl(p,estadoEntrevistas.observadas));
-    seguimientoPersonas=personas;
-    // Se conserva el permiso original para editar entrevistas de Andamios.
-    entrevistasEditables=new Set(['RESIDENTE','ADMINISTRADOR'].includes(CN.sesion().rol)
-      ?estadoEntrevistas.entrevistas.filter(x=>x.especialidad==='ANDAMIOS').map(x=>String(x.idCandidato))
-      :[]);
+function opcionesFiltroPersonas(select, filas, campo, etiquetaTodos){
+  const anterior=select.value;
+  const opciones=new Map();
+  filas.forEach(p=>{
+    const nombre=String(p[campo]??'').trim(), valor=CN.norm(nombre);
+    if(valor&&!opciones.has(valor))opciones.set(valor,nombre);
+  });
+  const lista=[...opciones.entries()].sort((a,b)=>a[1].localeCompare(b[1],'es',{numeric:true}));
+  select.replaceChildren(new Option(etiquetaTodos,''));
+  lista.forEach(([valor,nombre])=>select.add(new Option(nombre,valor)));
+  select.value=opciones.has(anterior)?anterior:'';
+  select.disabled=!seguimientoPersonasDisponible||!lista.length;
+}
+
+function actualizarRequerimientosFiltroPersonas(){
+  const unidad=document.getElementById('filtroUnidadPersonas').value;
+  const filas=seguimientoPersonas.filter(p=>!unidad||CN.norm(p.unidad)===unidad);
+  opcionesFiltroPersonas(document.getElementById('filtroReqPersonas'),filas,'idRequerimiento','Todos los requerimientos');
+}
+
+function sincronizarFiltrosPersonas(){
+  opcionesFiltroPersonas(document.getElementById('filtroUnidadPersonas'),seguimientoPersonas,'unidad','Todas las unidades');
+  actualizarRequerimientosFiltroPersonas();
+  document.getElementById('limpiarFiltrosPersonas').disabled=!seguimientoPersonasDisponible||!seguimientoPersonas.length;
+}
+
+function limpiarFiltrosSeguimientoPersonas(){
+  document.getElementById('filtroUnidadPersonas').value='';
+  document.getElementById('filtroReqPersonas').value='';
+  actualizarRequerimientosFiltroPersonas();
+  pintarSeguimientoPersonas();
+}
+
+function pintarSeguimientoPersonas(){
+  if(!seguimientoPersonasDisponible)return;
+  const tbody=document.getElementById('tablaSeguimientoPersonas');
+  const unidad=document.getElementById('filtroUnidadPersonas').value;
+  const req=document.getElementById('filtroReqPersonas').value;
+  const personas=seguimientoPersonas.filter(p=>(!unidad||CN.norm(p.unidad)===unidad)&&(!req||CN.norm(p.idRequerimiento)===req));
+  document.getElementById('conteoPersonasFiltro').textContent=personas.length+' de '+seguimientoPersonas.length+' personas';
     if (!personas.length) {
 
       tbody.innerHTML = `
@@ -3821,7 +3869,7 @@ async function cargarSeguimientoPersonas() {
             colspan="9"
             class="vacio"
           >
-            No existen personas en seguimiento.
+            ${seguimientoPersonas.length ? 'No hay personas que coincidan con los filtros seleccionados.' : 'No existen personas en seguimiento.'}
           </td>
 
         </tr>
@@ -3912,10 +3960,35 @@ async function cargarSeguimientoPersonas() {
 
 ).join('');
 
+}
+
+async function cargarSeguimientoPersonas() {
+  const tbody = document.getElementById('tablaSeguimientoPersonas');
+  const solicitud=++solicitudSeguimientoControl;
+  try {
+    const [resultado,estadoEntrevistas]=await Promise.all([
+      CN.call('listarSeguimientoPersonas'),
+      cargarEntrevistasControl()
+    ]);
+    if(solicitud!==solicitudSeguimientoControl)return;
+    if(!Array.isArray(resultado.personas))throw Error('El seguimiento no tiene el formato esperado.');
+    const personas=resultado.personas.filter(coincideEspecialidadAdmin)
+      .map(p=>agregarEstadoEntrevistaControl(p,estadoEntrevistas.observadas));
+    seguimientoPersonas=personas;
+    // Se conserva el permiso original para editar entrevistas de Andamios.
+    entrevistasEditables=new Set(['RESIDENTE','ADMINISTRADOR'].includes(CN.sesion().rol)
+      ?estadoEntrevistas.entrevistas.filter(x=>x.especialidad==='ANDAMIOS').map(x=>String(x.idCandidato))
+      :[]);
+    seguimientoPersonasDisponible=true;
+    sincronizarFiltrosPersonas();
+    pintarSeguimientoPersonas();
   } catch (error) {
     if(solicitud!==solicitudSeguimientoControl)return;
     seguimientoPersonas=[];
     entrevistasEditables=new Set();
+    seguimientoPersonasDisponible=false;
+    sincronizarFiltrosPersonas();
+    document.getElementById("conteoPersonasFiltro").textContent="";
 
 
     console.error(
@@ -4432,7 +4505,7 @@ function escapar(
 
 
 </script>
-<script src="contratacion-reasignaciones.js?v=20261230-1"></script>
+<script src="contratacion-reasignaciones.js?v=20261231-documentos"></script>
 <script src="contratacion-indicadores.js?v=20261230-1"></script>
 <footer class="footer">
     <span style="display:inline-block;line-height:1.6">© 2026 DIMARZA | R.R. – W.C.<br>Todos los derechos reservados.</span>

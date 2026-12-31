@@ -2,6 +2,32 @@
 let solicitudesResidente = [];
 let cargaSolicitudesResidente = 0;
 let resolviendoSolicitudResidente = false;
+let documentosSolicitudesResidente = new Map();
+let estadoDocumentosSolicitudes = 'sin-cargar';
+
+function urlDocumentoReasignacion(archivo){
+  if(typeof archivo!=='string'||!archivo.trim())return '';
+  try{
+    const url=new URL(archivo.trim());
+    return url.protocol==='https:'&&!url.username&&!url.password&&['drive.google.com','docs.google.com'].includes(url.hostname.toLowerCase())?url.href:'';
+  }catch(_){return '';}
+}
+
+function mostrarDocumentosReasignacion(td,r){
+  const box=document.createElement('div');box.className='documentos-reasignacion';td.append(box);
+  const candidato=documentosSolicitudesResidente.get(String(r.idCandidato??'').trim());
+  for(const [tipo,campo] of [['CV','cv'],['CUL','archivoCul']]){
+    const url=urlDocumentoReasignacion(candidato?candidato[campo]:r[campo]);
+    if(url){
+      const enlace=document.createElement('a');enlace.href=url;enlace.target='_blank';enlace.rel='noopener noreferrer';
+      enlace.textContent='Ver '+tipo;enlace.setAttribute('aria-label','Ver '+tipo+' de '+(r.nombre||'candidato'));box.append(enlace);
+    }else{
+      const aviso=document.createElement('small');
+      aviso.textContent=tipo+': '+(estadoDocumentosSolicitudes==='cargando'?'consultando…':candidato&&!candidato[campo]?'no adjuntado':'no disponible');
+      box.append(aviso);
+    }
+  }
+}
 function inicializarSolicitudesReasignacion(){
   document.getElementById('btnPestanaReasignaciones').style.display='';
   document.getElementById('filtroReasignaciones').addEventListener('change',pintarSolicitudesReasignacion);
@@ -17,11 +43,33 @@ async function cargarSolicitudesReasignacion(){
     if(seq!==cargaSolicitudesResidente)return;
     if(!Array.isArray(r.solicitudes))throw Error('Respuesta incompleta.');
     solicitudesResidente=r.solicitudes;
+    documentosSolicitudesResidente=new Map();
+    estadoDocumentosSolicitudes=solicitudesResidente.length?'cargando':'listo';
     estado.textContent='';
     pintarSolicitudesReasignacion();
+    // Consultar documentos solo si hay solicitudes y con la misma sesión del residente.
+    if(solicitudesResidente.length){
+      try{
+        const docs=await CN.call('listarCandidatos',{vistaLigera:true},'visualizacion');
+        if(seq!==cargaSolicitudesResidente)return;
+        if(!Array.isArray(docs.candidatos))throw Error('Respuesta de documentos incompleta.');
+        const ids=new Set(solicitudesResidente.map(x=>String(x.idCandidato??'').trim()).filter(Boolean));
+        documentosSolicitudesResidente=new Map(docs.candidatos.filter(c=>ids.has(String(c.idCandidato??'').trim())).map(c=>[String(c.idCandidato).trim(),{cv:c.cv,archivoCul:c.archivoCul}]));
+        estadoDocumentosSolicitudes='listo';
+      }catch(error){
+        if(seq!==cargaSolicitudesResidente)return;
+        estadoDocumentosSolicitudes='error';
+        estado.textContent='Las solicitudes se cargaron, pero no fue posible verificar los documentos. Presione Actualizar para reintentar.';
+        console.warn('Documentos de reasignación:',error.message);
+      }
+      pintarSolicitudesReasignacion();
+    }
   }catch(e){
     if(seq!==cargaSolicitudesResidente)return;
     estado.textContent='No se pudieron cargar las solicitudes: '+e.message;
+    solicitudesResidente=[];
+    documentosSolicitudesResidente=new Map();
+    estadoDocumentosSolicitudes='sin-cargar';
     document.getElementById('tablaReasignaciones').replaceChildren();
     document.getElementById('conteoReasignaciones').textContent='';
   }
@@ -32,13 +80,14 @@ function pintarSolicitudesReasignacion(){
   const filtro=document.getElementById('filtroReasignaciones').value;
   const lista=solicitudesResidente.filter(r=>filtro==='TODOS'||(filtro==='PENDIENTE'?r.estado==='PENDIENTE':r.estado!=='PENDIENTE'));
   const tbody=document.getElementById('tablaReasignaciones');tbody.replaceChildren();
-  if(!lista.length){const tr=tbody.insertRow(),td=tr.insertCell();td.colSpan=7;td.className='vacio';td.textContent=filtro==='PENDIENTE'?'No hay solicitudes pendientes de aprobación.':'No hay solicitudes en este filtro.';return;}
+  if(!lista.length){const tr=tbody.insertRow(),td=tr.insertCell();td.colSpan=8;td.className='vacio';td.textContent=filtro==='PENDIENTE'?'No hay solicitudes pendientes de aprobación.':'No hay solicitudes en este filtro.';return;}
   const colores={PENDIENTE:'#9a6700',APROBADA:'#15803d',RECHAZADA:'#b42318',PROCESANDO:'#1d4ed8',REVISAR:'#b42318'};
   for(const r of lista){
     const tr=tbody.insertRow();
     const celda=(principal,secundario)=>{const td=tr.insertCell();td.style.whiteSpace='normal';const strong=document.createElement('div');strong.textContent=principal||'—';td.append(strong);if(secundario){const small=document.createElement('small');small.style.cssText='display:block;color:#64748b;overflow-wrap:anywhere;margin-top:4px';small.textContent=secundario;td.append(small);}return td;};
     celda(r.fechaSolicitud);celda(r.nombre,[r.idCandidato,r.cargo].filter(Boolean).join(' · '));
     celda(r.origen,r.unidadOrigen);celda(r.destino,r.unidadDestino);celda(r.responsable,r.motivo);
+    mostrarDocumentosReasignacion(tr.insertCell(),r);
     const est=celda(r.estado,[r.fechaResolucion,r.rolResolucion,r.observacion].filter(Boolean).join(' · '));est.firstChild.style.cssText='font-weight:700;color:'+(colores[r.estado]||'#475569');
     const accion=tr.insertCell();
     if(r.estado==='PENDIENTE'){
