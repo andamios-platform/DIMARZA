@@ -1097,7 +1097,7 @@ h1{
 
 </div>
 
-<div class="baja-historial"><strong>Historial de bajas:</strong> los registros se conservan en el maestro. <a href="https://docs.google.com/spreadsheets/d/1orei1518r8AB-gTwGJt1r0N-yaZPDqotcQuPqrYc-f0/edit#gid=1273664980" target="_blank" rel="noopener">Ver HISTORIAL_BAJAS</a>.</div>
+
 <div
   id="contador"
   class="contador"
@@ -2132,7 +2132,7 @@ async function confirmarEliminacion(){
   await bajaRegistrar_(herramienta.id,datos.motivo,datos.responsable,herramienta.codigo);
   cerrarModalEliminar();
   await buscarHerramientas(limpiarTexto(document.getElementById('terminoBusqueda').value));
-  mostrarMensaje('✅ Baja registrada sin borrar filas: ID '+herramienta.id+' · Código '+(herramienta.codigo||'S/C')+'. Consulta HISTORIAL_BAJAS.','exito');
+  mostrarMensaje('✅ Baja registrada sin borrar filas: ID '+herramienta.id+' · Código '+(herramienta.codigo||'S/C')+'. Consulta la pestaña Historial de bajas.','exito');
  }catch(error){console.error(error);mostrarMensaje('No se confirmó la baja: '+error.message,'error');}
  finally{boton.disabled=false;boton.textContent=original;}
 }
@@ -2889,7 +2889,7 @@ async function confirmarEliminarPorFecha(){
   cerrarModalEliminarFecha();
   await buscarPorFecha();
   mostrarMensajeFecha(completadas+' de '+pendientes.length+' bajas registradas (sin borrar filas).'+
-    (errores.length?' Pendientes/errores: '+errores.slice(0,4).join(' | '):' Consulta HISTORIAL_BAJAS.'),errores.length?'error':'info');
+    (errores.length?' Pendientes/errores: '+errores.slice(0,4).join(' | '):' Consulta la pestaña Historial de bajas.'),errores.length?'error':'info');
  }catch(err){console.error(err);mostrarMensajeFecha('Proceso interrumpido; '+completadas+' bajas confirmadas. '+err.message,'error');}
  finally{boton.disabled=false;boton.innerHTML=original;}
 }
@@ -2957,6 +2957,6 @@ function escaparHtml(valor){
 
 </script>
 
-<script src="herramientas-unidades.js?v=20261231-1" data-mode="baja"></script>
+<script src="herramientas-unidades.js?v=20261231-historial" data-mode="baja"></script>
 </body>
 </html>

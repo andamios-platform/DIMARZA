@@ -13,6 +13,7 @@ const legacy=document.querySelector('body > .app, body > .contenedor');
 if(!legacy)return;
 const css=document.createElement('style');
 css.textContent='[data-du-legacy][hidden],.du-panel[hidden]{display:none!important}.du-selector,.du-panel{font:14px/1.5 Arial,sans-serif;box-sizing:border-box;width:min(1280px,calc(100% - 32px));margin:16px auto;color:#19334d}.du-selector{background:#fff;border:1px solid #d9e2ec;border-left:5px solid #17659c;border-radius:13px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:0 4px 12px #18344c0d}.du-selector label{display:block;font-size:12px;color:#53677b;font-weight:700}.du-selector select,.du-panel input,.du-panel select,.du-panel textarea{padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#19334d;font:inherit;box-sizing:border-box;max-width:100%}.du-selector select{min-width:235px;font-weight:700;font-size:15px}.du-selector a,.du-panel a{color:#195b91;font-weight:700;text-decoration:none}.du-panel{background:#fff;border-radius:14px;padding:20px;box-shadow:0 4px 16px #18344c12}.du-panel h1{font-size:24px;margin:0 0 8px;color:#153653}.du-panel h2{font-size:17px;margin:12px 0}.du-caption{color:#64748b;margin:0 0 14px}.du-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}.du-actions input{flex:1;min-width:180px}.du-button{border:0;border-radius:8px;background:#17659c;color:#fff;padding:10px 15px;font-weight:700;cursor:pointer;font:inherit;font-weight:700}.du-button.secondary{background:#e9f0f7;color:#17466c}.du-button.danger{background:#9e2828}.du-button:disabled{opacity:.55;cursor:not-allowed}.du-status{padding:12px;border-radius:8px;background:#edf4fa;color:#274660;margin:10px 0}.du-status.error{background:#fce8e8;color:#9a2929}.du-stats,.du-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}.du-stat,.du-card{border:1px solid #dce5ee;border-radius:10px;padding:13px;background:#f9fbfd}.du-stat strong{display:block;font-size:25px;line-height:1.2}.du-card img{width:100%;height:130px;object-fit:contain;background:#fff}.du-card strong{display:block;margin:7px 0}.du-table-wrap{overflow:auto}.du-table{border-collapse:collapse;width:100%;font-size:12px;table-layout:auto}.du-table th,.du-table td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid #e4ebf1;overflow-wrap:anywhere}.du-table th{background:#153653;color:white;white-space:nowrap}.du-table tbody tr:hover{background:#f4f8fc}.du-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:13px;margin:15px 0}.du-form label{display:flex;flex-direction:column;font-weight:700;gap:5px}.du-form textarea{min-height:76px}.du-wide{grid-column:1/-1}.du-hidden{display:none!important}';
+if(mode==='baja')css.textContent+='.du-baja-tabs{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:4px;background:#edf2f7;border-radius:10px}.du-baja-tabs button{background:transparent;color:#475569;border:0;padding:10px 14px;border-radius:7px;cursor:pointer;font-size:14px;font-weight:700}.du-baja-tabs button[aria-pressed="true"]{background:#17659c;color:#fff;box-shadow:0 2px 6px #18344c22}.du-baja-tabs button:disabled{opacity:.55;cursor:not-allowed}.du-hist-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:15px 0}.du-hist-toolbar input{flex:1;min-width:190px}.du-hist-count{font-size:13px;color:#475569;font-weight:600}.du-hist-table th,.du-hist-table td{padding:10px;vertical-align:middle}.du-hist-table td:nth-child(1),.du-hist-table td:nth-child(3){white-space:nowrap}.du-hist-table td:last-child{min-width:190px;white-space:pre-line}.du-hist-table td:nth-child(4){min-width:200px}.du-baja-tag{display:inline-block;border-radius:999px;font-size:11px;font-weight:700;padding:4px 8px;background:#fee2e2;color:#991b1b}.du-hist-sub{display:block;font-size:11px;color:#64748b;margin-top:4px}@media(max-width:640px){.du-baja-tabs{width:100%;order:3}.du-baja-tabs button{flex:1}.du-hist-toolbar input{flex-basis:100%}}';
 document.head.append(css);
 legacy.setAttribute('data-du-legacy','');
 const selector=document.createElement('section');
@@ -22,6 +23,33 @@ const main=document.createElement('section'); main.className='du-panel';
 legacy.before(selector,main);
 const pick=selector.querySelector('select');
 let selected='', req=0, records=[], visible=[], current=null, busy=false;
+let vistaBaja='registro', unidadBajaAnterior='';
+let botonesBaja=[];
+if(mode==='baja'){
+  const tabs=document.createElement('div');tabs.className='du-baja-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Vista de bajas de herramientas');
+  for(const [vista,titulo] of [['registro','Registrar baja'],['historial','Historial de bajas']]){
+    const b=document.createElement('button');b.type='button';b.dataset.vista=vista;b.textContent=titulo;b.setAttribute('aria-pressed',String(vista==='registro'));b.addEventListener('click',()=>cambiarVistaBaja(vista));tabs.append(b);botonesBaja.push(b);
+  }
+  selector.insertBefore(tabs,selector.querySelector('a'));
+}
+function actualizarBotonesBaja(){
+  botonesBaja.forEach(b=>{b.disabled=busy;b.setAttribute('aria-pressed',String(b.dataset.vista===vistaBaja));});
+}
+function cambiarVistaBaja(vista){
+  if(mode!=='baja'||busy||vista===vistaBaja)return;
+  if(vista==='historial'){
+    unidadBajaAnterior=pick.value;
+    const todos=document.createElement('option');todos.value='TODOS';todos.textContent='Todas las unidades';
+    pick.insertBefore(todos,pick.firstChild);
+    const vacio=pick.querySelector('option[value=""]');if(vacio){vacio.hidden=true;vacio.disabled=true;}
+    pick.value=unidadBajaAnterior||'TODOS';
+  }else{
+    pick.querySelector('option[value="TODOS"]')?.remove();
+    const vacio=pick.querySelector('option[value=""]');if(vacio){vacio.hidden=false;vacio.disabled=false;}
+    pick.value=unidadBajaAnterior;
+  }
+  vistaBaja=vista;actualizarBotonesBaja();selectUnit(pick.value);
+}
 function status(msg,error=false){const el=main.querySelector('.du-status');if(el){el.textContent=msg;el.classList.toggle('error',error);el.hidden=!msg;}}
 async function api(operacion,unidad,fields={}){
   const token=localStorage.getItem('dimarzaTokenVisualizacion')||'';
@@ -45,6 +73,58 @@ function layout(title,info){
 }
 function label(u){return u==='TODOS'?'Todas las unidades':u;}
 function allowedRows(){return records.filter(x=>norm(x.activo)!=='NO');}
+function fechaHistorialValor(valor){
+  const t=String(valor??'').trim();
+  const local=t.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+  if(local)return Date.UTC(+local[3],+local[2]-1,+local[1],+(local[4]||0),+(local[5]||0),+(local[6]||0));
+  if(/^\d{5}(?:[.,]\d+)?$/.test(t)){
+    const n=Number(t.replace(',','.'));if(n>=20000&&n<=80000)return Date.UTC(1899,11,30)+Math.round(n*86400000);
+  }
+  if(/^\d{4}-\d{2}-\d{2}/.test(t)){const v=Date.parse(t);if(Number.isFinite(v))return v;}
+  return -Infinity;
+}
+function fechaHistorialTexto(valor){
+  const t=String(valor??'').trim();if(!t)return '—';
+  if(/^\d{5}(?:[.,]\d+)?$/.test(t)){
+    const v=fechaHistorialValor(t);
+    if(Number.isFinite(v))return new Intl.DateTimeFormat('es-PE',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(v));
+  }
+  return t;
+}
+function renderHistorialBajas(){
+  const result=main.querySelector('#du-hist-results'), search=main.querySelector('#du-hist-search'), count=main.querySelector('#du-hist-count');
+  if(!result||!search||!count)return;
+  const q=norm(search.value).trim();
+  const filas=records.filter(x=>norm([x.unidad,x.id,x.item,x.codigo,x.serie,x.marca,x.caja,x.fechaBaja,fechaHistorialTexto(x.fechaBaja),x.motivo].join(' ')).includes(q)).sort((a,b)=>{
+    const fa=fechaHistorialValor(a.fechaBaja),fb=fechaHistorialValor(b.fechaBaja);
+    return (fa===fb?0:fb>fa?1:-1)||a.unidad.localeCompare(b.unidad,'es')||a.id.localeCompare(b.id,'es',{numeric:true});
+  });
+  count.textContent=filas.length+' de '+records.length+' bajas';
+  if(!filas.length){result.innerHTML='<div class="du-status">'+(records.length?'No hay bajas que coincidan con la búsqueda.':'No hay herramientas dadas de baja en esta selección.')+'</div>';return;}
+  const filasHTML=filas.map(x=>'<tr><td>'+esc(fechaHistorialTexto(x.fechaBaja))+'</td><td>'+esc(x.unidad)+'</td><td>'+esc(x.id)+'</td><td><strong>'+esc(x.item)+'</strong></td><td>'+esc(x.codigo||'—')+'</td><td>'+esc(x.serie||'—')+'</td><td>'+esc(x.marca||'—')+'</td><td>'+esc(x.caja||'—')+'</td><td><span class="du-baja-tag">BAJA</span></td><td>'+esc(x.motivo||'—')+'</td></tr>').join('');
+  result.innerHTML='<div class="du-table-wrap"><table class="du-table du-hist-table"><thead><tr><th>Fecha de baja</th><th>Unidad minera</th><th>ID</th><th>Herramienta</th><th>Código</th><th>Serie</th><th>Marca</th><th>Caja</th><th>Estado</th><th>Motivo / responsable</th></tr></thead><tbody>'+filasHTML+'</tbody></table></div>';
+}
+async function cargarHistorialBajas(unit,seq,busqueda=''){
+  legacy.hidden=true;main.hidden=false;
+  const content=layout('Historial de bajas',label(unit));
+  status('Consultando herramientas dadas de baja…');
+  try{
+    const data=await api('historialBajas',unit);
+    if(seq!==req||vistaBaja!=='historial')return;
+    if(!Array.isArray(data.registros))throw new Error('La consulta de historial no devolvió registros válidos.');
+    records=data.registros.filter(x=>norm(x.activo).trim()==='NO'&&String(x.codigo??'').trim()&&units.includes(x.unidad)&&(unit==='TODOS'||x.unidad===unit));
+    status('');
+    content.innerHTML='<div class="du-hist-toolbar"><input type="search" id="du-hist-search" aria-label="Buscar en el historial" placeholder="Buscar herramienta, código, serie, fecha o motivo"><button type="button" class="du-button secondary" id="du-hist-refresh">Actualizar</button><span class="du-hist-count" id="du-hist-count" role="status"></span></div><div id="du-hist-results"></div>';
+    const search=content.querySelector('#du-hist-search');search.value=busqueda;
+    search.addEventListener('input',renderHistorialBajas);
+    content.querySelector('#du-hist-refresh').addEventListener('click',()=>selectUnit(unit,search.value));
+    renderHistorialBajas();
+  }catch(e){
+    if(seq!==req||vistaBaja!=='historial')return;
+    status(e.name==='AbortError'?'La consulta tardó demasiado. Intente nuevamente.':'No se pudo consultar el historial: '+e.message,true);
+    const b=document.createElement('button');b.type='button';b.className='du-button secondary';b.textContent='Reintentar';b.addEventListener('click',()=>selectUnit(unit,busqueda));content.append(b);
+  }
+}
 function searchText(x){return norm([x.unidad,x.id,x.item,x.codigo,x.serie,x.marca,x.caja,x.estado].join(' '));}
 function gestionBloqueada(x){return x.unidad==='ANTAPACCAY' && norm(x.estado)==='ENTREGADA';}
 function table(rows,controls=false){
@@ -113,16 +193,17 @@ function showForm(x=null){
   form.addEventListener('submit',async e=>{
     e.preventDefault(); if(busy)return;
     const unit=selected, snapshot=current, fields=Object.fromEntries(new FormData(form)); if(snapshot){fields.id=snapshot.id;fields.version=snapshot.version;}
-    busy=true; pick.disabled=true; form.querySelector('button[type=submit]').disabled=true;
+    busy=true; pick.disabled=true; actualizarBotonesBaja(); form.querySelector('button[type=submit]').disabled=true;
     status('Guardando en '+unit+'…');
     try{const data=await api(mode,unit,fields);await selectUnit(unit);status(data.message||'Guardado correctamente.');}
     catch(err){status(err.name==='AbortError'?'La solicitud demoró demasiado. Consulte antes de repetir.':err.message,true);}
-    finally{busy=false;pick.disabled=false;const btn=form.querySelector('button[type=submit]');if(btn)btn.disabled=false;}
+    finally{busy=false;pick.disabled=false;actualizarBotonesBaja();const btn=form.querySelector('button[type=submit]');if(btn)btn.disabled=false;}
   });
   if(mode!=='registrar')box.scrollIntoView({block:'nearest'});
 }
-async function selectUnit(unit){
+async function selectUnit(unit,busqueda=''){
   const seq=++req; selected=unit; records=[]; visible=[]; current=null;
+  if(mode==='baja'&&vistaBaja==='historial')return cargarHistorialBajas(unit||'TODOS',seq,busqueda);
   const isLegacy=unit==='CENTINELA';
   legacy.hidden=!isLegacy;main.hidden=isLegacy;
   if(isLegacy)return;
