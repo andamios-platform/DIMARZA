@@ -899,12 +899,43 @@ h1{
   color:#6b7280;
   font-size:12px;
 }
+.selector-unidad{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+  flex-wrap:wrap;margin-bottom:24px;padding:12px 16px;background:white;
+  border:1px solid #dbe3ed;border-left:5px solid #17659c;border-radius:13px;
+}
+.selector-unidad label{display:block;font-size:12px;font-weight:bold;color:#53677b;margin-bottom:5px}
+.selector-unidad select{padding:9px 12px;border:1px solid #cbd5e1;border-radius:9px;background:white;color:#18334d;min-width:220px;max-width:100%;font-weight:700;font-size:15px}
+.selector-unidad a,.selector-unidad button{color:#195b91;font-weight:bold;font-size:13px;text-decoration:none}
+.selector-unidad button{padding:9px 13px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer}
+.aviso-unidad{padding:17px 20px;border-radius:14px;background:#edf4fa;color:#1f466c;margin-bottom:22px;line-height:1.5}
+.aviso-unidad a{color:#194f96;font-weight:bold}
+.contenedor [hidden]{display:none!important}
+.campo input[readonly]{background:#f3f4f6}
+.detalle-valor{overflow-wrap:anywhere}
+@media(max-width:500px){.selector-unidad select{min-width:0;width:100%}.selector-unidad>div{width:100%}}
 </style>
 </head>
 
 <body>
 
 <div class="contenedor">
+
+  <div class="selector-unidad">
+    <div>
+      <label for="unidadHerramientas">Unidad minera</label>
+      <select id="unidadHerramientas">
+        <option value="">Seleccione una unidad minera</option>
+        <option value="CENTINELA">CENTINELA</option>
+        <option value="SIERRA GORDA">SIERRA GORDA</option>
+        <option value="ANTAPACCAY">ANTAPACCAY</option>
+        <option value="QUELLAVECO">QUELLAVECO</option>
+        <option value="SOUTHERN">SOUTHERN</option>
+      </select>
+    </div>
+    <button id="recargarCatalogo" type="button" hidden>Reintentar carga</button>
+    <a href="visualizacion.html">← Volver a visualización</a>
+  </div>
 
   <div class="encabezado">
 
@@ -924,7 +955,7 @@ h1{
         REGISTRAR HERRAMIENTAS
       </h1>
 
-      <div class="subtitulo">
+      <div class="subtitulo" id="subtituloUnidad">
         Ingreso de nuevas unidades al Maestro de Herramientas
       </div>
 
@@ -937,7 +968,9 @@ h1{
     class="mensaje"
   ></div>
 
-  <div class="contenido">
+  <div id="avisoUnidad" class="aviso-unidad" role="status">Seleccione una unidad minera para registrar herramientas.</div>
+
+  <div class="contenido" id="contenidoRegistro" hidden>
 
     <!-- INFORMACIÓN DE REFERENCIA -->
 
@@ -1014,7 +1047,7 @@ h1{
               Estado inicial
             </span>
 
-            <span class="detalle-valor">
+            <span class="detalle-valor" id="detalleEstado">
               DISPONIBLE
             </span>
 
@@ -1168,7 +1201,18 @@ h1{
             </option>
 
           </select>
+          <div id="nuevaCajaCampo" hidden style="margin-top:10px">
+            <label for="nuevaCaja">Nueva caja / almacén *</label>
+            <input id="nuevaCaja" type="text" maxlength="100" placeholder="Ingrese el identificador de la caja o almacén">
+          </div>
+        </div>
 
+        <div class="campo" id="campoEstadoUnidad" hidden>
+          <label for="estadoUnidad">Estado inicial</label>
+          <select id="estadoUnidad">
+            <option value="DISPONIBLE">Disponible</option>
+            <option value="INOPERATIVO">Inoperativo</option>
+          </select>
         </div>
 
         <div class="acciones">
@@ -1199,7 +1243,7 @@ h1{
 
   <!-- CONSULTA DE HERRAMIENTAS POR FECHA -->
 
-  <div class="consulta-fecha">
+  <div class="consulta-fecha" id="consultaRegistro" hidden>
 
     <div class="consulta-encabezado">
 
@@ -1333,6 +1377,10 @@ h1{
     <div class="modal-contenido">
 
       <div class="modal-resumen">
+        <div class="modal-fila">
+          <span class="modal-etiqueta">Unidad minera</span>
+          <span class="modal-valor" id="modalUnidad"></span>
+        </div>
 
         <div class="modal-fila">
           <span class="modal-etiqueta">
@@ -1394,7 +1442,7 @@ h1{
             Estado inicial
           </span>
 
-          <span class="modal-valor">
+          <span class="modal-valor" id="modalEstado">
             DISPONIBLE
           </span>
         </div>
@@ -1447,7 +1495,7 @@ let payloadPendiente = null;
 document.addEventListener('DOMContentLoaded', function(){
 
   configurarEventos();
-  cargarDatosIniciales();
+  inicializarUnidadesRegistro();
 
 });
 
@@ -2820,8 +2868,305 @@ function normalizarTexto(valor){
 
 }
 
+
+/* Registro unificado: catálogo de tipos compartido; stock y cajas por unidad. */
+const REG_API = 'https://script.google.com/macros/s/AKfycbyP15Gn53gJKtIC7KtNHDmM-RpTR2BE-mioYHC0dOL91G27vHygkPE2nWpt23y9c_p0mw/exec';
+const UNIDADES_NUEVAS = new Set(['SIERRA GORDA','QUELLAVECO','SOUTHERN']);
+const r = id => document.getElementById(id);
+const registroCentinela = registrarHerramienta;
+const envioCentinela = enviarFormulario;
+const consultaCentinela = consultarHerramientasPorFecha;
+const mostrarTipoOriginal = mostrarHerramientaSeleccionada;
+const limpiarOriginal = limpiarFormulario;
+const abrirOriginal = abrirModalConfirmacion;
+const cerrarOriginal = cerrarModalConfirmacion;
+let unidadRegistro = '', numeroCarga = 0, cargandoRegistro = false, guardandoRegistro = false, consultandoRegistro = false;
+let cajasUnidad = [];
+const esNuevaUnidad = () => UNIDADES_NUEVAS.has(unidadRegistro);
+
+async function apiRegistroUnidad(operacion, unidad, campos = {}) {
+  const token = localStorage.getItem('dimarzaTokenVisualizacion') || '';
+  if (!token) throw new Error('Ingrese con su clave de residente desde Visualización para administrar esta unidad.');
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 30000);
+  try {
+    const respuesta = await fetch(REG_API, {
+      method:'POST', body:JSON.stringify({...campos,action:'dimarzaUnidadHerramientas',operacion,unidad,token}),
+      headers:{'Content-Type':'text/plain;charset=UTF-8'}, signal:ctrl.signal, cache:'no-store'
+    });
+    if (!respuesta.ok) throw new Error('No fue posible conectar con la base de datos.');
+    const datos = await respuesta.json();
+    if (!datos.ok) throw new Error(datos.message || 'No fue posible completar la operación.');
+    return datos;
+  } finally { clearTimeout(timer); }
+}
+
+async function catalogoCentinelaRegistro() {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 30000);
+  try {
+    const respuesta = await fetch(WEB_APP_URL + '?action=getDatosRegistroHerramientas&t=' + Date.now(), {signal:ctrl.signal,cache:'no-store'});
+    if (!respuesta.ok) throw new Error('No se pudo cargar el catálogo de herramientas.');
+    const datos = await respuesta.json();
+    if (!datos.ok || !Array.isArray(datos.tipos)) throw new Error(datos.message || 'No se pudo cargar el catálogo de herramientas.');
+    return datos;
+  } finally { clearTimeout(timer); }
+}
+
+function tiposCompartidos(tipos, registros) {
+  const mapa = new Map();
+  const agregar = t => {
+    if (!limpiarTexto(t.item)) return;
+    const clave = normalizarTexto(t.item) + '|' + normalizarTexto(t.marca);
+    if (!mapa.has(clave)) mapa.set(clave, {item:limpiarTexto(t.item),marca:limpiarTexto(t.marca),usaCodigo:!!t.usaCodigo,usaSerie:!!t.usaSerie});
+    else {
+      const anterior = mapa.get(clave);
+      anterior.usaCodigo ||= !!t.usaCodigo;
+      anterior.usaSerie ||= !!t.usaSerie;
+    }
+  };
+  tipos.forEach(agregar);
+  registros.filter(x => normalizarTexto(x.activo) !== 'NO' && limpiarTexto(x.codigo)).forEach(x => agregar({
+    item:x.item,marca:x.marca,usaCodigo:normalizarTexto(x.codigo) !== 'S/C',
+    usaSerie:!!limpiarTexto(x.serie) && normalizarTexto(x.serie) !== 'S/S'
+  }));
+  return [...mapa.values()].sort((a,b) => a.item.localeCompare(b.item,'es') || a.marca.localeCompare(b.marca,'es'));
+}
+function opcionRegistro(id, valor, etiqueta) {
+  const o = document.createElement('option');
+  o.value = valor; o.textContent = etiqueta; r(id).appendChild(o);
+}
+function selectoresRegistro() {
+  llenarTiposHerramientas(tiposHerramientas);
+  llenarCajas([...cajasUnidad]);
+  if (esNuevaUnidad()) {
+    opcionRegistro('tipoHerramienta','__NUEVO_TIPO__','+ Agregar nuevo tipo de herramienta');
+    opcionRegistro('caja','__NUEVA_CAJA__','+ Agregar nueva caja / almacén');
+  }
+}
+function bloquearCambioUnidad() {
+  r('unidadHerramientas').disabled = guardandoRegistro || consultandoRegistro || !!payloadPendiente;
+}
+
+function inicializarUnidadesRegistro() {
+  r('unidadHerramientas').addEventListener('change', () => cambiarUnidadRegistro(r('unidadHerramientas').value));
+  r('recargarCatalogo').addEventListener('click', () => cambiarUnidadRegistro(unidadRegistro));
+  r('caja').addEventListener('change', () => {
+    r('nuevaCajaCampo').hidden = !esNuevaUnidad() || r('caja').value !== '__NUEVA_CAJA__';
+    if (r('nuevaCajaCampo').hidden) r('nuevaCaja').value = '';
+  });
+  r('item').addEventListener('input', actualizarVistaTipoNuevo);
+  r('marca').addEventListener('input', actualizarVistaTipoNuevo);
+  r('estadoUnidad').addEventListener('change', () => {r('detalleEstado').textContent = r('estadoUnidad').value;});
+  const unidad = normalizarTexto(new URLSearchParams(location.search).get('unidad'));
+  r('unidadHerramientas').value = ['CENTINELA','ANTAPACCAY',...UNIDADES_NUEVAS].includes(unidad) ? unidad : '';
+  cambiarUnidadRegistro(r('unidadHerramientas').value);
+}
+
+async function cambiarUnidadRegistro(unidad) {
+  if (guardandoRegistro || consultandoRegistro || payloadPendiente) {r('unidadHerramientas').value = unidadRegistro; return;}
+  const turno = ++numeroCarga;
+  unidadRegistro = unidad;
+  cargandoRegistro = false;
+  cajasUnidad = [];
+  tiposHerramientas = [];
+  limpiarFormulario();
+  r('fechaConsulta').value = '';
+  r('resultadoConsulta').classList.remove('activo');
+  r('tablaHerramientasFecha').innerHTML = '';
+  ocultarMensajeConsulta();
+  r('recargarCatalogo').hidden = true;
+  const habilitada = unidad === 'CENTINELA' || esNuevaUnidad();
+  r('contenidoRegistro').hidden = !habilitada;
+  r('consultaRegistro').hidden = !habilitada;
+  r('campoEstadoUnidad').hidden = !esNuevaUnidad();
+  r('subtituloUnidad').textContent = unidad ? 'Ingreso de nuevas unidades · ' + unidad : 'Seleccione una unidad minera';
+  r('avisoUnidad').hidden = habilitada;
+  r('avisoUnidad').textContent = unidad === 'ANTAPACCAY'
+    ? 'Antapaccay conserva su inventario y kardex propios. El registro desde esta pantalla aún no está habilitado.'
+    : 'Seleccione una unidad minera para registrar herramientas.';
+  if (!habilitada) return;
+  cargandoRegistro = true;
+  r('btnRegistrar').disabled = true;
+  r('tipoHerramienta').disabled = true;
+  r('btnConsultarFecha').disabled = true;
+  r('tipoHerramienta').innerHTML = '<option value="">Cargando herramientas...</option>';
+  r('caja').innerHTML = '<option value="SIN ASIGNAR">SIN ASIGNAR</option>';
+  mostrarMensaje('Cargando herramientas disponibles para ' + unidad + '...', 'info');
+  let exito = false;
+  try {
+    const [catalogo, inventarios] = await Promise.all([
+      catalogoCentinelaRegistro(),
+      esNuevaUnidad() ? apiRegistroUnidad('listar','TODOS') : Promise.resolve({registros:[]})
+    ]);
+    if (turno !== numeroCarga) return;
+    if (unidad === 'CENTINELA') {
+      tiposHerramientas = catalogo.tipos;
+      cajasUnidad = Array.isArray(catalogo.cajas) ? [...catalogo.cajas] : [];
+    } else {
+      if (!Array.isArray(inventarios.registros)) throw new Error('No se pudieron leer las herramientas de las unidades.');
+      tiposHerramientas = tiposCompartidos(catalogo.tipos, inventarios.registros);
+      cajasUnidad = [...new Set(inventarios.registros.filter(x => normalizarTexto(x.unidad) === unidad && normalizarTexto(x.activo) !== 'NO').map(x => limpiarTexto(x.caja)).filter(Boolean))];
+    }
+    selectoresRegistro();
+    ocultarMensaje();
+    exito = true;
+  } catch (e) {
+    if (turno !== numeroCarga) return;
+    r('tipoHerramienta').innerHTML = '<option value="">No se pudo cargar el catálogo</option>';
+    mostrarMensaje(e.name === 'AbortError' ? 'La consulta tardó demasiado. Pulse Reintentar carga.' : e.message, 'error');
+    r('recargarCatalogo').hidden = false;
+  } finally {
+    if (turno === numeroCarga) {
+      cargandoRegistro = false;
+      r('btnRegistrar').disabled = !exito;
+      r('tipoHerramienta').disabled = !exito;
+      r('btnConsultarFecha').disabled = false;
+    }
+  }
+}
+
+function actualizarVistaTipoNuevo() {
+  if (!esNuevaUnidad()) return;
+  const item = limpiarTexto(r('item').value);
+  const marca = limpiarTexto(r('marca').value);
+  r('nombreHerramienta').textContent = item ? obtenerNombreCorto(item) : 'Nuevo tipo de herramienta';
+  r('marcaHerramienta').textContent = marca ? 'Marca: ' + marca : 'Sin marca registrada';
+  if (item) mostrarImagenHerramienta({item,marca});
+}
+mostrarHerramientaSeleccionada = function() {
+  const valor = r('tipoHerramienta').value;
+  r('item').disabled = true; r('marca').disabled = true;
+  if (!valor) {
+    r('item').value = ''; r('marca').value = '';
+    r('sinCodigo').checked = false; r('sinSerie').checked = false;
+    r('codigo').value = ''; r('serie').value = '';
+    actualizarCampoCodigo(); actualizarCampoSerie();
+    reiniciarVistaHerramienta();
+    if (esNuevaUnidad()) r('marcaHerramienta').textContent = 'Selecciona un tipo existente o agrega uno nuevo';
+    return;
+  }
+  if (!esNuevaUnidad()) { mostrarTipoOriginal(); return; }
+  if (valor === '__NUEVO_TIPO__') {
+    reiniciarVistaHerramienta();
+    r('item').value = ''; r('marca').value = '';
+    r('item').disabled = false; r('marca').disabled = false;
+    r('nombreHerramienta').textContent = 'Nuevo tipo de herramienta';
+    r('marcaHerramienta').textContent = 'Escribe el nombre y la marca';
+    r('item').focus();
+  } else {
+    mostrarTipoOriginal();
+    r('marca').disabled = false;
+  }
+  // S/C y S/S deben ser decisiones explícitas en las nuevas unidades.
+  r('sinCodigo').checked = false; r('sinSerie').checked = false;
+  r('codigo').value = ''; r('serie').value = '';
+  actualizarCampoCodigo(); actualizarCampoSerie();
+  r('detalleCodigo').textContent = 'Según unidad';
+  r('detalleSerie').textContent = 'Según unidad';
+};
+limpiarFormulario = function(limpiarMensaje = true) {
+  if (payloadPendiente) return;
+  limpiarOriginal(limpiarMensaje);
+  r('item').disabled = true; r('marca').disabled = true;
+  r('nuevaCaja').value = ''; r('nuevaCajaCampo').hidden = true;
+  r('estadoUnidad').value = 'DISPONIBLE'; r('detalleEstado').textContent = 'DISPONIBLE';
+  if (esNuevaUnidad()) r('marcaHerramienta').textContent = 'Selecciona un tipo existente o agrega uno nuevo';
+};
+enviarFormulario = async function(event) {
+  event.preventDefault();
+  if (guardandoRegistro || cargandoRegistro || payloadPendiente || r('btnRegistrar').disabled) return;
+  if (unidadRegistro === 'CENTINELA') return envioCentinela(event);
+  if (!esNuevaUnidad()) return;
+  const seleccion = r('tipoHerramienta').value;
+  const tipo = seleccion === '__NUEVO_TIPO__' ? {item:limpiarTexto(r('item').value)} : seleccion !== '' ? tiposHerramientas[Number(seleccion)] : null;
+  const error = (msg,id) => {mostrarMensaje(msg,'error');r(id).focus();};
+  if (!tipo || !limpiarTexto(tipo.item)) return error('Selecciona o escribe el tipo de herramienta.',seleccion === '__NUEVO_TIPO__' ? 'item' : 'tipoHerramienta');
+  const codigo = r('sinCodigo').checked ? 'S/C' : limpiarTexto(r('codigo').value);
+  const serie = r('sinSerie').checked ? 'S/S' : limpiarTexto(r('serie').value);
+  if (!codigo || (!r('sinCodigo').checked && normalizarTexto(codigo) === 'S/C')) return error('Ingresa el código o marca la opción S/C.', 'codigo');
+  if (!serie || (!r('sinSerie').checked && normalizarTexto(serie) === 'S/S')) return error('Ingresa la serie o marca la opción S/S.', 'serie');
+  const caja = r('caja').value === '__NUEVA_CAJA__' ? limpiarTexto(r('nuevaCaja').value) : limpiarTexto(r('caja').value);
+  if (!caja) return error('Escribe la nueva caja o selecciona una existente.', 'nuevaCaja');
+  const estado = r('estadoUnidad').value;
+  if (!['DISPONIBLE','INOPERATIVO'].includes(estado)) return error('Selecciona un estado válido.', 'estadoUnidad');
+  abrirModalConfirmacion({item:tipo.item,marca:limpiarTexto(r('marca').value),codigo,serie,caja,estado},obtenerNombreCorto(tipo.item));
+};
+abrirModalConfirmacion = function(payload, nombreVisible) {
+  abrirOriginal(payload,nombreVisible);
+  r('modalUnidad').textContent = unidadRegistro;
+  r('modalEstado').textContent = payload.estado || 'DISPONIBLE';
+  bloquearCambioUnidad();
+};
+cerrarModalConfirmacion = function() {
+  cerrarOriginal();
+  bloquearCambioUnidad();
+};
+confirmarRegistroHerramienta = async function() {
+  if (!payloadPendiente || guardandoRegistro || consultandoRegistro) return;
+  const payload = {...payloadPendiente};
+  const unidad = unidadRegistro;
+  const boton = r('btnConfirmarModal'), texto = boton.textContent;
+  guardandoRegistro = true;
+  bloquearCambioUnidad();
+  boton.disabled = true; boton.textContent = 'Procesando...';
+  r('modalConfirmacion').classList.remove('activo'); payloadPendiente = null;
+  try {
+    if (unidad === 'CENTINELA') await registroCentinela(payload);
+    else if (UNIDADES_NUEVAS.has(unidad)) {
+      const btn = r('btnRegistrar'), original = btn.innerHTML;
+      btn.disabled = true; btn.textContent = 'Registrando...';
+      r('formRegistro').querySelectorAll('input, select, button').forEach(el => {
+        if (!el.disabled) {el.dataset.regTemporal = '1';el.disabled = true;}
+      });
+      mostrarMensaje('Registrando la herramienta en ' + unidad + '...', 'info');
+      let guardado = false;
+      try {
+        const datos = await apiRegistroUnidad('registrar',unidad,payload);
+        guardado = true;
+        tiposHerramientas = tiposCompartidos(tiposHerramientas,[{...payload,activo:'SI'}]);
+        if (!cajasUnidad.some(x => normalizarTexto(x) === normalizarTexto(payload.caja))) cajasUnidad.push(payload.caja);
+        selectoresRegistro();
+        mostrarMensaje('Herramienta registrada correctamente en ' + unidad + '. ID: ' + (datos.id || 'Generado'), 'exito');
+      } catch(e) {
+        mostrarMensaje(e.name === 'AbortError' ? 'La solicitud demoró demasiado. Consulte los registros antes de repetir.' : e.message, 'error');
+      } finally {
+        r('formRegistro').querySelectorAll('[data-reg-temporal]').forEach(el => {el.disabled = false;delete el.dataset.regTemporal;});
+        btn.disabled = false; btn.innerHTML = original;
+        if (guardado) limpiarFormulario(false);
+      }
+    }
+  } finally {
+    guardandoRegistro = false; bloquearCambioUnidad();
+    boton.disabled = false; boton.textContent = texto;
+  }
+};
+
+consultarHerramientasPorFecha = async function() {
+  if (guardandoRegistro || consultandoRegistro || cargandoRegistro || payloadPendiente || (!esNuevaUnidad() && unidadRegistro !== 'CENTINELA')) return;
+  consultandoRegistro = true; bloquearCambioUnidad();
+  try {
+    if (unidadRegistro === 'CENTINELA') return await consultaCentinela();
+    const fecha = r('fechaConsulta').value;
+    const btn = r('btnConsultarFecha'), texto = btn.innerHTML;
+    r('resultadoConsulta').classList.remove('activo');
+    if (!fecha) {mostrarMensajeConsulta('Seleccione una fecha antes de realizar la consulta.','error');r('fechaConsulta').focus();return;}
+    btn.disabled = true; btn.textContent = 'Consultando...';
+    mostrarMensajeConsulta('Buscando herramientas registradas en ' + unidadRegistro + '...', 'info');
+    try {
+      const datos = await apiRegistroUnidad('listar',unidadRegistro);
+      if (!Array.isArray(datos.registros)) throw new Error('No se pudieron leer los registros.');
+      const fechaLocal = formatearFechaISO(fecha);
+      const registros = datos.registros.filter(x => normalizarTexto(x.unidad) === unidadRegistro && (String(x.fechaRegistro || '').slice(0,10) === fechaLocal || String(x.fechaRegistro || '').slice(0,10) === fecha));
+      renderizarHerramientasPorFecha(registros,fechaLocal);
+    } catch(e) {
+      mostrarMensajeConsulta(e.name === 'AbortError' ? 'La consulta tardó demasiado. Intente nuevamente.' : e.message,'error');
+    } finally {btn.disabled = false;btn.innerHTML = texto;}
+  } finally {consultandoRegistro = false;bloquearCambioUnidad();}
+};
+
 </script>
 
-<script src="herramientas-unidades.js?v=20261230-1" data-mode="registrar"></script>
+
 </body>
 </html>
