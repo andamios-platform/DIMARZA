@@ -231,11 +231,19 @@
 
     .tag {
       margin: 0;
-      font-size: 28px;
-      color: var(--azul);
-      font-weight: 800;
-      letter-spacing: 0.6px;
+      display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;
+      font-size:18px;color:var(--azul);font-weight:800;letter-spacing:.3px;
+      overflow-wrap:anywhere;
     }
+    .tag small {font-size:10px;color:var(--gris);font-weight:700;letter-spacing:.2px;}
+    .actividad-titulo {
+      margin:9px 0 0;color:var(--azul);font-weight:800;font-size:17px;line-height:1.4;
+      overflow-wrap:anywhere;white-space:normal;
+    }
+    .tarjeta-etiquetas {display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:12px;}
+    .tarjeta-etiquetas .insignia-faena,.tarjeta-etiquetas .tarjeta-estado {margin-top:0;}
+    .tarjeta-etiquetas .estado {white-space:normal;overflow-wrap:anywhere;}
+    .tarjeta-identificacion {width:100%;min-width:0;}
 
     .estado {
       border-radius: 20px;
@@ -644,92 +652,64 @@
    RESUMEN POR ETAPA
    ====================================================== */
 
-.resumen-etapas {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(130px, 1fr));
-  gap: 12px;
+.filtro-etapas {
   margin-bottom: 26px;
 }
-
+.filtro-etapas-cabecera {
+  display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;
+}
+.filtro-etapas-cabecera h2 {
+  font-size:14px;margin:0;color:var(--azul);font-weight:750;
+}
+.etapa-todas {
+  display:inline-flex;align-items:center;gap:8px;border:1px solid var(--borde);border-radius:999px;background:#fff;color:var(--azul);padding:7px 12px;cursor:pointer;font-size:12px;font-weight:700;
+}
+.etapa-todas strong {
+  padding:3px 7px;border-radius:999px;background:rgba(31,95,139,.12);font-size:11px;
+}
+.etapa-todas.activo {background:var(--azul);border-color:var(--azul);color:#fff;}
+.etapa-todas.activo strong {background:rgba(255,255,255,.2);}
+.resumen-etapas {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px;
+}
 .etapa-card {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  background: white;
-  border: 1px solid var(--borde);
-  border-radius: 12px;
-  box-shadow: var(--sombra);
+  --etapa-color:#64748b;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  min-width:0;padding:13px 10px;background:#fff;border:1px solid var(--borde);
+  border-left:4px solid var(--etapa-color);border-radius:11px;box-shadow:var(--sombra);
+  width:100%;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s;
 }
-
-.etapa-card span {
-  color: var(--gris);
-  font-size: 12px;
-  font-weight: bold;
-}
-
+.etapa-card[hidden] {display:none;}
+.etapa-card span {color:var(--texto);font-size:12px;font-weight:650;line-height:1.25;overflow-wrap:anywhere;}
 .etapa-card strong {
-  min-width: 30px;
-  height: 30px;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  padding: 0 9px;
-  color: white;
-  background: var(--azul);
-  border-radius: 999px;
-  font-size: 13px;
+  min-width:29px;height:29px;display:inline-flex;flex-shrink:0;justify-content:center;align-items:center;padding:0 7px;
+  color:#fff;background:var(--etapa-color);border-radius:999px;font-size:12px;
 }
-
-.etapa-solicitado {
-  border-left: 4px solid #4285c5;
-}
-
-.etapa-previos {
-  border-left: 4px solid #e4a500;
-}
-
-.etapa-armado {
-  border-left: 4px solid #1494c4;
-}
-
-.etapa-operativo {
-  border-left: 4px solid #198754;
-}
-
-
-.etapa-solicitado strong {
-  background: #4285c5;
-}
-
-.etapa-previos strong {
-  background: #c58d00;
-}
-
-.etapa-armado strong {
-  background: #1494c4;
-}
-
-.etapa-operativo strong {
-  background: #198754;
-}
-
+.etapa-card:hover,.etapa-card.activo {border-color:var(--etapa-color);}
+.etapa-card.activo {background:#eef5fa;box-shadow:inset 0 0 0 1px var(--etapa-color),var(--sombra);}
+.etapa-card.activo span {color:var(--azul);font-weight:800;}
+.etapa-card:focus-visible,.etapa-todas:focus-visible {outline:3px solid #8bc4f2;outline-offset:2px;}
+.etapa-solicitado {--etapa-color:#4285c5;}
+.etapa-previos {--etapa-color:#b98200;}
+.etapa-traslado {--etapa-color:#426aab;}
+.etapa-armado {--etapa-color:#1494c4;}
+.etapa-operativo {--etapa-color:#198754;}
+.etapa-retorno {--etapa-color:#7a3ea1;}
+.etapa-observado {--etapa-color:#b23a48;}
+.etapa-otros {--etapa-color:#64748b;}
+.estado-traslado {background:#e9effb;color:#355994;}
 .boton-faena-icono-todas {
   font-size: 14px;
   line-height: 1;
 }
 
 @media (max-width: 850px) {
-  .resumen-etapas {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .resumen-etapas {grid-template-columns:repeat(3,minmax(0,1fr));}
 }
 
 @media (max-width: 520px) {
-  .resumen-etapas {
-    grid-template-columns: 1fr;
-  }
+  .resumen-etapas {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .etapa-card {padding:11px 8px;}
 }
 
 @media (max-width: 620px) {
@@ -1210,28 +1190,39 @@
 
 </section>
 
-    <section class="resumen-etapas">
-
-  <article class="etapa-card etapa-solicitado">
-    <span>Solicitados</span>
-    <strong id="totalSolicitados">0</strong>
-  </article>
-
-  <article class="etapa-card etapa-previos">
-    <span>Previos</span>
-    <strong id="totalPrevios">0</strong>
-  </article>
-
-  <article class="etapa-card etapa-armado">
-    <span>Armado</span>
-    <strong id="totalEtapaArmado">0</strong>
-  </article>
-
-  <article class="etapa-card etapa-operativo">
-    <span>Operativos</span>
-    <strong id="totalEtapaOperativos">0</strong>
-  </article>
-
+    <section class="filtro-etapas" aria-labelledby="tituloFiltroEtapas">
+  <div class="filtro-etapas-cabecera">
+    <h2 id="tituloFiltroEtapas">Filtrar por etapa</h2>
+    <button type="button" class="etapa-todas activo" data-etapa="TODOS" aria-pressed="true" onclick="seleccionarEtapa('TODOS')">
+      Todas <strong id="totalEtapas">0</strong>
+    </button>
+  </div>
+  <div class="resumen-etapas" id="filtrosEtapas">
+    <button type="button" class="etapa-card etapa-solicitado" data-etapa="SOLICITADOS" aria-pressed="false" onclick="seleccionarEtapa('SOLICITADOS')">
+      <span>Solicitados</span><strong id="totalSolicitados">0</strong>
+    </button>
+    <button type="button" class="etapa-card etapa-previos" data-etapa="PREVIOS" aria-pressed="false" onclick="seleccionarEtapa('PREVIOS')">
+      <span>Previos</span><strong id="totalPrevios">0</strong>
+    </button>
+    <button type="button" class="etapa-card etapa-traslado" data-etapa="TRASLADO" aria-pressed="false" onclick="seleccionarEtapa('TRASLADO')">
+      <span>Traslado</span><strong id="totalTraslado">0</strong>
+    </button>
+    <button type="button" class="etapa-card etapa-armado" data-etapa="ARMADO" aria-pressed="false" onclick="seleccionarEtapa('ARMADO')">
+      <span>Armado</span><strong id="totalEtapaArmado">0</strong>
+    </button>
+    <button type="button" class="etapa-card etapa-operativo" data-etapa="OPERATIVOS" aria-pressed="false" onclick="seleccionarEtapa('OPERATIVOS')">
+      <span>Operativos</span><strong id="totalEtapaOperativos">0</strong>
+    </button>
+    <button type="button" class="etapa-card etapa-retorno" data-etapa="RETORNO" aria-pressed="false" onclick="seleccionarEtapa('RETORNO')">
+      <span>Desmontaje / retorno</span><strong id="totalRetorno">0</strong>
+    </button>
+    <button type="button" class="etapa-card etapa-observado" data-etapa="OBSERVADOS" aria-pressed="false" onclick="seleccionarEtapa('OBSERVADOS')">
+      <span>Observados</span><strong id="totalObservados">0</strong>
+    </button>
+    <button type="button" class="etapa-card etapa-otros" data-etapa="OTROS" aria-pressed="false" onclick="seleccionarEtapa('OTROS')" hidden>
+      <span>Otros</span><strong id="totalOtrasEtapas">0</strong>
+    </button>
+  </div>
 </section>
     
     <section class="resumen">
@@ -1623,6 +1614,17 @@
     let serviciosActivos = [];
     let serviciosMostrados = [];
     let servicioSeleccionado = 'TODOS';
+    let etapaSeleccionada = 'TODOS';
+    const etapasGestion = [
+      {clave:'SOLICITADOS',nombre:'Solicitados',contador:'totalSolicitados',estados:['SOLICITADO','EN PLANIFICACION']},
+      {clave:'PREVIOS',nombre:'Previos',contador:'totalPrevios',estados:['EN PREPARACION','DESPACHADO','RECIBIDO EN TAG']},
+      {clave:'TRASLADO',nombre:'Traslado',contador:'totalTraslado',estados:['EN TRASLADO','TRASLADO PAUSADO']},
+      {clave:'ARMADO',nombre:'Armado',contador:'totalEtapaArmado',estados:['EN ARMADO']},
+      {clave:'OPERATIVOS',nombre:'Operativos',contador:'totalEtapaOperativos',estados:['ANDAMIO OPERATIVO']},
+      {clave:'RETORNO',nombre:'Desmontaje / retorno',contador:'totalRetorno',estados:['EN DESMONTAJE','EN RETORNO','RECIBIDO EN BASE']},
+      {clave:'OBSERVADOS',nombre:'Observados',contador:'totalObservados',estados:['OBSERVADO','OBSERVADA']},
+      {clave:'OTROS',nombre:'Otros',contador:'totalOtrasEtapas',estados:[]}
+    ];
     let configuracionMinas = {
       minas: [],
       relaciones: []
@@ -2128,6 +2130,17 @@ function seleccionarServicio(
 }
 
 
+function etapaDeServicio(servicio) {
+  const estado=normalizarTexto(servicio.estado);
+  return etapasGestion.find(etapa=>etapa.estados.includes(estado))?.clave||'OTROS';
+}
+
+function seleccionarEtapa(clave) {
+  if(clave!=='TODOS'&&!etapasGestion.some(etapa=>etapa.clave===clave))return;
+  etapaSeleccionada=etapaSeleccionada===clave?'TODOS':clave;
+  aplicarFiltros();
+}
+
 function aplicarFiltros() {
   const busqueda =
     normalizarTexto(
@@ -2138,7 +2151,7 @@ function aplicarFiltros() {
         .value
     );
 
-  serviciosMostrados =
+  const serviciosBase =
     serviciosActivos.filter(
       servicio => {
 
@@ -2178,71 +2191,27 @@ function aplicarFiltros() {
       }
     );
 
+  serviciosMostrados = etapaSeleccionada==='TODOS' ? serviciosBase :
+    serviciosBase.filter(servicio=>etapaDeServicio(servicio)===etapaSeleccionada);
+
   actualizarTextoFiltro();
 
-  actualizarIndicadores(
-    serviciosMostrados
-  );
+  actualizarIndicadores(serviciosMostrados,serviciosBase);
 
   mostrarServicios();
 }
 
 function actualizarTextoFiltro() {
-  const cantidad =
-    serviciosMostrados.length;
-
-  const palabraActividad =
-    cantidad === 1
-      ? 'actividad activa'
-      : 'actividades activas';
-
-  const texto =
-    document.getElementById(
-      'textoFiltroFaena'
-    );
-
-  const titulo =
-    document.getElementById(
-      'tituloAndamiosActivos'
-    );
-
-  const contador =
-    document.getElementById(
-      'contadorResultados'
-    );
-
-  if (
-    servicioSeleccionado ===
-    'TODOS'
-  ) {
-    texto.textContent =
-      `${cantidad} ${palabraActividad}`;
-
-    titulo.textContent =
-      'Andamios activos';
-
-    contador.textContent =
-      `Mostrando ${cantidad} ${
-        cantidad === 1
-          ? 'resultado'
-          : 'resultados'
-      }`;
-
-    return;
-  }
-
-  texto.textContent =
-    `${servicioSeleccionado} • ${cantidad} ${palabraActividad}`;
-
-  titulo.textContent =
-    `Andamios activos • ${servicioSeleccionado}`;
-
-  contador.textContent =
-    `Mostrando ${cantidad} ${
-      cantidad === 1
-        ? 'resultado'
-        : 'resultados'
-    }`;
+  const cantidad=serviciosMostrados.length;
+  const palabraActividad=cantidad===1?'actividad activa':'actividades activas';
+  const nombreEtapa=etapasGestion.find(etapa=>etapa.clave===etapaSeleccionada)?.nombre;
+  const filtros=[servicioSeleccionado!=='TODOS'?servicioSeleccionado:'',nombreEtapa||''].filter(Boolean);
+  document.getElementById('textoFiltroFaena').textContent=
+    `${filtros.length?filtros.join(' • ')+' • ':''}${cantidad} ${palabraActividad}`;
+  document.getElementById('tituloAndamiosActivos').textContent=
+    'Andamios activos'+(filtros.length?' • '+filtros.join(' • '):'');
+  document.getElementById('contadorResultados').textContent=
+    `Mostrando ${cantidad} ${cantidad===1?'resultado':'resultados'}`;
 }
     function mostrarServicios() {
       const contenedor =
@@ -2251,7 +2220,7 @@ function actualizarTextoFiltro() {
       if (serviciosMostrados.length === 0) {
         contenedor.innerHTML = `
           <div class="sin-resultados">
-            No se encontraron servicios activos.
+            No se encontraron actividades para los filtros seleccionados.
           </div>
         `;
         return;
@@ -2296,33 +2265,13 @@ function crearTarjetaServicio(servicio) {
 
         <div class="tarjeta-identificacion">
 
-          <h3 class="tag">
-            ${tag}
-          </h3>
-
-          <span
-            class="insignia-faena ${claseFaena}"
-          >
-            ${escaparHTML(faena)}
-          </span>
-
-          <span
-            class="estado tarjeta-estado ${claseEstado}"
-          >
-            ${estado}
-          </span>
-
+          <div class="tag"><small>TAG</small> ${tag}</div>
+          <h3 class="actividad-titulo">${escaparHTML(String(servicio.descripcion ?? '').trim()||'Sin actividad registrada')}</h3>
+          <div class="tarjeta-etiquetas">
+            <span class="insignia-faena ${claseFaena}">${escaparHTML(faena)}</span>
+            <span class="estado tarjeta-estado ${claseEstado}">${estado}</span>
+          </div>
         </div>
-
-      </div>
-
-      <div class="descripcion">
-        ${
-          escaparHTML(
-            servicio.descripcion ||
-            'Sin descripción registrada.'
-          )
-        }
       </div>
 
       <div class="datos">
@@ -2438,98 +2387,23 @@ function crearTarjetaServicio(servicio) {
     
 
 
-function actualizarIndicadores(
-  lista = serviciosMostrados
-) {
-  const servicios =
-    Array.isArray(lista)
-      ? lista
-      : [];
-
-  const tags = new Set(
-    servicios
-      .map(servicio =>
-        normalizarTexto(
-          servicio.tag
-        )
-      )
-      .filter(Boolean)
-  );
-
-  const solicitados =
-    servicios.filter(servicio => {
-      const estado =
-        normalizarTexto(
-          servicio.estado
-        );
-
-      return [
-        'SOLICITADO',
-        'EN PLANIFICACION'
-      ].includes(estado);
-    }).length;
-
-  const previos =
-    servicios.filter(servicio => {
-      const estado =
-        normalizarTexto(
-          servicio.estado
-        );
-
-      return [
-        'EN PREPARACION',
-        'DESPACHADO',
-        'RECIBIDO EN TAG'
-      ].includes(estado);
-    }).length;
-
-  const enArmado =
-    servicios.filter(servicio =>
-      normalizarTexto(
-        servicio.estado
-      ) === 'EN ARMADO'
-    ).length;
-
-  const operativos =
-    servicios.filter(servicio =>
-      normalizarTexto(
-        servicio.estado
-      ) === 'ANDAMIO OPERATIVO'
-    ).length;
-
-
-  document.getElementById(
-    'totalActivos'
-  ).textContent =
-    servicios.length;
-
-  document.getElementById(
-    'totalTags'
-  ).textContent =
-    tags.size;
-
-  document.getElementById(
-    'totalSolicitados'
-  ).textContent =
-    solicitados;
-
-  document.getElementById(
-    'totalPrevios'
-  ).textContent =
-    previos;
-
-  document.getElementById(
-    'totalEtapaArmado'
-  ).textContent =
-    enArmado;
-
-  document.getElementById(
-    'totalEtapaOperativos'
-  ).textContent =
-    operativos;
-
+function actualizarIndicadores(lista=serviciosMostrados,base=lista) {
+  const servicios=Array.isArray(lista)?lista:[];
+  const disponibles=Array.isArray(base)?base:[];
+  const tags=new Set(servicios.map(servicio=>normalizarTexto(servicio.tag)).filter(Boolean));
+  const conteos=Object.fromEntries(etapasGestion.map(etapa=>[etapa.clave,0]));
+  disponibles.forEach(servicio=>conteos[etapaDeServicio(servicio)]++);
+  document.getElementById('totalActivos').textContent=servicios.length;
+  document.getElementById('totalTags').textContent=tags.size;
+  document.getElementById('totalEtapas').textContent=disponibles.length;
+  for(const etapa of etapasGestion)document.getElementById(etapa.contador).textContent=conteos[etapa.clave];
+  document.querySelectorAll('.filtro-etapas [data-etapa]').forEach(boton=>{
+    const clave=boton.dataset.etapa,activo=clave===etapaSeleccionada;
+    boton.classList.toggle('activo',activo);
+    boton.setAttribute('aria-pressed',String(activo));
+    if(clave==='OTROS')boton.hidden=!conteos.OTROS&&!activo;
+  });
 }
-
 
     async function abrirHistorialTag(tag) {
       const modal =
@@ -4764,6 +4638,10 @@ function actualizarCantidadSeleccionadaMasiva() {
         valor === 'RECIBIDO EN TAG'
       ) {
         return 'estado-preparacion';
+      }
+
+      if (valor === 'EN TRASLADO' || valor === 'TRASLADO PAUSADO') {
+        return 'estado-traslado';
       }
 
       if (valor === 'EN ARMADO') {
