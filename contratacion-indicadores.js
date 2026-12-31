@@ -21,7 +21,7 @@
   function listaUnica(key){return [...new Set(catalogo.map(r=>String(r[key]||'')).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).map(x=>[x,x]);}
   function cargarOpcionesReq(){
     const u=$('icUnidad').value,c=$('icCargo').value;
-    ponerOpciones($('icReq'),catalogo.filter(r=>(!u||r.unidad===u)&&(!c||r.cargo===c)).map(r=>[r.id,r.id+' · '+r.unidad+' · '+r.cargo]),'Todos los requerimientos');
+    ponerOpciones($('icReq'),catalogo.filter(r=>(!u||r.unidad===u)&&(!c||r.cargo===c)).map(r=>[r.id,r.id+' — '+(String(r.cargo??'').trim()||'Cargo no registrado')]),'Todos los requerimientos');
   }
   const metricaPorClave=new Map(etapas.flatMap(([etapa,metricas])=>metricas.map(([key,label,color])=>[key,{etapa,metricas,label,color}])));
   const normalizar=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();

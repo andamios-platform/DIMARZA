@@ -591,6 +591,7 @@ tbody tr:hover {
 .descripcion-filtro-ath { margin: 0 0 15px; color: #64748b; font-size:13px; }
 .filtros-lista-ath{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 15px;margin:12px 0}
 .filtros-lista-ath .campo-filtro-ath{display:flex;flex-direction:column;gap:5px;min-width:185px}
+.filtros-lista-ath .filtro-req-ath{flex:0 1 350px;min-width:min(100%,320px);max-width:100%}
 .filtros-lista-ath label{font-size:12px;color:#475569;font-weight:700;margin:0}
 .filtros-lista-ath select{width:100%;min-height:38px;padding:8px 28px 8px 11px;border:1px solid #cbd5e1;border-radius:7px;background:white;color:#1e293b;font-size:13px}
 .filtros-lista-ath .btn-secundario{min-height:38px;padding:8px 12px}
@@ -995,7 +996,7 @@ tbody tr:hover {
       <label for="filtroUnidadListaATH">Unidad minera</label>
       <select id="filtroUnidadListaATH" disabled><option value="">Todas las unidades</option></select>
     </div>
-    <div class="campo-filtro-ath">
+    <div class="campo-filtro-ath filtro-req-ath">
       <label for="filtroRequerimientoListaATH">Requerimiento</label>
       <select id="filtroRequerimientoListaATH" disabled><option value="">Todos los requerimientos</option></select>
     </div>
@@ -1135,6 +1136,7 @@ CN.endpoint;
 
 
 let requerimientos = [];
+let catalogoRequerimientosATH = [];
 
 let candidatos = [];
 let candidatosAthCargados=false, dniUnicoATHDisponible=false;
@@ -1344,6 +1346,18 @@ document.getElementById('dni').addEventListener('blur',async()=>{
 });
 
 // Filtros de lista independientes del formulario de captación y del control de DNI.
+function etiquetaRequerimientoATH(id,nombre,filas){
+  const cargoCatalogo=catalogoRequerimientosATH.find(r=>normalizarEstadoATH(r.idRequerimiento)===id&&String(r.cargo??'').trim())?.cargo;
+  const cargos=new Map();
+  for(const fila of filas){
+    if(normalizarEstadoATH(fila.idRequerimiento)!==id)continue;
+    const cargo=String(fila.cargo??'').trim();
+    if(cargo)cargos.set(normalizarEstadoATH(cargo),cargo);
+  }
+  const cargo=String(cargoCatalogo??'').trim()||[...cargos.values()].sort((a,b)=>a.localeCompare(b,'es')).join(' / ')||'Cargo no registrado';
+  return nombre+' — '+cargo;
+}
+
 function opcionesFiltroListaATH(select,filas,campo,etiquetaTodos){
   const anterior=select.value;
   const opciones=new Map();
@@ -1353,7 +1367,7 @@ function opcionesFiltroListaATH(select,filas,campo,etiquetaTodos){
     if(clave&&!opciones.has(clave))opciones.set(clave,nombre);
   });
   select.replaceChildren(new Option(etiquetaTodos,''));
-  [...opciones.entries()].sort((a,b)=>a[1].localeCompare(b[1],'es',{numeric:true})).forEach(([valor,texto])=>select.add(new Option(texto,valor)));
+  [...opciones.entries()].sort((a,b)=>a[1].localeCompare(b[1],'es',{numeric:true})).forEach(([valor,texto])=>select.add(new Option(campo==='idRequerimiento'?etiquetaRequerimientoATH(valor,texto,filas):texto,valor)));
   select.value=opciones.has(anterior)?anterior:'';
   select.disabled=!opciones.size;
 }
@@ -1505,11 +1519,8 @@ async function cargarRequerimientos() {
 
     datosAthSoldaduraDisponible=resultado.datosAthSoldaduraDisponible===true;
     dniUnicoATHDisponible=resultado.dniUnicoATHDisponible===true;
-    requerimientos =
-      (
-        resultado.requerimientos
-        || []
-      )
+    catalogoRequerimientosATH = resultado.requerimientos || [];
+    requerimientos = catalogoRequerimientosATH
       .filter(
         r =>
           String(r.estado)

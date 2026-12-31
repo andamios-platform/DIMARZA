@@ -1341,6 +1341,7 @@ tbody tr:last-child td {
   /* Filtros de seguimiento y documentos de reasignación */
 .filtros-personas{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;padding:13px 15px;margin:0 0 16px;border:1px solid #e2e8f0;background:#f8fafc;border-radius:10px}
 .filtros-personas .filtro-persona{display:flex;flex-direction:column;gap:5px;min-width:185px}
+.filtros-personas .filtro-req-persona{flex:0 1 350px;min-width:min(100%,320px);max-width:100%}
 .filtros-personas label{font-size:12px;font-weight:700;color:#475569}
 .filtros-personas select{width:100%;min-height:38px;padding:8px 30px 8px 11px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;font:inherit;font-size:13px;color:#1e293b}
 .filtros-personas .limpiar-filtros{background:#e2e8f0;color:#334155;min-height:38px;padding:8px 12px;border-radius:7px}
@@ -1870,7 +1871,7 @@ tbody tr:last-child td {
       <label>Desde<input type="date" id="icDesde"></label><label>Hasta<input type="date" id="icHasta"></label>
       <label>Unidad minera<select id="icUnidad"><option value="">Todas las unidades</option></select></label>
       <label>Cargo<select id="icCargo"><option value="">Todos los cargos</option></select></label>
-      <label>Requerimiento<select id="icReq"><option value="">Todos los requerimientos</option></select></label>
+      <label class="ic-req">Requerimiento<select id="icReq"><option value="">Todos los requerimientos</option></select></label>
       <div class="ic-acciones"><button type="submit" id="icAplicar">Aplicar filtros</button><button type="button" id="icLimpiar">Limpiar</button></div>
     </form>
     <div id="icPeriodo" class="ic-contexto">Historial completo · Pendientes actuales sin filtro de fecha</div>
@@ -1906,8 +1907,9 @@ tbody tr:last-child td {
 .ic-panel{border:1px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:16px;color:#1e293b}
 .ic-cabecera{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .ic-cabecera h2{font-size:17px;font-weight:750;margin:0;color:#0f172a}
-.ic-filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;align-items:end;border-bottom:1px solid #e2e8f0;padding-bottom:14px}
-.ic-filtros label{font-size:11px;font-weight:700;color:#475569;display:grid;gap:5px;min-width:0}
+.ic-filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;border-bottom:1px solid #e2e8f0;padding-bottom:14px}
+.ic-filtros label{flex:1 1 125px;font-size:11px;font-weight:700;color:#475569;display:grid;gap:5px;min-width:0}
+.ic-filtros .ic-req{flex:2 1 300px;max-width:100%}
 .ic-filtros input,.ic-filtros select{width:100%;min-width:0;background:#fff;color:#172033;border:1px solid #cbd5e1;border-radius:6px;padding:8px;font-size:12px;height:36px;box-sizing:border-box}
 .ic-panel button{border:1px solid #cbd5e1;background:white;color:#334155;padding:8px 11px;border-radius:6px;box-shadow:none;font-size:12px;white-space:nowrap;cursor:pointer}
 .ic-panel button[type=submit]{background:#2563eb;color:#fff;border-color:#2563eb}
@@ -1954,7 +1956,7 @@ tbody tr:last-child td {
 .ic-metrica span{display:block;color:#475569;font-size:11px;line-height:1.3;margin-top:3px;overflow-wrap:anywhere}
 .ic-azul{color:#2563eb}.ic-verde{color:#15803d}.ic-rojo{color:#b91c1c}.ic-ambar{color:#a16207}.ic-gris{color:#475569}
 @media(max-width:900px){.ic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:580px){.ic-grid{grid-template-columns:1fr}.ic-cabecera{align-items:flex-start}.ic-filtros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.ic-grid{grid-template-columns:1fr}.ic-cabecera{align-items:flex-start}.ic-filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ic-filtros .ic-req{grid-column:1/-1}}
 </style>
 
 <!-- =========================
@@ -2146,7 +2148,7 @@ tbody tr:last-child td {
         <label for="filtroUnidadPersonas">Unidad minera</label>
         <select id="filtroUnidadPersonas" disabled onchange="actualizarRequerimientosFiltroPersonas(); pintarSeguimientoPersonas()"><option value="">Todas las unidades</option></select>
       </div>
-      <div class="filtro-persona">
+      <div class="filtro-persona filtro-req-persona">
         <label for="filtroReqPersonas">Requerimiento</label>
         <select id="filtroReqPersonas" disabled onchange="pintarSeguimientoPersonas()"><option value="">Todos los requerimientos</option></select>
       </div>
@@ -3870,6 +3872,18 @@ function formatearDuracionMinutos(
    CARGAR SEGUIMIENTO POR PERSONA
 ===================================================== */
 
+function etiquetaRequerimientoPersona(id,nombre,filas){
+  const cargoCatalogo=todosLosRequerimientos.find(r=>CN.norm(r.idRequerimiento)===id&&String(r.cargo??'').trim())?.cargo;
+  const cargos=new Map();
+  for(const fila of filas){
+    if(CN.norm(fila.idRequerimiento)!==id)continue;
+    const cargo=String(fila.cargo??'').trim();
+    if(cargo)cargos.set(CN.norm(cargo),cargo);
+  }
+  const cargo=String(cargoCatalogo??'').trim()||[...cargos.values()].sort((a,b)=>a.localeCompare(b,'es')).join(' / ')||'Cargo no registrado';
+  return nombre+' — '+cargo;
+}
+
 function opcionesFiltroPersonas(select, filas, campo, etiquetaTodos){
   const anterior=select.value;
   const opciones=new Map();
@@ -3879,7 +3893,7 @@ function opcionesFiltroPersonas(select, filas, campo, etiquetaTodos){
   });
   const lista=[...opciones.entries()].sort((a,b)=>a[1].localeCompare(b[1],'es',{numeric:true}));
   select.replaceChildren(new Option(etiquetaTodos,''));
-  lista.forEach(([valor,nombre])=>select.add(new Option(nombre,valor)));
+  lista.forEach(([valor,nombre])=>select.add(new Option(campo==='idRequerimiento'?etiquetaRequerimientoPersona(valor,nombre,filas):nombre,valor)));
   select.value=opciones.has(anterior)?anterior:'';
   select.disabled=!seguimientoPersonasDisponible||!lista.length;
 }
@@ -4557,7 +4571,7 @@ function escapar(
 
 </script>
 <script src="contratacion-reasignaciones.js?v=20261231-documentos"></script>
-<script src="contratacion-indicadores.js?v=20261231-detalle"></script>
+<script src="contratacion-indicadores.js?v=20261231-req-cargo"></script>
 <footer class="footer">
     <span style="display:inline-block;line-height:1.6">© 2026 DIMARZA | R.R. – W.C.<br>Todos los derechos reservados.</span>
 </footer>
