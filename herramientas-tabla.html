@@ -294,6 +294,35 @@ td.nombre{
   color:var(--muted);
   font-size:12px;
 }
+
+/* Controles comunes para todas las unidades mineras. */
+.actions{align-items:center;gap:14px}
+.acciones-derecha{align-items:center;justify-content:flex-end}
+.unit-filter{
+  display:flex;align-items:center;gap:10px;background:#fff;
+  border:1px solid var(--border);border-radius:14px;padding:6px 12px;
+  box-shadow:var(--shadow);min-height:44px
+}
+.unit-filter label{font-size:12px;font-weight:700;color:var(--primary2);white-space:nowrap}
+.unit-filter select{font:700 14px Arial,sans-serif;color:#1f2937;border:0;background:#fff;outline-offset:4px;min-width:155px;padding:6px 3px;cursor:pointer}
+.btn-refresh{background:#e0f2f1;color:var(--primary2)}
+.btn[hidden],.unidad-etiqueta[hidden],.catalogo-stats[hidden]{display:none!important}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.catalogo-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.catalogo-stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.catalogo-stat strong{display:block;font-size:24px;color:var(--primary);margin-bottom:4px}
+.catalogo-stat span{font-size:12px;color:var(--muted);font-weight:600}
+.unidad-etiqueta{display:block;font-size:11px;font-weight:700;color:var(--primary2);margin-bottom:5px}
+.loading.error{color:#b91c1c}
+.marca-titulo{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:850px){
+  .acciones-derecha{justify-content:flex-start}
+  .catalogo-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .unit-filter{width:100%;justify-content:space-between}
+  .unit-filter select{min-width:0;max-width:65%}
+}
 </style>
 </head>
 
@@ -314,6 +343,18 @@ td.nombre{
 
   <div class="acciones-derecha">
 
+    <div class="unit-filter">
+      <label for="unidadCatalogo">Unidad minera</label>
+      <select id="unidadCatalogo">
+        <option value="CENTINELA">CENTINELA</option>
+        <option value="SIERRA GORDA">SIERRA GORDA</option>
+        <option value="ANTAPACCAY">ANTAPACCAY</option>
+        <option value="QUELLAVECO">QUELLAVECO</option>
+        <option value="SOUTHERN">SOUTHERN</option>
+        <option value="TODOS">Todas las unidades</option>
+      </select>
+    </div>
+    <button class="btn btn-refresh" type="button" id="actualizarCatalogo">↻ Actualizar</button>
     <button
       class="btn btn-excel"
       type="button"
@@ -329,7 +370,7 @@ td.nombre{
         📄 Exportar PDF
       </button>
 
-    <a class="btn btn-primary" href="herramientas.html">
+    <a class="btn btn-primary" id="enlaceEntrega" href="herramientas.html">
       Registrar entrega
     </a>
 
@@ -337,12 +378,18 @@ td.nombre{
 
 </div>
 
+  <div class="catalogo-stats" id="catalogoStats" hidden>
+    <div class="catalogo-stat"><strong id="statTotal">0</strong><span>Herramientas</span></div>
+    <div class="catalogo-stat"><strong id="statDisponibles">0</strong><span>Disponibles</span></div>
+    <div class="catalogo-stat"><strong id="statEntregadas">0</strong><span>Entregadas</span></div>
+    <div class="catalogo-stat"><strong id="statCajas">0</strong><span>Cajas identificadas</span></div>
+  </div>
   <div class="search-card">
-    <input type="text" id="buscar" placeholder="🔍 Buscar herramienta, código o marca...">
+    <input type="search" id="buscar" aria-label="Buscar en el catálogo" placeholder="🔍 Buscar herramienta, código, serie, marca o caja...">
   </div>
 
   <div class="table-card">
-    <div id="loading" class="loading">Cargando catálogo...</div>
+    <div id="loading" class="loading" role="status">Cargando catálogo...</div>
 
     <table id="tablaCatalogo" style="display:none;">
       <thead>
@@ -403,72 +450,145 @@ const IMAGENES = {
   "RODILLERA": "img/Rodillera.JPG"
 };
 
+const API_UNIDADES = "https://script.google.com/macros/s/AKfycbyP15Gn53gJKtIC7KtNHDmM-RpTR2BE-mioYHC0dOL91G27vHygkPE2nWpt23y9c_p0mw/exec";
+const UNIDADES = ["CENTINELA","SIERRA GORDA","ANTAPACCAY","QUELLAVECO","SOUTHERN","TODOS"];
 let catalogoOriginal = [];
 let catalogoVisible = [];
+let unidadSeleccionada = "CENTINELA";
+let solicitudCatalogo = 0;
+let controladorCatalogo;
+let cargandoCatalogo = false;
+let exportandoExcel = false;
+let exportandoPDF = false;
+
+function escaparHTML(v){
+  return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function actualizarBotonesCatalogo(){
+  document.querySelector(".btn-excel").disabled = cargandoCatalogo || exportandoExcel || !catalogoVisible.length;
+  document.querySelector(".btn-pdf").disabled = cargandoCatalogo || exportandoPDF || !catalogoVisible.length;
+}
 
 document.addEventListener("DOMContentLoaded", () => {
-  cargarCatalogo();
+  const selector = document.getElementById("unidadCatalogo");
+  const inicial = normal(new URLSearchParams(location.search).get("unidad"));
+  selector.value = UNIDADES.includes(inicial) ? inicial : "CENTINELA";
+  selector.addEventListener("change", () => {
+    document.getElementById("buscar").value = "";
+    cargarCatalogo();
+  });
+  document.getElementById("actualizarCatalogo").addEventListener("click", cargarCatalogo);
   document.getElementById("buscar").addEventListener("input", filtrarCatalogo);
+  cargarCatalogo();
 });
 
+async function consultarCentinela(signal){
+  const res = await fetch(API_URL + "?action=getInventarioHerramientas", {cache:"no-store",signal});
+  if(!res.ok) throw new Error("No se pudo consultar Centinela.");
+  const data = await res.json();
+  if(!data.ok || !Array.isArray(data.inventario)) throw new Error(data.message || "No se pudo consultar Centinela.");
+  return data.inventario.map(x=>({...x,unidad:"CENTINELA",estado:x.ocupado?"ENTREGADA":x.estado}));
+}
+
+async function consultarUnidades(unidad,signal){
+  const token = localStorage.getItem("dimarzaTokenVisualizacion") || "";
+  if(!token) throw new Error("Ingrese con su clave de residente desde Visualización para consultar otras unidades.");
+  const res = await fetch(API_UNIDADES,{
+    method:"POST",cache:"no-store",signal,
+    headers:{"Content-Type":"text/plain;charset=UTF-8"},
+    body:JSON.stringify({action:"dimarzaUnidadHerramientas",operacion:"listar",unidad,token})
+  });
+  if(!res.ok) throw new Error("No fue posible conectar con la base de datos.");
+  const data = await res.json();
+  if(!data.ok || !Array.isArray(data.registros)) throw new Error(data.message || "No se pudo consultar la unidad minera.");
+  return data.registros.filter(x=>unidad==="TODOS"?normal(x.unidad)!=="CENTINELA":normal(x.unidad)===unidad);
+}
+
 async function cargarCatalogo(){
+  const secuencia = ++solicitudCatalogo;
+  controladorCatalogo?.abort();
+  const controller = new AbortController();
+  controladorCatalogo = controller;
+  const timer = setTimeout(()=>controller.abort(),30000);
+  const unidad = document.getElementById("unidadCatalogo").value;
+  unidadSeleccionada = unidad;
+  const loading = document.getElementById("loading");
+  cargandoCatalogo = true;
+  catalogoOriginal = [];
+  catalogoVisible = [];
+  document.getElementById("tablaCatalogo").style.display = "none";
+  document.getElementById("tbodyCatalogo").innerHTML = "";
+  document.getElementById("catalogoStats").hidden = true;
+  document.getElementById("enlaceEntrega").hidden = !["CENTINELA","ANTAPACCAY"].includes(unidad);
+  loading.classList.remove("error");
+  loading.style.display = "block";
+  loading.textContent = "Cargando catálogo de " + (unidad==="TODOS"?"todas las unidades":unidad) + "...";
+  actualizarBotonesCatalogo();
+
   try{
-    const res = await fetch(API_URL + "?action=getInventarioHerramientas");
-    const data = await res.json();
-
-    if(!data.ok){
-      throw new Error(data.message || "Error al cargar catálogo");
-    }
-
-    const activos = (data.inventario || []).filter(x =>
-      (x.codigo || "").trim() !== "" &&
-      !normal(x.item).includes("DRIZA")
+    const [centinela,otras] = await Promise.all([
+      ["CENTINELA","TODOS"].includes(unidad) ? consultarCentinela(controller.signal) : Promise.resolve([]),
+      unidad!=="CENTINELA" ? consultarUnidades(unidad,controller.signal) : Promise.resolve([])
+    ]);
+    if(secuencia !== solicitudCatalogo) return;
+    const activos = [...centinela,...otras].map(x=>({
+      ...x,unidad:normal(x.unidad),item:String(x.item||"SIN NOMBRE").trim()||"SIN NOMBRE",
+      codigo:String(x.codigo??"").trim(),marca:String(x.marca??"").trim()
+    })).filter(x =>
+      x.codigo !== "" &&
+      normal(x.activo) !== "NO" &&
+      !["BAJA","DADO DE BAJA"].includes(normal(x.estado)) &&
+      (x.unidad !== "CENTINELA" || !normal(x.item).includes("DRIZA"))
     );
-
     catalogoOriginal = construirCatalogo(activos);
-    pintarCatalogo(catalogoOriginal);
-
+    cargandoCatalogo = false;
+    filtrarCatalogo();
+    document.getElementById("catalogoStats").hidden = false;
   }catch(err){
-    document.getElementById("loading").textContent = "Error: " + err.message;
+    if(secuencia !== solicitudCatalogo) return;
+    loading.classList.add("error");
+    loading.textContent = err.name==="AbortError"?"La consulta demoró demasiado. Presione Actualizar para reintentar.":"Error: " + err.message;
+  }finally{
+    clearTimeout(timer);
+    if(secuencia === solicitudCatalogo){
+      cargandoCatalogo = false;
+      actualizarBotonesCatalogo();
+    }
   }
 }
 
 function construirCatalogo(data){
-  const agrupado = {};
-
+  const agrupado = new Map();
   data.forEach(x => {
-    const item = x.item || "SIN NOMBRE";
-
-    if(!agrupado[item]){
-      agrupado[item] = [];
-    }
-
-    agrupado[item].push(x);
+    const clave = JSON.stringify([x.unidad,x.item]);
+    if(!agrupado.has(clave)) agrupado.set(clave,[]);
+    agrupado.get(clave).push(x);
   });
-
-  return Object.keys(agrupado)
-    .sort((a,b)=>a.localeCompare(b,"es"))
-    .map(item => {
-      const lista = agrupado[item];
-
-  return {
-      item,
-      total: lista.length,
-      imagen: obtenerImagen(item),
-    
-      codigosHTML:
-        construirCodigos(item, lista),
-    
-      codigosTexto:
-        construirCodigosTexto(item, lista),
-    
-      textoBusqueda: normal([
-        item,
-        lista.map(x => x.codigo).join(" "),
-        lista.map(x => x.marca).join(" ")
-      ].join(" "))
+  return [...agrupado.values()].sort((a,b)=>
+    a[0].unidad.localeCompare(b[0].unidad,"es") || a[0].item.localeCompare(b[0].item,"es")
+  ).map(lista=>{
+    const {item,unidad} = lista[0];
+    return {
+      item,unidad,lista,total:lista.length,
+      imagen:obtenerImagen(item),
+      codigosHTML:construirCodigos(item,lista),
+      codigosTexto:construirCodigosTexto(item,lista),
+      textoBusqueda:normal([unidad,item,...lista.map(x=>[x.codigo,x.serie,x.marca,x.caja].join(" "))].join(" "))
     };
-    });
+  });
+}
+
+function actualizarEstadisticasCatalogo(data){
+  const filas = data.flatMap(x=>x.lista);
+  document.getElementById("statTotal").textContent = filas.length;
+  document.getElementById("statDisponibles").textContent = filas.filter(x=>normal(x.estado)==="DISPONIBLE").length;
+  document.getElementById("statEntregadas").textContent = filas.filter(x=>["ENTREGADA","ENTREGADO","ASIGNADO","ASIGNADA"].includes(normal(x.estado))).length;
+  document.getElementById("statCajas").textContent = new Set(filas.filter(x=>normal(x.caja)&&normal(x.caja)!=="SIN ASIGNAR").map(x=>x.unidad+"|"+normal(x.caja))).size;
+}
+
+function etiquetaUnidadCatalogo(unidad){
+  return unidad==="TODOS"?"Todas las unidades":unidad;
 }
 
 function construirCodigos(item, lista){
@@ -481,11 +601,11 @@ function construirCodigos(item, lista){
     .filter(Boolean)
     .sort((a,b)=>a.localeCompare(b,"es", {numeric:true}));
 
-  return `<div class="chips">${codigos.map(c => `<span class="chip">${c}</span>`).join("")}</div>`;
+  return `<div class="chips">${codigos.map(c => `<span class="chip">${escaparHTML(c)}</span>`).join("")}</div>`;
 }
 
 function construirCodigosPorMarca(lista){
-  const marcas = {};
+  const marcas = Object.create(null);
 
   lista.forEach(x => {
     const marca = (x.marca || "SIN MARCA").trim() || "SIN MARCA";
@@ -506,9 +626,9 @@ function construirCodigosPorMarca(lista){
 
       return `
         <div class="grupo-marca">
-          <div class="marca-titulo">${marca} (${codigos.length})</div>
+          <div class="marca-titulo">${escaparHTML(marca)} (${codigos.length})</div>
           <div class="chips">
-            ${codigos.map(c => `<span class="chip">${c}</span>`).join("")}
+            ${codigos.map(c => `<span class="chip">${escaparHTML(c)}</span>`).join("")}
           </div>
         </div>
       `;
@@ -519,7 +639,7 @@ function construirCodigosTexto(item, lista){
 
   if(normal(item).includes("ARNES")){
 
-    const marcas = {};
+    const marcas = Object.create(null);
 
     lista.forEach(x => {
 
@@ -573,6 +693,8 @@ function construirCodigosTexto(item, lista){
 
 function pintarCatalogo(data){
   catalogoVisible = data;
+  actualizarEstadisticasCatalogo(data);
+  actualizarBotonesCatalogo();
   const loading = document.getElementById("loading");
   const tabla = document.getElementById("tablaCatalogo");
   const tbody = document.getElementById("tbodyCatalogo");
@@ -597,7 +719,7 @@ function pintarCatalogo(data){
       <td>
         <div class="img-tool" style="background-image:url('${x.imagen}')"></div>
       </td>
-      <td class="nombre">${x.item}</td>
+      <td class="nombre">${unidadSeleccionada==="TODOS"?`<span class="unidad-etiqueta">${escaparHTML(x.unidad)}</span>`:""}${escaparHTML(x.item)}</td>
       <td class="total">${x.total}</td>
       <td>${x.codigosHTML}</td>
     `;
@@ -607,6 +729,7 @@ function pintarCatalogo(data){
 }
 
 function filtrarCatalogo(){
+  if(cargandoCatalogo || document.getElementById("loading").classList.contains("error")) return;
   const q = normal(document.getElementById("buscar").value);
 
   if(!q){
@@ -672,10 +795,12 @@ async function exportarCatalogoExcel(){
 
   const textoOriginal =
     boton.innerHTML;
+  const unidadExportada = unidadSeleccionada;
 
   try{
 
-    boton.disabled = true;
+    exportandoExcel = true;
+    actualizarBotonesCatalogo();
     boton.innerHTML =
       "⏳ Generando Excel...";
 
@@ -742,7 +867,7 @@ async function exportarCatalogoExcel(){
       hoja.getCell("A1");
 
     titulo.value =
-      "DIMARZA\nCATÁLOGO MAESTRO DE HERRAMIENTAS";
+      `DIMARZA\nCATÁLOGO MAESTRO DE HERRAMIENTAS · ${etiquetaUnidadCatalogo(unidadExportada)}`;
 
     titulo.font = {
       name:"Arial",
@@ -880,7 +1005,7 @@ async function exportarCatalogoExcel(){
         const fila =
           hoja.addRow([
             indice + 1,
-            item.item,
+            unidadExportada==="TODOS"?`${item.unidad} · ${item.item}`:item.item,
             item.total,
             item.codigosTexto
           ]);
@@ -1051,7 +1176,7 @@ hoja.autoFilter = {
     enlace.href = url;
 
     enlace.download =
-      `Catalogo_Herramientas_${obtenerFechaCatalogo()}.xlsx`;
+      `Catalogo_Herramientas_${unidadExportada.replaceAll(" ","_")}_${obtenerFechaCatalogo()}.xlsx`;
 
     document.body.appendChild(enlace);
 
@@ -1078,7 +1203,8 @@ hoja.autoFilter = {
 
   }finally{
 
-    boton.disabled = false;
+    exportandoExcel = false;
+    actualizarBotonesCatalogo();
     boton.innerHTML =
       textoOriginal;
 
@@ -1165,10 +1291,12 @@ async function exportarCatalogoPDF(){
 
   const boton = document.querySelector(".btn-pdf");
   const textoOriginal = boton.innerHTML;
+  const unidadExportada = unidadSeleccionada;
 
   try{
 
-    boton.disabled = true;
+    exportandoPDF = true;
+    actualizarBotonesCatalogo();
     boton.innerHTML = "⏳ Generando PDF...";
 
     const { jsPDF } = window.jspdf;
@@ -1215,7 +1343,7 @@ async function exportarCatalogoPDF(){
     doc.setFontSize(13);
 
     doc.text(
-      "CATÁLOGO MAESTRO DE HERRAMIENTAS",
+      `CATÁLOGO MAESTRO DE HERRAMIENTAS · ${etiquetaUnidadCatalogo(unidadExportada)}`,
       anchoPagina / 2,
       33,
       { align:"center" }
@@ -1272,7 +1400,7 @@ async function exportarCatalogoPDF(){
     const filas = catalogoVisible.map(
       (item,indice) => [
         indice + 1,
-        item.item,
+        unidadExportada==="TODOS"?`${item.unidad} · ${item.item}`:item.item,
         item.total,
         item.codigosTexto
       ]
@@ -1381,7 +1509,7 @@ async function exportarCatalogoPDF(){
     agregarNumeracionCatalogoPDF(doc);
 
     doc.save(
-      `Catalogo_Herramientas_${obtenerFechaCatalogo()}.pdf`
+      `Catalogo_Herramientas_${unidadExportada.replaceAll(" ","_")}_${obtenerFechaCatalogo()}.pdf`
     );
 
   }catch(error){
@@ -1398,7 +1526,8 @@ async function exportarCatalogoPDF(){
 
   }finally{
 
-    boton.disabled = false;
+    exportandoPDF = false;
+    actualizarBotonesCatalogo();
     boton.innerHTML = textoOriginal;
 
   }
@@ -1452,6 +1581,6 @@ function agregarNumeracionCatalogoPDF(doc){
 }
 </script>
 
-<script src="herramientas-unidades.js?v=20261231-1" data-mode="catalogo"></script>
+
 </body>
 </html>
