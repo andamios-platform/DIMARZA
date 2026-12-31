@@ -2737,7 +2737,7 @@ tbody tr:nth-child(even){
 }
 .etapa-todas.activo {background:var(--azul);border-color:var(--azul);color:#fff;}
 .etapa-todas.activo strong {background:rgba(255,255,255,.2);}
-.resumen-etapas {
+.filtro-etapas .resumen-etapas {
   display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px;
 }
 .etapa-card {
@@ -2758,7 +2758,7 @@ tbody tr:nth-child(even){
 .etapa-card.activo span {color:var(--azul);font-weight:800;}
 .etapa-card:focus-visible,.etapa-todas:focus-visible {outline:3px solid #8bc4f2;outline-offset:2px;}
 .filtro-etapas {margin-bottom:18px;}
-.resumen-etapas {grid-template-columns:repeat(auto-fit,minmax(142px,1fr));}
+.filtro-etapas .resumen-etapas {grid-template-columns:repeat(auto-fit,minmax(142px,1fr));}
 .tag-actividad {
   margin:0 17px 14px;
   color:var(--azul);font-size:15px;font-weight:800;line-height:1.4;
@@ -2767,8 +2767,52 @@ tbody tr:nth-child(even){
 .tag-cabecera > div {min-width:0;}
 .tag-nombre {overflow-wrap:anywhere;}
 .tag-cabecera .estado {max-width:45%;overflow-wrap:anywhere;flex-shrink:0;}
-@media(max-width:850px){.resumen-etapas{grid-template-columns:repeat(3,minmax(0,1fr));}}
-@media(max-width:520px){.resumen-etapas{grid-template-columns:repeat(2,minmax(0,1fr));}.etapa-card{padding:11px 8px;}}
+@media(max-width:850px){.filtro-etapas .resumen-etapas{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:520px){.filtro-etapas .resumen-etapas{grid-template-columns:repeat(2,minmax(0,1fr));}.etapa-card{padding:11px 8px;}}
+
+
+/* Gráfico horizontal de avance por TAG */
+.progreso-tags{padding:16px 20px 13px;}
+.progreso-cabecera{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.progreso-cabecera h2{font-size:19px;color:var(--azul);margin:0 0 4px;}
+.progreso-cabecera p{margin:0;color:var(--gris);font-size:12px;line-height:1.4;}
+#progresoCantidad{font-size:12px;color:var(--gris);font-weight:700;white-space:nowrap;}
+.progreso-scroll{max-height:386px;overflow:auto;border:1px solid #e5edf2;border-radius:10px;scrollbar-gutter:stable;}
+.progreso-eje,.progreso-fila{display:grid;grid-template-columns:minmax(110px,156px) minmax(0,1fr) minmax(155px,206px);gap:18px;align-items:center;padding:9px 13px;}
+.progreso-eje{position:sticky;top:0;z-index:1;background:#f5f8fa;border-bottom:1px solid #e4ebf0;color:var(--gris);font-size:10px;font-weight:700;text-transform:uppercase;}
+.progreso-eje[hidden]{display:none;}
+.progreso-marcas{display:flex;justify-content:space-between;font-size:10px;font-variant-numeric:tabular-nums;}
+.progreso-eje > span:last-child{text-align:right;}
+.progreso-fila{min-height:43px;border-bottom:1px solid #edf1f4;}
+.progreso-fila:last-child{border-bottom:0;}
+.progreso-fila:hover{background:#f8fafc;}
+.progreso-identidad{min-width:0;line-height:1.2;}
+.progreso-tag{max-width:100%;display:block;overflow-wrap:anywhere;appearance:none;background:transparent;border:0;padding:0;color:var(--azul);font-size:13px;font-weight:800;text-align:left;}
+button.progreso-tag:hover{text-decoration:underline;text-underline-offset:3px;}
+button.progreso-tag:focus-visible{outline:2px solid #5b9aca;outline-offset:3px;border-radius:3px;}
+.progreso-ot{display:block;font-size:10px;color:var(--gris);margin-top:3px;overflow-wrap:anywhere;}
+.progreso-pista{height:17px;min-width:0;background:#e9eff4;background-image:linear-gradient(to right,transparent calc(25% - 1px),#cbd8e2 calc(25% - 1px),#cbd8e2 25%,transparent 25%,transparent calc(50% - 1px),#cbd8e2 calc(50% - 1px),#cbd8e2 50%,transparent 50%,transparent calc(75% - 1px),#cbd8e2 calc(75% - 1px),#cbd8e2 75%,transparent 75%);border-radius:5px;overflow:hidden;}
+.progreso-relleno{height:100%;border-radius:5px;display:block;}
+.progreso-pista.sin-porcentaje{background:repeating-linear-gradient(135deg,#eef2f5,#eef2f5 5px,#e0e7ed 5px,#e0e7ed 10px);}
+.progreso-estado{min-width:0;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.progreso-estado span{color:#536779;font-size:10px;font-weight:700;overflow-wrap:anywhere;line-height:1.3;}
+.progreso-estado strong{color:var(--azul);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.progreso-vacio{padding:21px 14px;color:var(--gris);text-align:center;font-size:13px;margin:0;}
+.progreso-metodo{font-size:12px;color:var(--gris);margin-top:10px;}
+.progreso-metodo summary{cursor:pointer;color:var(--azul);width:fit-content;font-weight:700;}
+.progreso-escala{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:5px 12px;margin:10px 0 6px;}
+.progreso-escala div{display:flex;justify-content:space-between;gap:8px;background:#f5f8fa;padding:6px 9px;border-radius:5px;}
+.progreso-escala strong{color:var(--azul);white-space:nowrap;}
+.progreso-metodo p{line-height:1.5;margin:5px 0;}
+@media(max-width:620px){
+  .progreso-tags{padding:14px 12px;}
+  .progreso-eje,.progreso-fila{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 10px;padding:10px;}
+  .progreso-eje{grid-template-columns:minmax(0,1fr);}
+  .progreso-eje > span{display:none;}
+  .progreso-pista{grid-column:1/-1;grid-row:2;height:14px;}
+  .progreso-estado{grid-column:2;grid-row:1;justify-content:flex-end;text-align:right;}
+  .progreso-estado span{font-size:10px;}
+}
 
 </style>
 
@@ -2955,6 +2999,44 @@ tbody tr:nth-child(even){
     </div>
   </section>
 
+
+  <section class="panel progreso-tags" aria-labelledby="tituloProgresoTags">
+    <div class="progreso-cabecera">
+      <div>
+        <h2 id="tituloProgresoTags">Avance por TAG</h2>
+        <p>Avance referencial del ciclo según el estado registrado.</p>
+      </div>
+      <span id="progresoCantidad" aria-live="polite">Consultando TAGS...</span>
+    </div>
+    <div class="progreso-scroll">
+      <div class="progreso-eje" id="progresoEje" hidden aria-hidden="true">
+        <span>TAG / OT</span>
+        <div class="progreso-marcas"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+        <span>Estado y avance</span>
+      </div>
+      <div id="progresoFilas" class="progreso-filas">
+        <p class="progreso-vacio">Consultando servicios...</p>
+      </div>
+    </div>
+    <details class="progreso-metodo">
+      <summary>Cómo se calcula el avance</summary>
+      <div class="progreso-escala">
+        <div><span>Solicitado</span><strong>0 %</strong></div>
+        <div><span>En planificación</span><strong>10 %</strong></div>
+        <div><span>En preparación</span><strong>20 %</strong></div>
+        <div><span>Despachado</span><strong>30 %</strong></div>
+        <div><span>En traslado / pausado</span><strong>40 %</strong></div>
+        <div><span>Recibido en TAG</span><strong>50 %</strong></div>
+        <div><span>En armado</span><strong>60 %</strong></div>
+        <div><span>Andamio operativo</span><strong>80 %</strong></div>
+        <div><span>En desmontaje</span><strong>85 %</strong></div>
+        <div><span>En retorno</span><strong>90 %</strong></div>
+        <div><span>Recibido en base</span><strong>95 %</strong></div>
+        <div><span>Cerrado</span><strong>100 %</strong></div>
+      </div>
+      <p>Los estados observados, cancelados y no reconocidos no tienen un porcentaje de avance determinado. El 100% corresponde al cierre del ciclo, no al avance físico del armado.</p>
+    </details>
+  </section>
 
   <section>
 
@@ -3358,6 +3440,8 @@ const etapasTag = [
   }
 ];
 
+// Escala referencial y monotónica del ciclo. Los estados sin avance verificable no se estiman.
+const avancePorEstadoTag = new Map([["SOLICITADO",[0,"#4285c5"]],["EN PLANIFICACION",[10,"#4285c5"]],["EN PREPARACION",[20,"#b98200"]],["DESPACHADO",[30,"#b98200"]],["EN TRASLADO",[40,"#426aab"]],["TRASLADO PAUSADO",[40,"#426aab"]],["RECIBIDO EN TAG",[50,"#426aab"]],["EN ARMADO",[60,"#1494c4"]],["ANDAMIO OPERATIVO",[80,"#198754"]],["EN DESMONTAJE",[85,"#7a3ea1"]],["EN RETORNO",[90,"#7a3ea1"]],["RECIBIDO EN BASE",[95,"#7a3ea1"]],["CERRADO",[100,"#198754"]]]);
 let servicioActual = null;
 
 let datosDetalle = {
@@ -3455,6 +3539,11 @@ document
   );
 
 
+  document.getElementById('progresoFilas').addEventListener('click', evento => {
+    const boton = evento.target.closest('[data-progreso-id]');
+    if(boton && boton.dataset.progresoId) abrirDetalle(boton.dataset.progresoId);
+  });
+
   comprobarResidenteGantt();
   await cargarServicios();
 
@@ -3541,6 +3630,7 @@ async function cargarServicios(){
       .textContent =
         'Error de conexión';
 
+    mostrarErrorProgresoTags();
   }
 
 }
@@ -3777,6 +3867,7 @@ const tipoServicio =
       etapaTagSeleccionada === 'TODOS' || etapaDeTag(servicio) === etapaTagSeleccionada
   );
   pintarResumen(serviciosBase, estado);
+  pintarProgresoTags();
   pintarServicios();
 
 }
@@ -3802,6 +3893,53 @@ function pintarResumen(serviciosBase, estadoExacto){
       boton.hidden = !conteos[clave] && !activo;
     }
   });
+}
+
+/* =========================================================
+   AVANCE HORIZONTAL POR TAG
+========================================================= */
+function progresoDeTag(servicio){
+  const estado = normalizarTexto(servicio.estado);
+  const regla = avancePorEstadoTag.get(estado);
+  return regla ? {porcentaje:regla[0],color:regla[1]} : {porcentaje:null,color:null};
+}
+
+function pintarProgresoTags(){
+  const contenedor = document.getElementById('progresoFilas');
+  const cantidad = serviciosFiltrados.length;
+  document.getElementById('progresoCantidad').textContent = cantidad === 1 ? '1 TAG' : cantidad + ' TAGS';
+  document.getElementById('progresoEje').hidden = cantidad === 0;
+
+  if(!cantidad){
+    contenedor.innerHTML = '<p class="progreso-vacio">No hay TAGS que coincidan con los filtros.</p>';
+    return;
+  }
+
+  contenedor.innerHTML = serviciosFiltrados.map(servicio => {
+    const {porcentaje,color} = progresoDeTag(servicio);
+    const tag = String(servicio.tag || 'SIN TAG');
+    const estado = String(servicio.estado || 'SIN ESTADO');
+    const id = String(servicio.idServicio || '');
+    const ot = String(servicio.ot || 'S/O');
+    const actividad = String(servicio.descripcion || servicio.descripcionTrabajo || '').trim();
+    const titulo = actividad ? tag + ' · ' + actividad : tag;
+    const nombre = id
+      ? '<button type="button" class="progreso-tag" data-progreso-id="' + escaparHTML(id) + '" title="' + escaparHTML(titulo) + '" aria-label="Ver expediente de ' + escaparHTML(tag) + ', OT ' + escaparHTML(ot) + '">' + escaparHTML(tag) + '</button>'
+      : '<span class="progreso-tag" title="' + escaparHTML(titulo) + '">' + escaparHTML(tag) + '</span>';
+    const barra = porcentaje === null
+      ? '<div class="progreso-pista sin-porcentaje" role="img" aria-label="Avance no determinado"></div>'
+      : '<div class="progreso-pista" role="progressbar" aria-label="Avance de ' + escaparHTML(tag) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + porcentaje + '" aria-valuetext="' + porcentaje + '% · ' + escaparHTML(estado) + '"><span class="progreso-relleno" style="width:' + porcentaje + '%;background:' + color + '"></span></div>';
+    return '<div class="progreso-fila"><div class="progreso-identidad">' + nombre +
+      '<span class="progreso-ot">OT ' + escaparHTML(ot) + '</span></div>' + barra +
+      '<div class="progreso-estado"><span>' + escaparHTML(estado) + '</span><strong>' +
+      (porcentaje === null ? 'N/D' : porcentaje + '%') + '</strong></div></div>';
+  }).join('');
+}
+
+function mostrarErrorProgresoTags(){
+  document.getElementById('progresoCantidad').textContent = 'Error de conexión';
+  document.getElementById('progresoEje').hidden = true;
+  document.getElementById('progresoFilas').innerHTML = '<p class="progreso-vacio">No se pudo consultar el avance de los TAGS.</p>';
 }
 
 /* =========================================================
