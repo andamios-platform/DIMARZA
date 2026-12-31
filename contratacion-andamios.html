@@ -1875,7 +1875,29 @@ tbody tr:last-child td {
     </form>
     <div id="icPeriodo" class="ic-contexto">Historial completo · Pendientes actuales sin filtro de fecha</div>
     <div id="icEstado" role="status" class="ic-estado">Cargando indicadores...</div>
+    <p id="icAyudaDetalle" class="ic-nota" hidden>Haz clic en cualquier indicador para consultar las personas que lo componen.</p>
     <div id="icGrid" class="ic-grid" aria-live="polite"></div>
+    <dialog id="icDetalle" aria-labelledby="icDetalleTitulo" class="ic-detalle">
+      <div class="ic-detalle-contenido">
+        <div class="ic-detalle-cabecera">
+          <div><p id="icDetalleEtapa" class="ic-detalle-etapa"></p><h2 id="icDetalleTitulo">Detalle del indicador</h2></div>
+          <button type="button" id="icCerrarDetalle" aria-label="Cerrar detalle" class="ic-cerrar">Cerrar <span aria-hidden="true">×</span></button>
+        </div>
+        <div id="icDetalleFiltros" class="ic-detalle-filtros" aria-label="Indicadores de esta etapa"></div>
+        <div class="ic-detalle-contexto" id="icDetalleContexto"></div>
+        <div class="ic-detalle-barra">
+          <label for="icDetalleBuscar">Buscar candidato<input id="icDetalleBuscar" type="search" placeholder="Nombre, ID, unidad o requerimiento" autocomplete="off"></label>
+          <p id="icDetalleTotal" role="status"></p>
+        </div>
+        <div class="ic-detalle-tabla" tabindex="0" aria-label="Listado de candidatos">
+          <table>
+            <thead><tr><th scope="col">Candidato</th><th scope="col">Requerimiento</th><th scope="col">Unidad minera</th><th scope="col">Cargo</th><th scope="col" id="icDetalleFechaCol">Fecha del movimiento</th><th scope="col">Estado / área actual</th></tr></thead>
+            <tbody id="icDetalleFilas"></tbody>
+          </table>
+        </div>
+        <p id="icDetalleNota" class="ic-nota"></p>
+      </div>
+    </dialog>
     <p class="ic-nota">Personas únicas por indicador. Un candidato observado y posteriormente aprobado puede figurar en ambos resultados. La fecha corresponde al movimiento de cada etapa. Los pendientes y observados actuales se calculan al día de hoy, sin aplicar el rango de fechas.</p>
     <p id="icNotaHistorial" class="ic-nota" hidden>Observaciones de entrevista: el historial anterior puede ser parcial si una cita fue reprogramada antes de conservar su observación.</p>
   </div>
@@ -1898,7 +1920,36 @@ tbody tr:last-child td {
 .ic-etapa{background:white;border:1px solid #e2e8f0;border-top:3px solid #2563eb;border-radius:8px;padding:11px 12px;min-width:0}
 .ic-etapa h3{font-size:12px;font-weight:750;color:#334155;margin:0 0 11px}
 .ic-metricas{display:grid;grid-template-columns:repeat(auto-fit,minmax(91px,1fr));gap:10px 7px}
-.ic-metrica{min-width:0}
+.ic-panel .ic-metrica{min-width:0;text-align:left;padding:5px 4px;margin:0;border:1px solid transparent;background:transparent;white-space:normal;cursor:pointer;width:100%;box-sizing:border-box;transition:background .15s,border-color .15s}
+.ic-panel .ic-metrica:hover:not(:disabled){background:#eff6ff;border-color:#bfdbfe}
+.ic-panel .ic-metrica:focus-visible,.ic-panel #icDetalleFiltros button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.ic-panel .ic-metrica:disabled{cursor:default;opacity:1}
+.ic-panel #icDetalle{padding:0;border:1px solid #dbe3ef;border-radius:14px;width:min(1120px,95vw);max-width:95vw;max-height:88vh;background:#fff;color:#172033;box-shadow:0 24px 72px rgba(15,23,42,.3);box-sizing:border-box;overflow:auto;position:fixed;inset:0;margin:auto;z-index:1000}
+.ic-panel #icDetalle:not([open]){display:none}
+.ic-panel #icDetalle::backdrop{background:rgba(15,23,42,.55)}
+.ic-detalle-contenido{padding:20px;display:grid;gap:14px}
+.ic-detalle-cabecera{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ic-detalle-etapa{font-size:12px;color:#64748b;font-weight:700;margin:0 0 4px}
+.ic-detalle-cabecera h2{margin:0;font-size:21px;color:#0f172a}
+.ic-panel .ic-cerrar{display:flex;align-items:center;gap:8px;padding:8px 12px}
+.ic-cerrar span{font-size:20px;line-height:1}
+.ic-detalle-filtros{display:flex;flex-wrap:wrap;gap:7px}
+.ic-panel .ic-detalle-filtros button[aria-pressed="true"]{color:#fff;background:#2563eb;border-color:#2563eb}
+.ic-detalle-contexto{font-size:12px;line-height:1.5;color:#475569;padding:9px 11px;background:#f1f5f9;border-radius:6px;overflow-wrap:anywhere}
+.ic-detalle-barra{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px}
+.ic-detalle-barra label{display:grid;gap:5px;font-size:12px;font-weight:700;color:#475569;min-width:0;flex:1;max-width:460px}
+.ic-detalle-barra input{box-sizing:border-box;border:1px solid #cbd5e1;border-radius:7px;width:100%;font-size:13px;padding:10px;background:#fff;color:#172033}
+.ic-detalle-barra p{font-size:12px;font-weight:700;color:#334155;margin:0 0 8px}
+.ic-detalle-tabla{border:1px solid #e2e8f0;border-radius:8px;overflow:auto;max-height:55vh}
+.ic-detalle-tabla table{width:100%;border-collapse:collapse;min-width:850px;table-layout:auto;font-size:12px;margin:0}
+.ic-detalle-tabla th,.ic-detalle-tabla td{padding:10px 11px;text-align:left;vertical-align:middle;border-bottom:1px solid #e2e8f0;white-space:normal;overflow-wrap:anywhere}
+.ic-detalle-tabla th{position:sticky;top:0;z-index:1;background:#f1f5f9;color:#475569;font-size:11px;font-weight:700}
+.ic-detalle-tabla tbody tr:nth-child(even){background:#f8fafc}
+.ic-detalle-tabla td small{display:block;color:#64748b;font-size:11px;margin-top:3px}
+.ic-detalle-tabla td strong{font-size:12px;font-weight:650}
+.ic-detalle-tabla td.ic-vacio{text-align:center;color:#64748b;padding:24px}
+.ic-detalle-contenido>.ic-nota{margin:0}
+@media(max-width:580px){.ic-detalle-contenido{padding:13px}.ic-detalle-cabecera h2{font-size:18px}.ic-detalle-barra label{flex-basis:100%}.ic-detalle-tabla{max-height:48vh}}
 .ic-metrica strong{display:block;font-size:25px;line-height:1.15;font-weight:750;font-variant-numeric:tabular-nums}
 .ic-metrica span{display:block;color:#475569;font-size:11px;line-height:1.3;margin-top:3px;overflow-wrap:anywhere}
 .ic-azul{color:#2563eb}.ic-verde{color:#15803d}.ic-rojo{color:#b91c1c}.ic-ambar{color:#a16207}.ic-gris{color:#475569}
@@ -4506,7 +4557,7 @@ function escapar(
 
 </script>
 <script src="contratacion-reasignaciones.js?v=20261231-documentos"></script>
-<script src="contratacion-indicadores.js?v=20261230-1"></script>
+<script src="contratacion-indicadores.js?v=20261231-detalle"></script>
 <footer class="footer">
     <span style="display:inline-block;line-height:1.6">© 2026 DIMARZA | R.R. – W.C.<br>Todos los derechos reservados.</span>
 </footer>
