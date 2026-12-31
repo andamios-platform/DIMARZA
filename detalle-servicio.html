@@ -461,6 +461,27 @@
       color: #6d7a86;
       box-sizing: border-box;
     }
+
+    /* Reasignación de personal desde Datos generales */
+    .asignacion-cabecera{
+      display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;
+    }
+    .asignacion-cabecera h2{margin:0;}
+    .asignacion-acciones{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+    .asignacion-acciones[hidden],.asignacion-select[hidden],.asignacion-mensaje[hidden],.asignacion-acceso[hidden],#editarAsignaciones[hidden],.asignacion-actual[hidden]{display:none!important;}
+    .asignacion-btn{background:#eaf3fa;border:1px solid #bad1e2;color:var(--azul);padding:9px 13px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;}
+    .asignacion-btn:hover{background:#dcebf5;}
+    .asignacion-btn.guardar{background:#187454;color:white;border-color:#187454;}
+    .asignacion-btn.guardar:hover{background:#126246;}
+    .asignacion-btn:disabled{cursor:not-allowed;opacity:.55;}
+    .asignacion-select{width:100%;min-width:0;min-height:40px;padding:8px 9px;background:white;border:1px solid #b5cbdc;border-radius:8px;font-family:inherit;font-size:13px;color:var(--texto);}
+    .asignacion-mensaje{margin:8px 0 3px;padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.45;background:#eaf3fa;color:#16466a;}
+    .asignacion-mensaje.error{background:#fff0f0;color:#a72a32;}
+    .asignacion-mensaje.ok{background:#e9f7f1;color:#176b49;}
+    .asignacion-acceso{font-size:12px;color:var(--azul);font-weight:700;margin:7px 0;display:inline-block;}
+    .detalle-control{min-width:0;}
+    @media(max-width:650px){.asignacion-cabecera{align-items:flex-start;}.asignacion-btn{min-height:36px;}}
+
   </style>
 </head>
 
@@ -650,18 +671,33 @@
 
       <section class="seccion">
 
-        <h2>Datos generales</h2>
+        <div class="asignacion-cabecera">
+          <h2>Datos generales</h2>
+          <button type="button" id="editarAsignaciones" class="asignacion-btn" onclick="abrirEditorAsignaciones()">Editar asignaciones</button>
+          <div id="accionesAsignacion" class="asignacion-acciones" hidden>
+            <button type="button" id="cancelarAsignaciones" class="asignacion-btn" onclick="cerrarEditorAsignaciones()">Cancelar</button>
+            <button type="button" id="guardarAsignaciones" class="asignacion-btn guardar" onclick="guardarEditorAsignaciones()" disabled>Guardar cambios</button>
+          </div>
+        </div>
+        <div id="mensajeAsignacion" class="asignacion-mensaje" role="status" aria-live="polite" hidden></div>
+        <a href="visualizacion.html" id="accesoAsignacion" class="asignacion-acceso" hidden>Ingresar a Visualización como Residente</a>
 
         <div class="detalle-grid">
 
           <div class="detalle-item">
-            <div class="detalle-label">Supervisor</div>
-            <div class="detalle-valor" id="supervisorServicio">-</div>
+            <div class="detalle-label" id="labelSupervisorServicio">Supervisor</div>
+            <div class="detalle-control">
+              <div class="detalle-valor asignacion-actual" id="supervisorServicio">-</div>
+              <select id="editarSupervisorServicio" class="asignacion-select" aria-labelledby="labelSupervisorServicio" onchange="verificarCambiosAsignacion()" hidden disabled></select>
+            </div>
           </div>
 
           <div class="detalle-item">
-            <div class="detalle-label">Responsable de Previos</div>
-            <div class="detalle-valor" id="responsablePrevios">-</div>
+            <div class="detalle-label" id="labelResponsablePrevios">Responsable de Previos</div>
+            <div class="detalle-control">
+              <div class="detalle-valor asignacion-actual" id="responsablePrevios">-</div>
+              <select id="editarResponsablePrevios" class="asignacion-select" aria-labelledby="labelResponsablePrevios" onchange="verificarCambiosAsignacion()" hidden disabled></select>
+            </div>
           </div>
 
           <div class="detalle-item">
@@ -707,6 +743,8 @@
       'https://script.google.com/macros/s/AKfycbz-bVZbDwcMRz0LnGk34z6eFOgxUpe5FSPeY1f9QF2daROe2IWb0J4ad0gEKh2IQY7-ag/exec';
 
     let servicioActual = null;
+    let asignacionAnterior = null;
+    let guardandoAsignacion = false;
 
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -849,6 +887,7 @@
         servicio.observaciones || 'Sin observaciones'
       );
 
+      actualizarBotonAsignacion(servicio.estado);
       mostrarEstado(servicio.estado);
       actualizarFlujo(servicio.estado);
 
@@ -856,6 +895,154 @@
         `${servicio.tag || 'Servicio'} | DIMARZA`;
     }
 
+
+
+    function elAsignacion(id) {
+      return document.getElementById(id);
+    }
+    function estadoCerradoAsignacion(estado) {
+      return ['CERRADO','CANCELADO','CERRADO POSTPARADA'].includes(normalizarTexto(estado));
+    }
+    function actualizarBotonAsignacion(estado) {
+      const boton=elAsignacion('editarAsignaciones');
+      const cerrado=estadoCerradoAsignacion(estado);
+      boton.disabled=cerrado;
+      boton.title=cerrado?'No se modifican asignaciones de servicios cerrados o cancelados':'Editar supervisor y responsable de Previos';
+    }
+    function mostrarMensajeAsignacion(texto,tipo='') {
+      const mensaje=elAsignacion('mensajeAsignacion');
+      mensaje.textContent=texto;
+      mensaje.className='asignacion-mensaje'+(tipo?' '+tipo:'');
+      mensaje.hidden=!texto;
+    }
+    function tokenAsignacion() {
+      return localStorage.getItem('dimarzaTokenVisualizacion') || '';
+    }
+    function esErrorSesionAsignacion(error) {
+      return /residente|acceso restringido|sesión[^.]*?(?:vencida|revocada|no válida|vigente)/i.test(error.message||'');
+    }
+    async function solicitarAsignacion(accion,datos) {
+      const token=tokenAsignacion();
+      if(!/^[0-9a-f-]{36}$/i.test(token))throw new Error('Ingresa a Visualización con una sesión vigente de RESIDENTE.');
+      const respuesta=await fetch(API_URL,{
+        method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+        redirect:'follow',cache:'no-store',referrerPolicy:'no-referrer',
+        body:JSON.stringify({accion,...datos,tokenResidente:token})
+      });
+      if(!respuesta.ok)throw new Error('Error HTTP '+respuesta.status);
+      const resultado=await respuesta.json();
+      if(resultado.ok!==true||!resultado.actual)throw new Error(resultado.mensaje||'No se pudo confirmar la asignación.');
+      return resultado;
+    }
+    function reflejarAsignacion(actual) {
+      servicioActual.supervisor=String(actual.supervisor||'').trim();
+      servicioActual.responsablePrevios=String(actual.responsablePrevios||'').trim();
+      asignarTexto('supervisorServicio',servicioActual.supervisor||'No asignado');
+      asignarTexto('responsablePrevios',servicioActual.responsablePrevios||'No asignado');
+    }
+    function llenarAsignacion(id,lista,actual) {
+      const selector=elAsignacion(id);
+      selector.replaceChildren();
+      const agregados=new Set();
+      const agregar=(valor,etiqueta)=>{
+        if(agregados.has(valor))return;
+        const opcion=document.createElement('option');
+        opcion.value=valor;opcion.textContent=etiqueta;
+        selector.appendChild(opcion);agregados.add(valor);
+      };
+      lista.forEach(persona=>{
+        const nombre=String(typeof persona==='string'?persona:persona?.nombre||'').trim();
+        if(nombre)agregar(nombre,typeof persona==='object'&&persona.cargo?nombre+' — '+persona.cargo:nombre);
+      });
+      if(!agregados.has(actual))agregar(actual,actual?actual+' (asignación actual)':'No asignado (actual)');
+      selector.value=actual;
+    }
+    function mostrarCamposAsignacion(activo) {
+      for(const [campo,valor] of [['editarSupervisorServicio','supervisorServicio'],['editarResponsablePrevios','responsablePrevios']]){
+        const select=elAsignacion(campo);
+        select.hidden=!activo;select.disabled=!activo;
+        elAsignacion(valor).hidden=activo;
+      }
+      elAsignacion('editarAsignaciones').hidden=activo;
+      elAsignacion('accionesAsignacion').hidden=!activo;
+    }
+    async function abrirEditorAsignaciones() {
+      if(!servicioActual?.idServicio||estadoCerradoAsignacion(servicioActual.estado)||guardandoAsignacion)return;
+      const boton=elAsignacion('editarAsignaciones');
+      boton.disabled=true;
+      elAsignacion('accesoAsignacion').hidden=true;
+      mostrarMensajeAsignacion('Verificando sesión y cargando personal...');
+      try {
+        const r=await solicitarAsignacion('consultarAsignacionServicio',{idServicio:servicioActual.idServicio});
+        if(String(r.actual.idServicio).toUpperCase()!==String(servicioActual.idServicio).toUpperCase())throw new Error('La respuesta pertenece a otro servicio.');
+        if(!Array.isArray(r.supervisores)||!Array.isArray(r.responsables))throw new Error('No se recibió el listado válido de personal.');
+        reflejarAsignacion(r.actual);
+        asignacionAnterior={supervisor:servicioActual.supervisor,responsablePrevios:servicioActual.responsablePrevios};
+        llenarAsignacion('editarSupervisorServicio',r.supervisores,asignacionAnterior.supervisor);
+        llenarAsignacion('editarResponsablePrevios',r.responsables,asignacionAnterior.responsablePrevios);
+        mostrarCamposAsignacion(true);
+        mostrarMensajeAsignacion('Selecciona las asignaciones y guarda los cambios.');
+        verificarCambiosAsignacion();
+        elAsignacion('editarSupervisorServicio').focus();
+      } catch(error) {
+        asignacionAnterior=null;
+        mostrarCamposAsignacion(false);
+        mostrarMensajeAsignacion(error.message||'No se pudo abrir el editor.','error');
+        elAsignacion('accesoAsignacion').hidden=!esErrorSesionAsignacion(error);
+      } finally {
+        actualizarBotonAsignacion(servicioActual.estado);
+      }
+    }
+    function capturarAsignacionNueva() {
+      return {supervisor:elAsignacion('editarSupervisorServicio').value,responsablePrevios:elAsignacion('editarResponsablePrevios').value};
+    }
+    function verificarCambiosAsignacion() {
+      const nuevo=capturarAsignacionNueva();
+      const a=asignacionAnterior;
+      elAsignacion('guardarAsignaciones').disabled=guardandoAsignacion||!a||
+        (nuevo.supervisor===a.supervisor&&nuevo.responsablePrevios===a.responsablePrevios)||
+        (nuevo.supervisor!==a.supervisor&&!nuevo.supervisor)||
+        (nuevo.responsablePrevios!==a.responsablePrevios&&!nuevo.responsablePrevios);
+    }
+    function cerrarEditorAsignaciones(conservarMensaje=false) {
+      if(guardandoAsignacion)return;
+      asignacionAnterior=null;
+      mostrarCamposAsignacion(false);
+      elAsignacion('accesoAsignacion').hidden=true;
+      if(!conservarMensaje)mostrarMensajeAsignacion('');
+      actualizarBotonAsignacion(servicioActual?.estado);
+      elAsignacion('editarAsignaciones').focus();
+    }
+    async function guardarEditorAsignaciones() {
+      verificarCambiosAsignacion();
+      if(elAsignacion('guardarAsignaciones').disabled||guardandoAsignacion||!asignacionAnterior)return;
+      const nueva=capturarAsignacionNueva();
+      guardandoAsignacion=true;
+      elAsignacion('guardarAsignaciones').disabled=true;
+      elAsignacion('cancelarAsignaciones').disabled=true;
+      elAsignacion('editarSupervisorServicio').disabled=true;
+      elAsignacion('editarResponsablePrevios').disabled=true;
+      mostrarMensajeAsignacion('Guardando asignaciones...');
+      try {
+        const r=await solicitarAsignacion('actualizarAsignacionServicio',{idServicio:servicioActual.idServicio,anterior:asignacionAnterior,nueva});
+        if(String(r.actual.idServicio).toUpperCase()!==String(servicioActual.idServicio).toUpperCase())throw new Error('No se confirmó el servicio correcto.');
+        reflejarAsignacion(r.actual);
+        guardandoAsignacion=false;
+        cerrarEditorAsignaciones(true);
+        mostrarMensajeAsignacion(r.mensaje||'Asignaciones actualizadas correctamente.','ok');
+      } catch(error) {
+        mostrarMensajeAsignacion(error.message||'No se pudo guardar el cambio.','error');
+        elAsignacion('accesoAsignacion').hidden=!esErrorSesionAsignacion(error);
+      } finally {
+        guardandoAsignacion=false;
+        elAsignacion('cancelarAsignaciones').disabled=false;
+        if(asignacionAnterior){
+          elAsignacion('editarSupervisorServicio').disabled=false;
+          elAsignacion('editarResponsablePrevios').disabled=false;
+        }
+        verificarCambiosAsignacion();
+      }
+    }
 
     function mostrarEstado(estado) {
       const elemento =
