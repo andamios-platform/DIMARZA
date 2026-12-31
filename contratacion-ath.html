@@ -589,6 +589,13 @@ tbody tr:hover {
 }
 .subtab-ath.activa .contador-candidatos-ath { background:#dbe7ff; color:#1d4ed8; }
 .descripcion-filtro-ath { margin: 0 0 15px; color: #64748b; font-size:13px; }
+.filtros-lista-ath{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 15px;margin:12px 0}
+.filtros-lista-ath .campo-filtro-ath{display:flex;flex-direction:column;gap:5px;min-width:185px}
+.filtros-lista-ath label{font-size:12px;color:#475569;font-weight:700;margin:0}
+.filtros-lista-ath select{width:100%;min-height:38px;padding:8px 28px 8px 11px;border:1px solid #cbd5e1;border-radius:7px;background:white;color:#1e293b;font-size:13px}
+.filtros-lista-ath .btn-secundario{min-height:38px;padding:8px 12px}
+.filtros-lista-ath .conteo-filtro-ath{font-size:12px;color:#64748b;margin-left:auto;padding:0 0 10px}
+@media(max-width:640px){.filtros-lista-ath .campo-filtro-ath{flex:1 1 100%;min-width:0}.filtros-lista-ath .conteo-filtro-ath{margin-left:0;padding:0}}
 .estado-observado-ath { background: #fef3c7; color: #92400e; }
 .motivo-observado-ath { display:block; margin-top:6px; min-width:125px; max-width:240px; font-size:12px; line-height:1.35; color:#79460f; overflow-wrap:anywhere; text-transform:none; }
 .alerta-dni-ath { margin-top:6px; padding:9px 10px; border:1px solid #f0b8b8; border-radius:6px; background:#fff1f1; color:#991b1b; font-size:13px; line-height:1.4; white-space:pre-line; overflow-wrap:anywhere; }
@@ -983,6 +990,18 @@ tbody tr:hover {
     <button type="button" class="btn-secundario" data-esp="SOLDADURA" aria-pressed="false">Soldadura</button>
   </div>
   <style>#especialidadListaATH button[aria-pressed="true"]{background:#2563eb;color:white;border-color:#2563eb}</style>
+  <div class="filtros-lista-ath">
+    <div class="campo-filtro-ath">
+      <label for="filtroUnidadListaATH">Unidad minera</label>
+      <select id="filtroUnidadListaATH" disabled><option value="">Todas las unidades</option></select>
+    </div>
+    <div class="campo-filtro-ath">
+      <label for="filtroRequerimientoListaATH">Requerimiento</label>
+      <select id="filtroRequerimientoListaATH" disabled><option value="">Todos los requerimientos</option></select>
+    </div>
+    <button type="button" class="btn-secundario" id="limpiarFiltrosListaATH" disabled>Limpiar filtros</button>
+    <span class="conteo-filtro-ath" id="conteoFiltrosListaATH" role="status" aria-live="polite"></span>
+  </div>
   <div id="pestanasCandidatosATH" class="subtabs-ath" role="tablist" aria-label="Candidatos según estado">
     <button type="button" class="subtab-ath activa" id="tabEnProcesoATH" role="tab"
       data-filtro-ath="PROCESO" aria-selected="true" aria-controls="panelCandidatosATH">
@@ -1324,6 +1343,39 @@ document.getElementById('dni').addEventListener('blur',async()=>{
   }catch(error){console.error('ATH: verificación de DNI:',error);}
 });
 
+// Filtros de lista independientes del formulario de captación y del control de DNI.
+function opcionesFiltroListaATH(select,filas,campo,etiquetaTodos){
+  const anterior=select.value;
+  const opciones=new Map();
+  filas.forEach(c=>{
+    const nombre=String(c[campo]??'').trim();
+    const clave=normalizarEstadoATH(nombre);
+    if(clave&&!opciones.has(clave))opciones.set(clave,nombre);
+  });
+  select.replaceChildren(new Option(etiquetaTodos,''));
+  [...opciones.entries()].sort((a,b)=>a[1].localeCompare(b[1],'es',{numeric:true})).forEach(([valor,texto])=>select.add(new Option(texto,valor)));
+  select.value=opciones.has(anterior)?anterior:'';
+  select.disabled=!opciones.size;
+}
+
+function aplicarFiltrosListaATH(filas){
+  const unidad=document.getElementById('filtroUnidadListaATH');
+  const req=document.getElementById('filtroRequerimientoListaATH');
+  opcionesFiltroListaATH(unidad,filas,'unidad','Todas las unidades');
+  const porUnidad=filas.filter(c=>!unidad.value||normalizarEstadoATH(c.unidad)===unidad.value);
+  opcionesFiltroListaATH(req,porUnidad,'idRequerimiento','Todos los requerimientos');
+  document.getElementById('limpiarFiltrosListaATH').disabled=!filas.length;
+  return porUnidad.filter(c=>!req.value||normalizarEstadoATH(c.idRequerimiento)===req.value);
+}
+
+document.getElementById('filtroUnidadListaATH').addEventListener('change',renderizarCandidatosATH);
+document.getElementById('filtroRequerimientoListaATH').addEventListener('change',renderizarCandidatosATH);
+document.getElementById('limpiarFiltrosListaATH').addEventListener('click',()=>{
+  document.getElementById('filtroUnidadListaATH').value='';
+  document.getElementById('filtroRequerimientoListaATH').value='';
+  renderizarCandidatosATH();
+});
+
 function renderizarCandidatosATH() {
   const tbody = document.getElementById('tablaCandidatos');
   document.querySelectorAll('#pestanasCandidatosATH button[data-filtro-ath]').forEach(boton => {
@@ -1335,6 +1387,10 @@ function renderizarCandidatosATH() {
   });
 
   if(estadoCargaCandidatosATH!=='listo'){
+    for(const id of ['filtroUnidadListaATH','filtroRequerimientoListaATH','limpiarFiltrosListaATH']){
+      document.getElementById(id).disabled=true;
+    }
+    document.getElementById('conteoFiltrosListaATH').textContent='';
     const cargando=estadoCargaCandidatosATH==='cargando';
     for(const k of ['totalEnProcesoATH','totalNoAptoATH','totalObservadosATH']){
       document.getElementById(k).textContent='—';
@@ -1351,7 +1407,10 @@ function renderizarCandidatosATH() {
   tbody.setAttribute('aria-busy','false');
 
   const grupos = {PROCESO: [], NO_APTO: [], OBSERVADOS: []};
-  candidatos.filter(c => !especialidadListaATH || DimarzaSoldadura.especialidadCargo(c.cargo) === especialidadListaATH).slice().reverse().forEach(c => grupos[grupoCandidatoATH(c)].push(c));
+  const porEspecialidad=candidatos.filter(c=>!especialidadListaATH||DimarzaSoldadura.especialidadCargo(c.cargo)===especialidadListaATH);
+  const seleccionados=aplicarFiltrosListaATH(porEspecialidad);
+  seleccionados.slice().reverse().forEach(c=>grupos[grupoCandidatoATH(c)].push(c));
+  document.getElementById('conteoFiltrosListaATH').textContent=seleccionados.length+' de '+porEspecialidad.length+' candidatos';
   document.getElementById('totalEnProcesoATH').textContent = grupos.PROCESO.length;
   document.getElementById('totalNoAptoATH').textContent = grupos.NO_APTO.length;
   document.getElementById('totalObservadosATH').textContent =
@@ -1372,7 +1431,9 @@ function renderizarCandidatosATH() {
       ? 'No se pudo consultar el estado de Observados en Operaciones. Actualiza para reintentar.'
       : !candidatos.length
         ? 'No existen candidatos registrados.'
-        : 'No hay candidatos en esta pestaña.';
+        : (document.getElementById('filtroUnidadListaATH').value||document.getElementById('filtroRequerimientoListaATH').value)
+          ? 'No hay candidatos en esta pestaña con los filtros seleccionados.'
+          : 'No hay candidatos en esta pestaña.';
     tbody.innerHTML = '<tr><td colspan="14" class="vacio">' + mensaje + '</td></tr>';
     return;
   }
