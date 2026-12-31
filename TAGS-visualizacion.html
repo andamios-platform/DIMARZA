@@ -2718,6 +2718,58 @@ tbody tr:nth-child(even){
 .gantt-table input{width:100%;min-width:195px;padding:8px;border:1px solid #c8d8e1;border-radius:8px;font-size:12px}.gantt-table input:disabled{background:#f0f3f5}
 .gantt-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.gantt-msg{min-height:16px}.gantt-msg.error{color:#a93434}.gantt-msg.ok{color:#117649}
 @media(max-width:600px){.gantt-tools .gantt-action{width:100%}.gantt-overlay{padding:5px}.gantt-body{padding:12px}.gantt-head h2{font-size:16px}}
+
+/* Filtros por etapa y nombre completo de actividad */
+.filtro-etapas {
+  margin-bottom: 26px;
+}
+.filtro-etapas-cabecera {
+  display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;
+}
+.filtro-etapas-cabecera h2 {
+  font-size:14px;margin:0;color:var(--azul);font-weight:750;
+}
+.etapa-todas {
+  display:inline-flex;align-items:center;gap:8px;border:1px solid var(--borde);border-radius:999px;background:#fff;color:var(--azul);padding:7px 12px;cursor:pointer;font-size:12px;font-weight:700;
+}
+.etapa-todas strong {
+  padding:3px 7px;border-radius:999px;background:rgba(31,95,139,.12);font-size:11px;
+}
+.etapa-todas.activo {background:var(--azul);border-color:var(--azul);color:#fff;}
+.etapa-todas.activo strong {background:rgba(255,255,255,.2);}
+.resumen-etapas {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px;
+}
+.etapa-card {
+  --etapa-color:#64748b;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  min-width:0;padding:13px 10px;background:#fff;border:1px solid var(--borde);
+  border-left:4px solid var(--etapa-color);border-radius:11px;box-shadow:var(--sombra);
+  width:100%;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s;
+}
+.etapa-card[hidden] {display:none;}
+.etapa-card span {color:#52697d;font-size:12px;font-weight:650;line-height:1.25;overflow-wrap:anywhere;}
+.etapa-card strong {
+  min-width:29px;height:29px;display:inline-flex;flex-shrink:0;justify-content:center;align-items:center;padding:0 7px;
+  color:#fff;background:var(--etapa-color);border-radius:999px;font-size:12px;
+}
+.etapa-card:hover,.etapa-card.activo {border-color:var(--etapa-color);}
+.etapa-card.activo {background:#eef5fa;box-shadow:inset 0 0 0 1px var(--etapa-color),var(--sombra);}
+.etapa-card.activo span {color:var(--azul);font-weight:800;}
+.etapa-card:focus-visible,.etapa-todas:focus-visible {outline:3px solid #8bc4f2;outline-offset:2px;}
+.filtro-etapas {margin-bottom:18px;}
+.resumen-etapas {grid-template-columns:repeat(auto-fit,minmax(142px,1fr));}
+.tag-actividad {
+  margin:0 17px 14px;
+  color:var(--azul);font-size:15px;font-weight:800;line-height:1.4;
+  white-space:normal;overflow-wrap:anywhere;
+}
+.tag-cabecera > div {min-width:0;}
+.tag-nombre {overflow-wrap:anywhere;}
+.tag-cabecera .estado {max-width:45%;overflow-wrap:anywhere;flex-shrink:0;}
+@media(max-width:850px){.resumen-etapas{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:520px){.resumen-etapas{grid-template-columns:repeat(2,minmax(0,1fr));}.etapa-card{padding:11px 8px;}}
+
 </style>
 
 </head>
@@ -2772,7 +2824,7 @@ tbody tr:nth-child(even){
         <input
           id="buscador"
           type="text"
-          placeholder="TAG, OT, servicio, área, mina, supervisor..."
+          placeholder="TAG, OT, actividad, servicio, área, mina, supervisor..."
         >
 
       </div>
@@ -2865,59 +2917,42 @@ tbody tr:nth-child(even){
   </section>
 
 
-  <section class="resumen">
-
-    <article class="indicador">
-
-      <span>
-        Servicios / TAGS
-      </span>
-
-      <strong id="totalTags">
-        0
-      </strong>
-
-    </article>
-
-
-    <article class="indicador traslado">
-
-      <span>
-        En traslado
-      </span>
-
-      <strong id="totalTraslado">
-        0
-      </strong>
-
-    </article>
-
-
-    <article class="indicador armado">
-
-      <span>
-        En armado
-      </span>
-
-      <strong id="totalArmado">
-        0
-      </strong>
-
-    </article>
-
-
-    <article class="indicador operativo">
-
-      <span>
-        Andamios operativos
-      </span>
-
-      <strong id="totalOperativo">
-        0
-      </strong>
-
-    </article>
-
+  <section class="filtro-etapas" aria-labelledby="tituloFiltroEtapas">
+    <div class="filtro-etapas-cabecera">
+      <h2 id="tituloFiltroEtapas">Filtrar por etapa</h2>
+      <button type="button" class="etapa-todas activo" data-etapa="TODOS" aria-pressed="true" onclick="seleccionarEtapaTag('TODOS')">
+        Todas <strong id="totalTags">0</strong>
+      </button>
+    </div>
+    <div class="resumen-etapas">
+      <button type="button" class="etapa-card" style="--etapa-color:#4285c5" data-etapa="SOLICITADOS" aria-pressed="false" onclick="seleccionarEtapaTag('SOLICITADOS')">
+        <span>Solicitados</span><strong id="totalSolicitados">0</strong>
+      </button>
+      <button type="button" class="etapa-card" style="--etapa-color:#b98200" data-etapa="PREVIOS" aria-pressed="false" onclick="seleccionarEtapaTag('PREVIOS')">
+        <span>Previos</span><strong id="totalPrevios">0</strong>
+      </button>
+      <button type="button" class="etapa-card" style="--etapa-color:#426aab" data-etapa="TRASLADO" aria-pressed="false" onclick="seleccionarEtapaTag('TRASLADO')">
+        <span>Traslado</span><strong id="totalTraslado">0</strong>
+      </button>
+      <button type="button" class="etapa-card" style="--etapa-color:#1494c4" data-etapa="ARMADO" aria-pressed="false" onclick="seleccionarEtapaTag('ARMADO')">
+        <span>Armado</span><strong id="totalArmado">0</strong>
+      </button>
+      <button type="button" class="etapa-card" style="--etapa-color:#198754" data-etapa="OPERATIVOS" aria-pressed="false" onclick="seleccionarEtapaTag('OPERATIVOS')">
+        <span>Operativos</span><strong id="totalOperativo">0</strong>
+      </button>
+      <button type="button" class="etapa-card" style="--etapa-color:#7a3ea1" data-etapa="RETORNO" aria-pressed="false" onclick="seleccionarEtapaTag('RETORNO')">
+        <span>Desmontaje / retorno</span><strong id="totalRetorno">0</strong>
+      </button>
+      <button type="button" class="etapa-card" style="--etapa-color:#b23a48" data-etapa="OBSERVADOS" aria-pressed="false" onclick="seleccionarEtapaTag('OBSERVADOS')">
+        <span>Observados</span><strong id="totalObservados">0</strong>
+      </button>
+      <button type="button" class="etapa-card" style="--etapa-color:#64748b" data-etapa="CERRADOS" aria-pressed="false" onclick="seleccionarEtapaTag('CERRADOS')" hidden>
+        <span>Cerrados / cancelados</span><strong id="totalCerrados">0</strong>
+      </button>
+      <button type="button" class="etapa-card" style="--etapa-color:#64748b" data-etapa="OTROS" aria-pressed="false" onclick="seleccionarEtapaTag('OTROS')" hidden>
+        <span>Otros</span><strong id="totalOtros">0</strong>
+      </button>
+    </div>
   </section>
 
 
@@ -3241,6 +3276,87 @@ async function guardarEditorGantt(){
 let serviciosOriginales = [];
 
 let serviciosFiltrados = [];
+let etapaTagSeleccionada = 'TODOS';
+const etapasTag = [
+  {
+    "clave": "SOLICITADOS",
+    "nombre": "Solicitados",
+    "contador": "totalSolicitados",
+    "estados": [
+      "SOLICITADO",
+      "EN PLANIFICACION"
+    ]
+  },
+  {
+    "clave": "PREVIOS",
+    "nombre": "Previos",
+    "contador": "totalPrevios",
+    "estados": [
+      "EN PREPARACION",
+      "DESPACHADO",
+      "RECIBIDO EN TAG"
+    ]
+  },
+  {
+    "clave": "TRASLADO",
+    "nombre": "Traslado",
+    "contador": "totalTraslado",
+    "estados": [
+      "EN TRASLADO",
+      "TRASLADO PAUSADO"
+    ]
+  },
+  {
+    "clave": "ARMADO",
+    "nombre": "Armado",
+    "contador": "totalArmado",
+    "estados": [
+      "EN ARMADO"
+    ]
+  },
+  {
+    "clave": "OPERATIVOS",
+    "nombre": "Operativos",
+    "contador": "totalOperativo",
+    "estados": [
+      "ANDAMIO OPERATIVO"
+    ]
+  },
+  {
+    "clave": "RETORNO",
+    "nombre": "Desmontaje / retorno",
+    "contador": "totalRetorno",
+    "estados": [
+      "EN DESMONTAJE",
+      "EN RETORNO",
+      "RECIBIDO EN BASE"
+    ]
+  },
+  {
+    "clave": "OBSERVADOS",
+    "nombre": "Observados",
+    "contador": "totalObservados",
+    "estados": [
+      "OBSERVADO",
+      "OBSERVADA"
+    ]
+  },
+  {
+    "clave": "CERRADOS",
+    "nombre": "Cerrados / cancelados",
+    "contador": "totalCerrados",
+    "estados": [
+      "CERRADO",
+      "CANCELADO"
+    ]
+  },
+  {
+    "clave": "OTROS",
+    "nombre": "Otros",
+    "contador": "totalOtros",
+    "estados": []
+  }
+];
 
 let servicioActual = null;
 
@@ -3295,7 +3411,10 @@ async function iniciarPagina(){
     )
     .addEventListener(
       'change',
-      aplicarFiltros
+      () => {
+        etapaTagSeleccionada = 'TODOS';
+        aplicarFiltros();
+      }
     );
 
 
@@ -3482,88 +3601,36 @@ const servicios =
     )
   ]
     .sort();
-  const filtroEstado =
-    document.getElementById(
-      'filtroEstado'
-    );
-
-
-  estados.forEach(
-    estado => {
-
-      const option =
-        document.createElement(
-          'option'
-        );
-
-      option.value =
-        estado;
-
-      option.textContent =
-        estado;
-
-      filtroEstado.appendChild(
-        option
-      );
-
-    }
-  );
-
-
-  const filtroMina =
-    document.getElementById(
-      'filtroMina'
-    );
-
-
-  minas.forEach(
-    mina => {
-
-      const option =
-        document.createElement(
-          'option'
-        );
-
-      option.value =
-        mina;
-
-      option.textContent =
-        mina;
-
-      filtroMina.appendChild(
-        option
-      );
-
-    }
-  );
-const filtroServicio =
-  document.getElementById(
-    'filtroServicio'
-  );
-
-
-servicios.forEach(
-  servicio => {
-
-    const option =
-      document.createElement(
-        'option'
-      );
-
-    option.value =
-      servicio;
-
-    option.textContent =
-      servicio;
-
-    filtroServicio.appendChild(
-      option
-    );
-
+  // Reconstruir opciones al recargar, conservando una selección todavía válida.
+  for (const [id, valores] of [
+    ['filtroEstado', estados],
+    ['filtroMina', minas],
+    ['filtroServicio', servicios]
+  ]) {
+    const select = document.getElementById(id);
+    const seleccion = select.value;
+    select.length = 1;
+    valores.forEach(valor => {
+      const option = document.createElement('option');
+      option.value = valor;
+      option.textContent = valor;
+      select.appendChild(option);
+    });
+    select.value = valores.includes(seleccion) ? seleccion : '';
   }
-);
 }
 
+function etapaDeTag(servicio){
+  const estado = normalizarTexto(servicio.estado);
+  return etapasTag.find(etapa => etapa.estados.includes(estado))?.clave || 'OTROS';
+}
+
+function seleccionarEtapaTag(clave){
+  if(clave !== 'TODOS' && !etapasTag.some(etapa => etapa.clave === clave)) return;
+  etapaTagSeleccionada = etapaTagSeleccionada === clave ? 'TODOS' : clave;
+  document.getElementById('filtroEstado').value = '';
+  aplicarFiltros();
+}
 
 function aplicarFiltros(){
 
@@ -3621,7 +3688,7 @@ const servicioSeleccionado =
     .checked;
 
   
-  serviciosFiltrados =
+  const serviciosBase =
     serviciosOriginales
       .filter(
         servicio => {
@@ -3638,6 +3705,7 @@ const servicioSeleccionado =
                 servicio.servicioMina,
                 servicio.area,
                 servicio.descripcion,
+                servicio.descripcionTrabajo,
                 servicio.supervisor,
                 servicio.responsablePrevios,
                 servicio.responsableArmado,
@@ -3677,11 +3745,6 @@ const tipoServicio =
                 busqueda
               )
             ) &&
-            (
-              !estado ||
-              estadoServicio ===
-              estado
-            ) &&
 (
   !mina ||
   minaServicio ===
@@ -3709,8 +3772,11 @@ const tipoServicio =
       );
 
 
-  pintarResumen();
-
+  serviciosFiltrados = serviciosBase.filter(servicio =>
+    estado ? normalizarTexto(servicio.estado) === estado :
+      etapaTagSeleccionada === 'TODOS' || etapaDeTag(servicio) === etapaTagSeleccionada
+  );
+  pintarResumen(serviciosBase, estado);
   pintarServicios();
 
 }
@@ -3720,81 +3786,23 @@ const tipoServicio =
    RESUMEN
 ========================================================= */
 
-function pintarResumen(){
-
-  document
-    .getElementById(
-      'totalTags'
-    )
-    .textContent =
-      serviciosFiltrados.length;
-
-
-  const totalTraslado =
-    serviciosFiltrados.filter(
-      x => {
-
-        const estado =
-          normalizarTexto(
-            x.estado
-          );
-
-        return (
-          estado ===
-            'EN TRASLADO' ||
-          estado ===
-            'TRASLADO PAUSADO'
-        );
-
-      }
-    ).length;
-
-
-  const totalArmado =
-    serviciosFiltrados.filter(
-      x =>
-        normalizarTexto(
-          x.estado
-        ) ===
-        'EN ARMADO'
-    ).length;
-
-
-  const totalOperativo =
-    serviciosFiltrados.filter(
-      x =>
-        normalizarTexto(
-          x.estado
-        ) ===
-        'ANDAMIO OPERATIVO'
-    ).length;
-
-
-  document
-    .getElementById(
-      'totalTraslado'
-    )
-    .textContent =
-      totalTraslado;
-
-
-  document
-    .getElementById(
-      'totalArmado'
-    )
-    .textContent =
-      totalArmado;
-
-
-  document
-    .getElementById(
-      'totalOperativo'
-    )
-    .textContent =
-      totalOperativo;
-
+function pintarResumen(serviciosBase, estadoExacto){
+  const conteos = Object.fromEntries(etapasTag.map(etapa => [etapa.clave, 0]));
+  serviciosBase.forEach(servicio => conteos[etapaDeTag(servicio)]++);
+  document.getElementById('totalTags').textContent = serviciosBase.length;
+  etapasTag.forEach(etapa => {
+    document.getElementById(etapa.contador).textContent = conteos[etapa.clave];
+  });
+  document.querySelectorAll('.filtro-etapas [data-etapa]').forEach(boton => {
+    const clave = boton.dataset.etapa;
+    const activo = !estadoExacto && clave === etapaTagSeleccionada;
+    boton.classList.toggle('activo', activo);
+    boton.setAttribute('aria-pressed', String(activo));
+    if(clave === 'CERRADOS' || clave === 'OTROS'){
+      boton.hidden = !conteos[clave] && !activo;
+    }
+  });
 }
-
 
 /* =========================================================
    TARJETAS
@@ -3903,6 +3911,8 @@ function pintarServicios(){
 
               </div>
 
+
+              <h3 class="tag-actividad">${escaparHTML(String(servicio.descripcion || servicio.descripcionTrabajo || '').trim() || 'Sin actividad registrada')}</h3>
 
               <div class="tag-datos">
 
