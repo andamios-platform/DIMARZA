@@ -2871,7 +2871,7 @@ function normalizarTexto(valor){
 
 /* Registro unificado: catálogo de tipos compartido; stock y cajas por unidad. */
 const REG_API = 'https://script.google.com/macros/s/AKfycbyP15Gn53gJKtIC7KtNHDmM-RpTR2BE-mioYHC0dOL91G27vHygkPE2nWpt23y9c_p0mw/exec';
-const UNIDADES_NUEVAS = new Set(['SIERRA GORDA','QUELLAVECO','SOUTHERN']);
+const UNIDADES_NUEVAS = new Set(['SIERRA GORDA','ANTAPACCAY','QUELLAVECO','SOUTHERN']);
 const r = id => document.getElementById(id);
 const registroCentinela = registrarHerramienta;
 const envioCentinela = enviarFormulario;
@@ -2959,7 +2959,7 @@ function inicializarUnidadesRegistro() {
   r('marca').addEventListener('input', actualizarVistaTipoNuevo);
   r('estadoUnidad').addEventListener('change', () => {r('detalleEstado').textContent = r('estadoUnidad').value;});
   const unidad = normalizarTexto(new URLSearchParams(location.search).get('unidad'));
-  r('unidadHerramientas').value = ['CENTINELA','ANTAPACCAY',...UNIDADES_NUEVAS].includes(unidad) ? unidad : '';
+  r('unidadHerramientas').value = ['CENTINELA',...UNIDADES_NUEVAS].includes(unidad) ? unidad : '';
   cambiarUnidadRegistro(r('unidadHerramientas').value);
 }
 
@@ -2982,9 +2982,7 @@ async function cambiarUnidadRegistro(unidad) {
   r('campoEstadoUnidad').hidden = !esNuevaUnidad();
   r('subtituloUnidad').textContent = unidad ? 'Ingreso de nuevas unidades · ' + unidad : 'Seleccione una unidad minera';
   r('avisoUnidad').hidden = habilitada;
-  r('avisoUnidad').textContent = unidad === 'ANTAPACCAY'
-    ? 'Antapaccay conserva su inventario y kardex propios. El registro desde esta pantalla aún no está habilitado.'
-    : 'Seleccione una unidad minera para registrar herramientas.';
+  r('avisoUnidad').textContent = 'Seleccione una unidad minera para registrar herramientas.';
   if (!habilitada) return;
   cargandoRegistro = true;
   r('btnRegistrar').disabled = true;

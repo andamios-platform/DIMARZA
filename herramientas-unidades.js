@@ -46,8 +46,9 @@ function layout(title,info){
 function label(u){return u==='TODOS'?'Todas las unidades':u;}
 function allowedRows(){return records.filter(x=>norm(x.activo)!=='NO');}
 function searchText(x){return norm([x.unidad,x.id,x.item,x.codigo,x.serie,x.marca,x.caja,x.estado].join(' '));}
+function gestionBloqueada(x){return x.unidad==='ANTAPACCAY' && norm(x.estado)==='ENTREGADA';}
 function table(rows,controls=false){
-  const tbody=rows.map((x,i)=>'<tr><td>'+esc(x.unidad)+'</td><td>'+esc(x.id)+'</td><td>'+esc(x.item)+'</td><td>'+esc(x.codigo||'—')+'</td><td>'+esc(x.serie||'—')+'</td><td>'+esc(x.marca||'—')+'</td><td>'+esc(x.caja||'—')+'</td><td>'+esc(x.estado||'—')+'</td>'+(controls?'<td><button class="du-button '+(mode==='baja'?'danger':'secondary')+'" data-row="'+i+'">'+(mode==='baja'?'Dar de baja':'Editar')+'</button></td>':'')+'</tr>').join('');
+  const tbody=rows.map((x,i)=>'<tr><td>'+esc(x.unidad)+'</td><td>'+esc(x.id)+'</td><td>'+esc(x.item)+'</td><td>'+esc(x.codigo||'—')+'</td><td>'+esc(x.serie||'—')+'</td><td>'+esc(x.marca||'—')+'</td><td>'+esc(x.caja||'—')+'</td><td>'+esc(x.estado||'—')+'</td>'+(controls?(gestionBloqueada(x)?'<td><span title="Primero debe registrarse la devolución">En entrega activa</span></td>':'<td><button class="du-button '+(mode==='baja'?'danger':'secondary')+'" data-row="'+i+'">'+(mode==='baja'?'Dar de baja':'Editar')+'</button></td>'):'')+'</tr>').join('');
   return '<div class="du-table-wrap"><table class="du-table"><thead><tr><th>Unidad minera</th><th>ID</th><th>Herramienta</th><th>Código</th><th>Serie</th><th>Marca</th><th>Caja</th><th>Estado</th>'+(controls?'<th>Acción</th>':'')+'</tr></thead><tbody>'+tbody+'</tbody></table></div>';
 }
 function groupRows(rows){
@@ -97,12 +98,13 @@ function renderManagement(){
   result.querySelectorAll('[data-row]').forEach(b=>b.addEventListener('click',()=>showForm(rows[Number(b.dataset.row)])));
 }
 function showForm(x=null){
+  if(x&&gestionBloqueada(x)){status('Registre la devolución antes de modificar esta herramienta.',true);return;}
   current=x;
   const box=main.querySelector('#du-form-host');if(!box)return;
   const field=(name,title,value='',required=false)=>'<label>'+esc(title)+'<input name="'+name+'" value="'+esc(value)+'" '+(required?'required':'')+' maxlength="180"></label>';
   box.innerHTML='<h2>'+esc(mode==='registrar'?'Nueva herramienta':mode==='baja'?'Confirmar baja · '+x.id:'Editar · '+x.id)+'</h2><form id="du-form" class="du-form">'+
       (mode==='baja'?'<p class="du-wide">'+esc(x.item)+' · '+esc(x.codigo||'Sin código')+' · '+esc(selected)+'</p>':
-      field('item','Herramienta',x?.item,true)+field('codigo','Código',x?.codigo||'S/C')+field('serie','Serie',x?.serie||'S/S')+field('marca','Marca',x?.marca)+field('caja','Caja / almacén',x?.caja||'SIN ASIGNAR')+
+      field('item','Herramienta',x?.item,true)+field('codigo','Código',x?.codigo||'S/C',true)+field('serie','Serie',x?.serie||'S/S')+field('marca','Marca',x?.marca)+field('caja','Caja / almacén',x?.caja||'SIN ASIGNAR')+
       '<label>Estado<select name="estado"><option value="DISPONIBLE">Disponible</option><option value="INOPERATIVO">Inoperativo</option></select></label>')+
       (mode!=='registrar'?'<label class="du-wide">Motivo<textarea name="motivo" required maxlength="300"></textarea></label>':'')+
       '<div class="du-wide du-actions"><button type="submit" class="du-button '+(mode==='baja'?'danger':'')+'">'+(mode==='baja'?'Confirmar baja':mode==='registrar'?'Registrar herramienta':'Guardar cambios')+'</button>'+(mode!=='registrar'?'<button type="button" id="du-cancel" class="du-button secondary">Cancelar</button>':'')+'</div></form>';
@@ -126,9 +128,6 @@ async function selectUnit(unit){
   if(isLegacy)return;
   const content=layout(titles[mode],unit?label(unit):'Seleccione primero la unidad minera.');
   if(!unit)return;
-  if(!read&&unit==='ANTAPACCAY'){
-    content.innerHTML='<div class="du-status">Antapaccay cuenta con un inventario y kardex propios. La administración de altas, cambios y bajas está pendiente de habilitación segura para no afectar sus entregas. <a href="herramientas-visual.html?unidad=ANTAPACCAY">Consultar inventario de Antapaccay.</a></div>';return;
-  }
   status('Cargando '+label(unit)+'…');
   try{
     const [data,cent]=await Promise.all([api('listar',unit),unit==='TODOS'?centinela():Promise.resolve([])]);
